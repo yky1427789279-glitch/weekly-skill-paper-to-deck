@@ -1871,12 +1871,21 @@ def build_deck(
             events.append({"kind": "template_slides_removed", "count": template_slide_count})
             exceptions.append({"code": "TEMPLATE_SAMPLE_SLIDES_REMOVED", "severity": "info", "message": f"Template contained {template_slide_count} pre-existing slide(s); they were removed so the deck contains only the planned slides.", "effect": "Template master/layouts/theme are kept.", "mitigation": "If a template page had to be kept, add it to the plan or supply a clean template.", "where": "build"})
         total = len(slides_plan)
+        use_studio = build_mode == "build" and not adapt_to_template and str(plan.get("visual_engine") or "studio").lower() == "studio"
+        if use_studio:
+            from .studio import build_studio_slide
+            plan["_studio_slide_width"] = int(prs.slide_width)
+            plan["_studio_slide_height"] = int(prs.slide_height)
+            events.append({"kind": "visual_engine", "engine": "studio-v4"})
         for i, entry in enumerate(slides_plan, start=1):
             needs_fig = bool(entry.get("figure"))
             layout_info = choose_layout(profile, entry, needs_fig)
             layout_obj = layouts[int(layout_info["index"])]
             slide = prs.slides.add_slide(layout_obj)
-            ev = build_slide_content(slide, entry, plan, profile, layout_info, figure_index, units_by_id, i, total, events)
+            if use_studio:
+                ev = build_studio_slide(slide, entry, plan, profile, layout_info, figure_index, units_by_id, i, total, events)
+            else:
+                ev = build_slide_content(slide, entry, plan, profile, layout_info, figure_index, units_by_id, i, total, events)
             ev["source_slide"] = (entry.get("edit") or {}).get("source_slide") if adapt_to_template else None
             ev["changed"] = True
             slide_events.append(ev)

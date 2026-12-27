@@ -15,6 +15,7 @@
 | `mode` | `build` \| `edit` \| `adapt` | default: the workorder's mode |
 | `audience` | string | used in notes/agenda only |
 | `story` | object | optional narrative contract: `{"question", "main_claim", "key_evidence": ["Fig. 2", "Table 1"], "boundary"}`; `build` checks completeness and key-exhibit anchors |
+| `visual_engine` | `studio` \| `legacy` | default `studio` for new build decks: native cards, metrics, figure spreads and data-driven charts. Edit/adapt always use the preservation renderer; `legacy` is a compatibility fallback |
 | `time_budget_sec` | int | optional override; normally read automatically from workorder/case/task duration |
 | `instructions` | object | explicit workorder mapping: `{"2": "applied: slide 3 retitled", "3": "partial: no such slide"}`; keys are the `[n]` from brief.md. Without it, `build` maps instructions automatically (slide position in build mode; `edit.slide` in edit mode) |
 | `drop_unreferenced` | bool | edit/adapt: remove starting slides you did not mention (default `false`: they are kept in place) |
@@ -31,6 +32,9 @@
 | `key` | string | content roles | one-sentence key message, rendered as a band under the title. Missing → the title doubles as the key (band hidden) |
 | `support_quote`, `key_source` | string | content roles | optional verbatim source sentence / precise locator for the key claim; `support_quote` narrows claim-level evidence and is also included in the slide's numeric audit |
 | `bullets` | (string \| object)[] | content roles | `{"text": "...", "source": "p.4"}` or `{"text": "...", "support_quote": "verbatim source sentence"}`; plain strings are accepted; ≤ 5 (7 hard); `level: 1` for a sub-point |
+| `cards` | object[] | Studio build | supplemental or replacement explanation cards: `{"title": "Why", "text": "...", "source": "p.4"}`. On a `steps` page they supplement (never replace) the flow; elsewhere use cards instead of bullets unless all content is intentionally present |
+| `metrics` | object[] | Studio build | exact source-backed cover/result numbers: `{"value": "28.4", "label": "WMT14 EN-DE BLEU", "source": "Table 2, p.8"}`. Prefer 2–3 on a cover; avoid a separate metrics row on an auto-chart table |
+| `chart` | object | Studio table | optional native bar-chart selection for a table: `{"label_column": 0, "value_column": 2, "metric_label": "Primary BLEU", "axis_max": 30}` (zero-based). `axis_max` is optional and must be ≥ every plotted value. Automatic only for 3–8 rows with exactly one non-negative, single-unit numeric column |
 | `steps` | (string \| object)[] | `method` | 2–4 steps → numbered cards with arrows. `{"label": "Optional", "text": "...", "source": "p.3"}`; a leading "Step 1:" is stripped (the card prints STEP n) |
 | `takeaways` | (string \| object)[] | `conclusion` | 2–4 takeaways → KEY cards |
 | `boundary` | string \| object | `conclusion` | limit / next step → band under the cards |
@@ -63,7 +67,7 @@ Compound locators are fine. Anything unmatched is reported in `build` output
 
 ### Numeric audit
 
-Every number on a slide (title, key, bullets, callout, table cells) is checked
+Every number on a slide (title, key, bullets, cards, metrics, callout, table cells) is checked
 against the evidence cited on that slide. A number not found there is searched
 across the whole paper; if found, the page is added to the slide's evidence and
 reported under `evidence auto-resolved`. If it exists nowhere, it is listed under

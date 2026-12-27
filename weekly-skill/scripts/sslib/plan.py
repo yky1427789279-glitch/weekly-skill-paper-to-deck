@@ -310,6 +310,7 @@ def dropped_bullets(slide: dict[str, Any]) -> list[dict[str, Any]]:
 def visible_texts(slide: dict[str, Any], plan: dict[str, Any]) -> list[tuple[str, str]]:
     """(field, text) pairs that are rendered on the slide (not notes/footer)."""
     items: list[tuple[str, str]] = []
+    studio_active = str(plan.get("mode") or "build") == "build" and str(plan.get("visual_engine") or "studio").lower() == "studio"
     if slide.get("role") == "cover":
         for key in ("title", "subtitle"):
             if slide.get(key):
@@ -330,6 +331,28 @@ def visible_texts(slide: dict[str, Any], plan: dict[str, Any]) -> list[tuple[str
     for i, b in enumerate(effective_bullets(slide)):
         if b.get("text"):
             items.append((f"bullets[{i}]", b["text"]))
+    if studio_active:
+        for i, component in enumerate(slide.get("cards") or []):
+            if not isinstance(component, dict):
+                continue
+            if component.get("title"):
+                items.append((f"cards[{i}].title", norm_text(component["title"])))
+            if component.get("text"):
+                items.append((f"cards[{i}].text", norm_text(component["text"])))
+        for i, metric in enumerate(slide.get("metrics") or []):
+            if not isinstance(metric, dict):
+                continue
+            if metric.get("value"):
+                items.append((f"metrics[{i}].value", norm_text(metric["value"])))
+            if metric.get("label"):
+                items.append((f"metrics[{i}].label", norm_text(metric["label"])))
+        if slide.get("role") == "cover" and norm_text((plan.get("story") or {}).get("question")):
+            items.append(("story.question", norm_text((plan.get("story") or {}).get("question"))))
+        if slide.get("role") == "conclusion" and norm_text((plan.get("story") or {}).get("main_claim")) and norm_text((plan.get("story") or {}).get("main_claim")) != norm_text(slide.get("claim")):
+            items.append(("story.main_claim", norm_text((plan.get("story") or {}).get("main_claim"))))
+        chart = slide.get("chart")
+        if isinstance(chart, dict) and chart.get("metric_label") and slide.get("_chart_rendered"):
+            items.append(("chart.metric_label", norm_text(chart["metric_label"])))
     callout = slide.get("callout")
     if isinstance(callout, dict) and callout.get("text"):
         items.append(("callout", callout["text"]))
@@ -353,13 +376,27 @@ def table_cell_texts(slide: dict[str, Any]) -> list[tuple[str, str]]:
     if not isinstance(tab, dict):
         return items
     headers = tab.get("headers") if isinstance(tab.get("headers"), list) else None
+    chart = slide.get("_chart_rendered") if isinstance(slide.get("_chart_rendered"), dict) else None
+    selected = None
+    rows = list(tab.get("rows") or [])
+    if chart:
+        try:
+            selected = {int(chart.get("label_column")), int(chart.get("value_column"))}
+            if chart.get("row_count") is not None:
+                rows = rows[: max(0, int(chart["row_count"]))]
+        except (TypeError, ValueError):
+            selected = None
     if headers:
         for ci, cell in enumerate(headers):
+            if selected is not None and ci not in selected:
+                continue
             if cell is not None and str(cell).strip():
                 items.append((f"table.headers[{ci}]", norm_text(cell)))
-    for ri, row in enumerate(tab.get("rows") or []):
+    for ri, row in enumerate(rows):
         if isinstance(row, (list, tuple)):
             for ci, cell in enumerate(row):
+                if selected is not None and ci not in selected:
+                    continue
                 if cell is not None and str(cell).strip():
                     items.append((f"table.rows[{ri}][{ci}]", norm_text(cell)))
         elif row is not None and str(row).strip():

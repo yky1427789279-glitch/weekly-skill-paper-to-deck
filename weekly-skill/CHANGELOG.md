@@ -1,8 +1,36 @@
 # Changelog
 
+## 4.0.0 — 2026-12-28
+
+Major build-mode visual revision after controlled comparisons showed that contract additions alone did not improve the deck.
+
+- Add the Studio native-shape renderer for new build decks: cover metrics, argument cards,
+  mechanism flows, figure–interpretation spreads, conclusion cards, native tables and
+  data-driven bar charts. Edit/adapt retain the preservation renderer; `visual_engine:
+  "legacy"` remains available for compatibility.
+- Bar charts use source-table labels/values, a zero baseline and visible linear ticks.
+  Automatic selection is limited to 3–8 rows with one non-negative, single-unit numeric
+  column; year-like, mixed-unit, negative, missing or ambiguous multi-column data stay
+  tabular unless an explicit valid selection is supplied. Zero values have no bar.
+- `chart_rendered` events identify the actual selected columns and rows. Finalize audits
+  those visible fields; a table fallback still audits every cell. This removes the former
+  contradiction between explicit chart selection and content-map completeness.
+- Source arrays become readable footer locators automatically. Missing and blank figures
+  are distinguished as `missing_not_placed` and `blank_not_placed`; neither leaves an empty
+  exhibit frame. Studio-only visible-text checks do not contaminate legacy/edit/adapt.
+- Authoring guidance now requires descriptive figure labels, explicit development/config
+  qualifiers, same-exhibit result callouts, and coverage of order/position mechanisms when
+  the architecture requires them. Section labels no longer skip numbers.
+
+Validation: four end-to-end regressions; Studio feature, legacy fallback and selected-chart
+regressions; two isolated fresh Agent trials completed in 704.5 s and 408.7 s with one
+preview revision each and final 23 pass / 0 warn / 0 fail. A separate one-round anonymous
+review scored the old/new/no-Skill decks 76/86/93; this is local diagnostic evidence, not
+an official-score prediction.
+
 ## 3.3.1 — 2026-12-27
 
-Post-blind-review targeted fixes. No official score is claimed here.
+Post-blind-review targeted fixes. Later submitted as Attempt 185151; official total 74.00. The scorecard did not expose a separate GitHub-points field.
 
 - Speaker notes no longer receive an appended evidence dump; source extracts remain in
   `claim_source_map.json`. Native table text can use up to 15.5 pt when row geometry permits.

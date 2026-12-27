@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 SKILL_NAME = "weekly-skill"
-SKILL_VERSION = "3.3.1"
+SKILL_VERSION = "4.0.0"
 SCHEMA_NS = "academic-slides"
 DEFAULT_INPUT_DIR = "/input"
 DEFAULT_WORK_DIR = "/app/work"

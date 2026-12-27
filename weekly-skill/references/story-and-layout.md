@@ -60,12 +60,19 @@ claim and the boundary.
   same thing twice (title: the number; key: why it matters / the comparison).
 - **Bullets = phrases**, ≤ 3, ≤ 20 words, no full sentences with "we" — the sentence
   form belongs in `notes`. A bullet that restates the title is dropped on render.
-- **Results page**: one main result in title/key, the exhibit enlarged (the builder
-  gives it ~60% width), ≤ 2 support bullets (ablation, cost, robustness), a `callout`
-  with the single number. Do not put the method on the results page or results on the
-  method page.
+  For gaps, comparisons and limitations, 2–4 `cards` (`title`, `text`, `source`) are
+  often clearer than bullets; use one form unless the cards intentionally add rationale.
+- **Cover metrics**: 2–3 exact source values at most. They orient the audience to the
+  question and evidence; do not manufacture a metric merely to fill the cover.
+- **Results page**: one main result in title/key, the exhibit enlarged in a side-by-side
+  spread, ≤ 2 support bullets (ablation, cost, robustness), a `callout` with the single
+  number. A table with exactly one non-negative numeric column becomes a native bar
+  chart plus a large-number panel; multi-column tables stay tabular unless `chart`
+  explicitly selects a meaningful comparison. Do not put the method on the results page
+  or results on the method page.
 - **Method page**: 2–4 `steps`, each one action + one parameter; the cards render with
-  arrows. No results numbers here.
+  arrows. Add at most two supplementary `cards` for rationale or boundary, not a second
+  retelling of the flow. No experiment-results numbers here.
 - **Conclusion page**: 2–3 `takeaways` (each one claim + its number) and one
   `boundary`. It must answer the question from slide 3 in the listener's words.
 
@@ -114,9 +121,9 @@ own bullet text, evidence ids.
 
 - Match the workorder language exactly (`zh` / `en`); do not mix a Chinese deck with
   English titles. Keep proper nouns, method names and units in their original script.
-- Fonts come from the template's theme — never name a font in `deck.json`. The
-  builder sets East-Asian + Latin runs from the theme; if the template has no CJK
-  font, the render report lists the substitution and `result.json.uncertainty` says so.
+- Fonts are applied by the builder — never name a font in `deck.json`. Studio uses the
+  template's Latin theme font and an installed East-Asian font for Chinese; the render
+  report lists substitutions and `result.json.uncertainty` records missing fonts.
 - Chinese punctuation: full-width "，。；：（）" in Chinese text, half-width in
   numbers/units ("72.0%", "+19.4 个百分点"). No space between Chinese and
   full-width punctuation; one space between Chinese and Latin words is fine.
@@ -133,7 +140,7 @@ yourself. These fail the visible-text check and are reported.
 
 - [ ] Slide count equals brief.md exactly; cover first; closing last (or as workorder says)
 - [ ] Every result the main claim needs has a slide; every slide has a reason to exist
-- [ ] Every title is a claim; no title equals a bullet; no slide is only a title
+- [ ] Every title is a claim (except cover/divider/closing); no title equals a bullet; no content slide is only a title
 - [ ] Every number has a `source`; every figure id exists in brief.md; every
       workorder instruction has a slide tagged with `instruction`
 - [ ] `notes` on every slide is a talk track, not slide text

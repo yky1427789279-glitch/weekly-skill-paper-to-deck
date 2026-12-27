@@ -7,6 +7,7 @@ The public `main` branch represents the version currently being submitted or eva
 | Attempt | Skill version | Commit | Immutable reference | GitHub status in the official notice |
 |---|---|---|---|---|
 | 184141 | v3.0.0 | `14d684d933dec40775d54e4c5e92b540856150c1` | [`submission-184141`](https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck/tree/submission-184141) | `work_match_needs_review` |
+| 185151 | v3.3.1 | `20f02a7ea57e96fb1f671a8082211312dd28ae3d` | [`submission-185151`](https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck/tree/submission-185151) | Base total 74.00; scorecard has no separate GitHub-points field |
 
 The commit and its complete `weekly-skill/` tree remain reachable even though later commits have advanced `main`.
 

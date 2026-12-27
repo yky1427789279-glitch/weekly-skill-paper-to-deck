@@ -3,7 +3,7 @@
 [![CI](https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck/actions/workflows/ci.yml/badge.svg)](https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck/actions/workflows/ci.yml)
 *Linux CI：check-package → build / edit / adapt 冒烟 → 真实论文（arXiv）构建，均要求 `status=ok`*
 
-> 当前发布候选：**v3.3.1**。官方得分以对应 Attempt 记录为准；提交版本通过不可变 tag 保留。
+> 当前发布候选：**v4.0.0**（Studio 原生版面）。v3.3.1 的 Attempt 185151 官方总分为 74.00；新版本得分以对应 Attempt 记录为准，提交版本通过不可变 tag 保留。
 > 作品本体在 **[`weekly-skill/`](weekly-skill/)**（入口 [`weekly-skill/SKILL.md`](weekly-skill/SKILL.md)）。
 > 本仓库是 Playground 题目 **ppt-c7b80f0d「论文转学术 PPT」** 的参赛作品；同系列题「学术 PPT 生成与编辑」的上一版见 [weekly-skill (v2.0.1)](https://github.com/yky1427789279-glitch/weekly-skill)。
 
@@ -23,18 +23,20 @@ python3 weekly-skill/scripts/ppt.py build     # → presentation.pptx + PDF + �
 
 同一篇论文（Attention Is All You Need）、同一 16:9 模板、10 页中文汇报：
 
-| 指标 | 朴素工程下界 | weekly-skill |
+| 指标 | 朴素工程下界 | weekly-skill v4.0.0 第二次独立试跑 |
 |---|---|---|
-| 有讲稿的页 | 0 / 10 | **10 / 10** |
-| 原生表格 / 图 | 0 / 0 | **3 / 1** |
-| 平均标题（结论式 vs 标签式） | 14.7 字符 | **27.1 字符** |
-| 逐条 claim → 原文引用 | 无 | **48 条全部带证据定位；每条最多 3 个精选原文单元** |
-| 数字审计 | 无 | **59 个数字全部核对** |
-| 合规检查 | — | **22 pass / 0 fail / 3 skipped，status ok** |
+| 有讲稿的页 | 0 / 10 | **10 / 10，且互不重复** |
+| 关键展件 | 无原生表格/图 | **带 0–30 刻度的原生结果条形图 + 原生消融表** |
+| 数字审计 | 无 | **42 项：39 匹配、3 年份豁免、0 未匹配** |
+| 渲染文字保真 | 无 | **164 / 164** |
+| 合规检查 | — | **23 pass / 0 warn / 0 fail / 2 skipped，status ok** |
+| 含模型工作的耗时 | — | **408.7 s，一次预览返修** |
 
-朴素脚本只提供工程下界，**不是同模型无 Skill Agent**。三条件独立 Agent 盲评中，v3.3.0 未优于
-v3.0.1；v3.3.1 针对已观察到的讲稿、空白图和可读性缺陷做了修复，但尚不能宣称质量增益。
-完整设置与不利结果见 [`weekly-skill/SUBMISSION.md`](weekly-skill/SUBMISSION.md)。
+朴素脚本只提供工程下界，**不是同模型无 Skill Agent**。早期三条件独立 Agent 盲评中，v3.3.0 未优于
+v3.0.1。v4.0.0 替换 build 渲染层后，一次独立匿名评审对旧版 / v4 / 无 Skill 给出 **76 / 86 / 93**；
+这说明本地实质改善，但仍未追平该次无 Skill 成品，也不是官方分数预测。两次 v4 新鲜试跑分别在
+704.5 s 和 408.7 s 内完成，最终均为 23 pass / 0 warn / 0 fail。完整设置与不利结果见
+[`weekly-skill/SUBMISSION.md`](weekly-skill/SUBMISSION.md)。
 
 ![real-paper montage](docs/preview/attention-zh-montage.png)
 

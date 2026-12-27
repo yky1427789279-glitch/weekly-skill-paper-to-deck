@@ -1,0 +1,76 @@
+{
+  "case_id": "REAL-ATTENTION-ZH",
+  "started_at": "2026-12-28T02:42:53.8909485+08:00",
+  "ended_at": "2026-12-28T02:49:42.5932752+08:00",
+  "wall_time_seconds": 408.7,
+  "budget_seconds": 900,
+  "final_status": "ok",
+  "preview_revisions": 1,
+  "build_invocations": 2,
+  "commands": [
+    {
+      "purpose": "inspect",
+      "command": "& 'C:\\Users\\moon\\AppData\\Local\\Programs\\Python\\Python312\\python.exe' 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\02-submission-package\\weekly-skill\\scripts\\ppt.py' inspect --input 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real' --work 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\work' --output 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output'",
+      "exit_code": 0
+    },
+    {
+      "purpose": "initial build",
+      "command": "& 'C:\\Users\\moon\\AppData\\Local\\Programs\\Python\\Python312\\python.exe' 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\02-submission-package\\weekly-skill\\scripts\\ppt.py' build --input 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real' --work 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\work' --output 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output' --deck 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\work\\deck.json'",
+      "exit_code": 0,
+      "result_status": "partial",
+      "reason": "Slide 7 chart view omitted planned d_k and d_v cells from the rendered content map."
+    },
+    {
+      "purpose": "single targeted preview revision and final build",
+      "command": "& 'C:\\Users\\moon\\AppData\\Local\\Programs\\Python\\Python312\\python.exe' 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\02-submission-package\\weekly-skill\\scripts\\ppt.py' build --input 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real' --work 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\work' --output 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output' --deck 'D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\work\\deck.json'",
+      "exit_code": 0,
+      "result_status": "ok"
+    }
+  ],
+  "auxiliary_verification": {
+    "method": "Python 3.12 standard-library ZIP/XML inspection of this run's PPTX, plus result.json and render_report.json review.",
+    "console_note": "The first console dump hit a GBK UnicodeEncodeError; rerunning with PYTHONIOENCODING=utf-8 succeeded. No deck files were changed by verification.",
+    "pptx_slides": 10,
+    "pptx_notes_slides": 10,
+    "unique_talk_tracks": 10,
+    "pdf_pages": 10,
+    "required_text_verified": {
+      "slide_4": "Query/Key/Value definitions, QK^T scaling, softmax weighting and Attention(Q,K,V) formula",
+      "slide_6": "28.4 BLEU; GNMT + RL 24.6, ConvS2S 25.16, ConvS2S Ensemble 26.36, Transformer base 27.3 and big 28.4",
+      "slide_7": "base and Table 3(A) rows with h, d_k, d_v and development BLEU all visible"
+    },
+    "numeric_audit": "42 checked; 39 matched; 3 years exempt; 0 unmatched",
+    "render_text_fidelity": "164/164 text units found; 7 math/subscript units skipped by the checker",
+    "template_fingerprint_equal": true,
+    "result_compliance": "pass: 23, warn: 0, fail: 0, skipped: 2",
+    "exceptions": []
+  },
+  "visual_inspection": {
+    "initial_defect": "Slide 7's bar-chart reduction hid the Key/Value dimension columns and used repeated (A) labels, so the required head/dimension ablation was not fully visible.",
+    "targeted_revision": "Removed only the slide 7 chart selection; retained the complete native editable table and source-backed development-set callout.",
+    "final_review": "Final montage and full-size slide 7 inspected. All five rows and h/d_k/d_v/BLEU columns are legible; no clipping, blank pages or orphaned one-character title lines observed.",
+    "remaining_advisories": "The planner emitted thin_slide advisories for slides 2 and 9, but visual inspection showed three and four populated cards respectively; no additional revision was made."
+  },
+  "scope_handling": {
+    "development_ablation": "Slide 7 labels the evidence as Table 3 excerpt (base plus all rows in A), newstest2013 English-German development set, without checkpoint averaging. The title, key and callout keep the conclusion within that configuration; slides 9 and 10 repeat the boundary. No omitted B-E row is used for the head/dimension claim.",
+    "test_vs_development": "Slide 6 is explicitly the WMT 2014 English-German newstest2014 test result; slide 7 is explicitly newstest2013 development evidence.",
+    "position_and_order": "Slide 8 states that attention alone supplies no order, shows addition of positional encodings to embeddings, sine/cosine frequencies and relative-offset linearity. Learned positional embeddings are described only as nearly identical in the paper and length extrapolation as possible, not proven. Slides 3 and 9 retain masking and autoregressive decoding constraints."
+  },
+  "visual_elements": {
+    "metrics": "Two sourced cover metrics: 28.4 BLEU and 3.5 days on 8 P100 GPUs.",
+    "cards": "Native editable explanation/comparison cards on slides 2, 4, 5, 8 and 9; conclusion cards on slide 10.",
+    "charts": "Slide 6 uses a data-driven editable native-shape bar chart from the Table 2 excerpt; slide 7 was deliberately kept as a full native table after preview review.",
+    "source_backed_callouts": "Slide 6 compares 28.4 with 26.36 and reports the paper's >2.0 BLEU statement; slide 7 reports the paper's development-set 0.9 BLEU single-head deficit."
+  },
+  "outputs": {
+    "pptx": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output\\presentation.pptx",
+    "pdf": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output\\presentation.pdf",
+    "preview_montage": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output\\preview\\montage.png",
+    "result_json": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output\\result.json",
+    "speaker_notes": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\output\\speaker_notes.md",
+    "deck_source": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\work\\deck.json",
+    "run_report": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\bohrium\\studio-v4\\agent-run2\\run_report.json"
+  },
+  "network_access": false,
+  "submission": false
+}

@@ -8,8 +8,9 @@ speaker notes, a page-level evidence map, and a contract-shaped `result.json` th
 what was verified and what was not.
 
 **Design**: the model does the intellectual work (read the paper, decide the storyline, write
-claim-style slides and a talk track); the scripts do the mechanical work (template inheritance,
-text fitting, evidence locators, numeric audit, export, compliance report). The model-facing
+claim-style slides and a talk track); the scripts do the mechanical work (Studio native-shape
+layouts, template inheritance, text fitting, evidence locators, numeric audit, export,
+compliance report). The model-facing
 surface is **two shell commands and one JSON file** — deliberately small, because the
 evaluation harness runs each case in 64 model requests / 900 s.
 
@@ -30,7 +31,7 @@ missing. No Node.js, no binary assets, nothing outside this directory.
 ```bash
 cd /app && SKILL=/skills/weekly-skill
 python3 $SKILL/scripts/ppt.py inspect     # reads /input, indexes the paper, prints work/brief.md
-#   read work/paper.txt, write work/deck.json (schema: references/deck-schema.md)
+#   read work/reading_pack.md and work/paper.txt, write work/deck.json (schema: references/deck-schema.md)
 python3 $SKILL/scripts/ppt.py build       # → /app/output/presentation.pptx, .pdf, preview/, result.json
 ```
 
@@ -62,11 +63,12 @@ report.
   citations are resolved from the paper when possible, PDF-spacing artefacts are exempted with
   the locator, and numbers that exist nowhere are listed in `human_review` (never silently
   passed).
-- **Storyline quality rules that render** — claim-style titles, one idea per slide, method
-  pages as STEP cards with arrows, conclusion pages as KEY cards plus a boundary band, result
-  pages with an enlarged exhibit and a key-number callout, bullets that repeat the title dropped.
-- **Talk track** — speaker notes are checked as a talk track (not slide text); the evidence
-  block is appended after a separator so it never counts as notes.
+- **Storyline quality rules that render** — claim-style titles, one idea per slide, cover
+  metrics, descriptive argument cards, method flows with supplementary explanations,
+  figure–interpretation spreads, conclusion cards and boundaries. Source-table bar charts
+  have explicit linear axes; ambiguous multi-column data remains a native table.
+- **Talk track** — speaker notes are checked as a talk track (not slide text); evidence
+  quotations stay in `claim_source_map.json` and are not appended to the spoken notes.
 - **Workorder coverage** — every `slide_instructions[i]` is mapped (`applied` / `partial` with a
   reason); slide count is enforced and reported.
 - **Honest degradation** — a `result.json` skeleton exists from `inspect` on; missing
@@ -79,8 +81,8 @@ report.
 ```
 SKILL.md                      skill entry (loaded by the harness; description ≤ 500 chars)
 scripts/ppt.py                CLI: inspect · build · check-package
-scripts/sslib/                engine modules (core, intake, evidence, plan, deck, static_qa,
-                              versioning, render, finalize)
+scripts/sslib/                engine modules (core, intake, evidence, plan, deck, studio,
+                              static_qa, versioning, render, finalize)
 references/deck-schema.md     every deck.json field, source locators, edit ops, examples
 references/story-and-layout.md  narrative presets, information density, CJK typography, figure handling
 references/failure-playbook.md  symptom → what build did → what to do
@@ -91,7 +93,7 @@ README.md  SUBMISSION.md  CHANGELOG.md  LICENSES.md  manifest.json  GITHUB_URL.t
 ## Self-check
 
 ```bash
-python3 scripts/ppt.py check-package          # text-only, ≤ 50 files / 500 KB / 2 MB, strict YAML
+python3 scripts/ppt.py check-package          # text-only, file/size limits, strict YAML
                                               # frontmatter, description ≤ 500, SUBMISSION sections
 ```
 

@@ -12,11 +12,13 @@ description: >-
 
 # weekly-skill — paper → academic deck in two commands
 
-The scripts do the mechanical work: template inheritance, text fitting, evidence
-locators, numeric audit, PDF export, previews, compliance report. You do the
-intellectual work: read the paper, decide the storyline, write claim-style slides
-and a talk track. **Never write a slide claim or number you cannot point to in the
-paper.**
+The scripts do the mechanical work: template inheritance, **Studio native-shape
+layouts**, text fitting, evidence locators, numeric audit, PDF export, previews and
+compliance. You do the intellectual work: read the paper, decide the storyline, write
+claim-style slides and a talk track. Do not write a one-off PPT renderer: `build`
+already turns the JSON into cover metrics, mechanism flows, explanation cards,
+figure–interpretation spreads, native tables and data-driven bar charts. **Never write
+a slide claim or number you cannot point to in the paper.**
 
 ## 0. What you are given
 
@@ -54,13 +56,16 @@ Then write **one object per slide** (full schema: `references/deck-schema.md`):
 
 ```json
 {
+  "visual_engine": "studio",
   "story": {"question": "Which question does this talk answer?",
             "main_claim": "The paper's defensible main conclusion",
             "key_evidence": ["Fig. 2", "Table 1"],
             "boundary": "The dataset, regime or assumption that limits the claim"},
   "slides": [
     {"role": "cover", "title": "Paper title", "subtitle": "Venue · year",
-     "meta": ["Authors · affiliation"], "notes": "Open with the one question this talk answers.", "source": "p.1"},
+     "meta": ["Authors · affiliation"],
+     "metrics": [{"value": "91.4%", "label": "Primary result · exact paper value", "source": "Table 1, p.4"}],
+     "notes": "Open with the one question this talk answers.", "source": "p.1"},
     {"role": "background", "title": "Claim-style title: the takeaway of this slide",
      "key": "One sentence the audience should remember.",
      "bullets": [{"text": "Short speakable phrase", "source": "p.2"},
@@ -69,6 +74,8 @@ Then write **one object per slide** (full schema: `references/deck-schema.md`):
     {"role": "method", "title": "What the method does, as a claim", "key": "…",
      "steps": [{"text": "Generate candidate windows (512 tokens)", "source": "p.3"},
                {"text": "Verify each candidate against the evidence", "source": "p.3"}],
+     "cards": [{"title": "Why verification", "text": "Errors are removed before aggregation", "source": "p.3"},
+               {"title": "Boundary", "text": "The generator still limits recall", "source": "p.5"}],
      "notes": "…", "source": "§2, p.3"},
     {"role": "result", "title": "Verification lifts accuracy from 72.0% to 91.4%", "key": "…",
      "figure": "FIG-S1-1", "caption": "Fig. 1 | Accuracy of the four methods.",
@@ -93,9 +100,12 @@ Rules that decide quality (each maps to a scored dimension):
    label ("Results"). `key` is one sentence under the title. For Chinese, target ≤ 28
    characters in titles and ≤ 40 in `key`; break at clauses, never leave a one-character
    orphan line. Move detail into `notes`.
-3. **One idea per slide**, ≤ 3 bullets, each a phrase a speaker can say aloud (≤ 20
-   words). Long sentences belong in `notes`, not on the slide.
-4. **`source` on every bullet, figure and number**: `"p.4"`, `"Fig. 2"`, `"Table 1"`,
+3. **One idea per slide, with an explicit visual structure.** Use ≤ 3 evidence bullets
+   **or** 2–4 `cards` (`{"title", "text", "source"}`) for gaps, comparisons and
+   limitations. A mechanism page takes 2–4 `steps` plus at most 2 supplementary `cards`
+   for rationale or boundary. Each phrase must be speakable (≤ 20 words); long sentences
+   belong in `notes`. Do not repeat the title, `key`, bullets and cards with new wording.
+4. **`source` on every bullet, card, metric, figure and number**: `"p.4"`, `"Fig. 2"`, `"Table 1"`,
    `"§3.2"`, `"p.5 Fig. 1"` or a verbatim quote (14+ chars). For a key claim, prefer a
    slide-level `"support_quote": "verbatim source sentence"` (and optionally
    `"key_source": "Fig. 2"`) over citing a whole page. `build` audits every
@@ -104,22 +114,45 @@ Rules that decide quality (each maps to a scored dimension):
 5. **`notes` is a talk track** — what to say, where to look in the figure, the
    transition — never a copy of the slide text, never an instruction ("state the
    takeaway").
-6. **Role decides the layout**: `method` → `steps` (numbered cards with arrows);
-   `conclusion` → `takeaways` + `boundary` band; `result`/`figure` → `figure` +
-   `caption` + `callout`; `table` → `"table": "DATA-S2-1"` or inline
-   `{"headers": […], "rows": [[…]], "source": "Table 1, p.4"}`. Other roles:
-   `background gap question objective discussion limitation comparison agenda section closing`.
+6. **Role decides the Studio layout**:
+   - `cover`: optional 2–3 `metrics` (`{"value", "label", "source"}`) for the paper's
+     exact headline numbers; use no metric when the paper has none worth showing.
+   - `method`: `steps` → a horizontal numbered flow; supplementary `cards` appear below
+     the formula/callout. Keep `label` short (for example `Q·Kᵀ`) and put the explanation
+     in `text`.
+   - `discussion` / `limitation` / `comparison`: 2–4 non-overlapping `cards` create a
+     comparison grid; add a `callout` for the interpretive boundary.
+   - `result` / `figure`: `figure` + 2–3 interpretation bullets; start every bullet with a
+     descriptive label and colon (`"编码器：…"`, `"投影方式：…"`), never a bare phrase that
+     forces a generic card title. Never place a second table on the same figure slide.
+   - `table`: native editable table. With 3–8 rows and exactly one non-negative numeric
+     column, Studio also creates a large-number panel and native bar chart automatically.
+     For a multi-column table, either leave it as a table or choose one explicit comparison
+     with `"chart": {"label_column": 0, "value_column": 2, "metric_label": "Primary BLEU", "axis_max": 30}`
+     (zero-based columns; `axis_max` is optional and must not truncate a value). Never chart
+     a column merely because it contains numbers. On an auto-chart result, use `callout`
+     for a source-backed comparator, absolute difference or training cost shown in the
+     paper; do not repeat the `key` or add an unrelated statistic.
+   - `conclusion`: `takeaways` + `boundary`; `closing` and `section` are divider pages.
 7. **Slide count is exact** (brief.md). Tag the slide that fulfils each workorder
    instruction with `"instruction": <n>` (n = the `[n]` in brief.md).
 8. Figures are used as extracted (aspect ratio kept, never cropped or redrawn from
-   memory). For a tall architecture figure, keep it on one side with 2–3 concise
-   interpretation points on the other; remove a duplicate callout to gain height.
-   Do not leave the rest of a tall-figure slide empty. A Q/K/V mechanism page may use
-   `steps` + formula without repeating Fig. 2 when that figure already supports the
-   multi-head page. Never invent numbers, curves or conditions.
+   memory). For a tall architecture figure, keep it on one side with 2–3 concise,
+   descriptively labelled interpretation points on the other; remove a duplicate callout
+   to gain height. Do not leave the rest of a tall-figure slide empty. A Q/K/V mechanism
+   page may use `steps` + formula without repeating Fig. 2 when that figure already
+   supports the multi-head page. Never invent numbers, curves or conditions.
 9. **Respect total presentation time.** When brief.md reports a time budget, give every
    slide `time` in seconds, allocate most time to the main results, and keep the sum
    within budget. `build` reports missing or excess allocations.
+10. **Keep the claim inside the evidence.** A development-set or single-configuration
+   ablation supports a conclusion only for that setting: put the dataset/configuration
+   qualifier in the title, `key` or `callout`, and repeat it when the conclusion reuses the
+   result. For every primary result, show its baseline and evaluation conditions. Check
+   whether the method needs a component that supplies order, position or another inductive
+   bias removed by the architecture. If a table is an excerpt, write `节选` / `excerpt` in
+   the caption and never rely on an omitted row elsewhere. Do not name an evidence domain
+   in the boundary or conclusion unless its relevant quantitative result was presented.
 
 ## 3. `build` — one call
 

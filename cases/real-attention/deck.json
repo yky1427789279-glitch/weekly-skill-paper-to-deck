@@ -1,157 +1,185 @@
 {
   "language": "zh",
+  "mode": "build",
+  "visual_engine": "studio",
+  "story": {
+    "question": "完全去除循环与卷积后，只靠注意力能否兼顾翻译质量与训练并行性？",
+    "main_claim": "在 WMT 2014 英德翻译上，Transformer 以完全基于注意力的架构达到 28.4 BLEU，并超过既有最佳结果。",
+    "key_evidence": ["Fig. 1", "Table 2", "Table 3"],
+    "boundary": "主要质量结论来自 WMT 2014 翻译；头数与维度消融仅限于 newstest2013 英德开发集及论文配置。"
+  },
   "slides": [
     {
       "role": "cover",
       "title": "Attention Is All You Need",
-      "subtitle": "抛弃循环与卷积、仅用注意力机制的序列转换模型",
-      "meta": ["Vaswani et al. · Google Brain / Google Research", "NeurIPS 2017 · 组会汇报"],
-      "notes": "今天讲 2017 年的 Transformer。核心问题：不做循环、不做卷积，只靠注意力能不能做好序列建模？答案是能，而且训练更便宜。我会按背景、方法、结果、消融、结论五部分来讲。",
-      "source": "p.1"
+      "subtitle": "Transformer：完全基于注意力的序列转导架构",
+      "meta": [
+        "Ashish Vaswani 等 · Google Brain / Google Research",
+        "NeurIPS 2017 · 组会论文汇报"
+      ],
+      "metrics": [
+        {"value": "28.4", "label": "WMT14 英德测试 BLEU", "source": "Table 2, p.8"},
+        {"value": "3.5 天", "label": "8×P100 · 大模型训练", "source": "p.8"}
+      ],
+      "notes": "开场先抛出架构取舍：如果完全拿掉循环和卷积，模型还能否保持翻译质量？这里的两个数字只用于定位论文影响力，详细比较留到结果部分。随后先回到循环网络为什么难以并行。",
+      "source": "p.1, p.8"
     },
     {
-      "role": "background",
-      "title": "RNN 的顺序计算成为序列建模的训练瓶颈",
-      "key": "循环网络的隐藏状态依赖前一时刻，无法在序列维度上并行。",
-      "bullets": [
-        {"text": "LSTM、GRU 等序列模型是当时翻译与语言建模的主流", "source": "p.2"},
-        {"text": "顺序依赖使训练无法在 token 维度并行，长序列代价高", "source": "p.2"},
-        {"text": "注意力机制已被用于 RNN 之外，但通常仍与循环网络耦合", "source": "§2, p.2"}
+      "role": "gap",
+      "title": "顺序计算是并行化的根本瓶颈",
+      "key": "研究问题：只靠注意力，能否兼顾翻译质量与训练效率？",
+      "cards": [
+        {"title": "循环网络", "text": "隐状态沿位置递推，样本内计算难以并行", "source": "§1, p.2"},
+        {"title": "卷积网络", "text": "任意位置的关联路径随距离线性或对数增长", "source": "§2, p.2"},
+        {"title": "已有线索", "text": "注意力可跨距离建模，但通常仍与循环网络联用", "source": "§1, p.2"}
       ],
-      "notes": "先交代背景：那时候最好的翻译模型都是 RNN。RNN 的问题不是效果，是算不动——每一步都要等上一步。引出问题：能不能把循环彻底拿掉，只用注意力？",
-      "source": "§1, p.2",
-      "time": 60
-    },
-    {
-      "role": "question",
-      "title": "能否只用自注意力，替代循环与卷积？",
-      "key": "把 Transformer 建成纯粹基于注意力的编码器—解码器，并验证它在翻译与解析上的表现。",
-      "bullets": [
-        {"text": "贡献一：提出第一个完全基于注意力的序列转换架构 Transformer", "source": "p.2"},
-        {"text": "贡献二：WMT 2014 英德翻译达到 28.4 BLEU，训练仅 3.5 天", "source": "p.1"},
-        {"text": "贡献三：泛化到英文成分句法解析，半监督设定达到 92.7", "source": "p.10"}
-      ],
-      "notes": "明确本文要回答的问题和三条贡献。重点强调第三条：这个架构不是只对翻译有效。下一页进入架构总览。",
-      "source": "p.2",
-      "time": 45
+      "notes": "可以把循环网络理解为沿时间步传递状态，后一步必须等待前一步。卷积虽能并行，却需要随距离增长的传播路径；因此问题不只是速度，也关乎长程依赖的学习。下一页看作者怎样重排编码器和解码器。",
+      "source": "§1, §2, p.2"
     },
     {
       "role": "figure",
-      "title": "Transformer：编码器—解码器各 6 层，子层间用残差连接与层归一化",
-      "key": "每个编码器层含多头自注意力 + 前馈网络；解码器额外插入对编码器的注意力。",
+      "title": "编码器—解码器以注意力堆叠取代循环",
+      "key": "堆叠注意力与前馈层，残差连接和层归一化贯穿两侧。",
       "figure": "FIG-S1-1",
-      "caption": "图 1 | Transformer 模型架构：左侧编码器，右侧解码器。",
+      "placement": "right",
+      "caption": "Fig. 1 | Transformer 编码器—解码器整体结构。",
       "bullets": [
-        {"text": "编码器与解码器均为 N = 6 层堆叠，模型维度 d_model = 512", "source": "§3.1, p.3"},
-        {"text": "前馈网络内层维度 d_ff = 2048", "source": "p.5"}
+        {"text": "编码器：每层含多头自注意力与逐位置前馈网络", "source": "§3.1, p.3"},
+        {"text": "解码器：增加编码器—解码器注意力，并遮蔽未来位置", "source": "§3.1, p.3"},
+        {"text": "配置：N=6，d_model=512，子层输出维度统一", "source": "§3.1, p.3"}
       ],
-      "notes": "指着图 1 讲：左边编码器、右边解码器，各 6 层。每个子层都套残差和层归一化。解码器比编码器多了中间那一层，用来读编码器的输出。",
-      "source": "§3, p.3",
-      "time": 60,
+      "notes": "先沿左侧输入向上走，再跨到右侧看编码信息如何进入解码。特别强调右侧的遮罩：它保证预测只能利用已经生成的内容，而不是偷看未来。接下来把橙色注意力模块拆开，看三个矩阵各做什么。",
+      "source": "Fig. 1, §3.1, p.3"
+    },
+    {
+      "role": "method",
+      "title": "Q·K 决定权重，缩放稳定 Softmax",
+      "key": "Query 与 Key 计算兼容性，归一化权重再对 Value 加权求和。",
+      "support_quote": "We compute the dot products of the query with all keys, divide each by √ d k , and apply a softmax function to obtain the weights on the values.",
+      "key_source": "§3.2.1, p.4",
+      "steps": [
+        {"label": "Q·Kᵀ", "text": "Query 与全部 Key 点积，衡量匹配程度", "source": "§3.2.1, p.4"},
+        {"label": "÷√dₖ", "text": "按 Key 维度缩放，避免 Softmax 梯度过小", "source": "§3.2.1, p.4"},
+        {"label": "Softmax→V", "text": "得到归一化权重，再对 Value 加权求和", "source": "§3.2, p.3–4"}
+      ],
+      "cards": [
+        {"title": "Query / Key", "text": "Query 发起匹配；Key 提供索引，二者维度均为 dₖ", "source": "§3.2.1, p.4"},
+        {"title": "Value / 输出", "text": "Value 承载待聚合信息，维度为 dᵥ；输出是其加权和", "source": "§3.2, p.3–4"}
+      ],
+      "callout": {"text": "Attention(Q,K,V) = softmax(QKᵀ / √dₖ) V", "source": "式(1), p.4"},
+      "notes": "用检索作直觉：Query 是当前要找什么，Key 用来比对，Value 才是最终取回的内容。点积随维度增大可能把 Softmax 推到饱和区，所以缩放不是装饰，而是优化稳定性。下一页把这一套计算复制成多个并行头。",
+      "source": "§3.2, §3.2.1, p.3–4",
       "instruction": 1
     },
     {
       "role": "method",
-      "title": "缩放点积注意力：用 Query 与 Key 的相似度对 Value 加权",
-      "key": "Attention(Q, K, V) = softmax(QKᵀ / √d_k) V；多头并行捕捉不同子空间。",
+      "title": "多头注意力并行覆盖不同表示子空间",
+      "key": "多个低维头并行计算再拼接投影，总成本接近单头全维度。",
       "steps": [
-        {"text": "Query 与 Key 做点积，除以 √d_k 防止 softmax 进入梯度极小区域", "source": "§3.2.1, p.4"},
-        {"text": "softmax 得到权重后对 Value 加权求和", "source": "p.4"},
-        {"text": "h = 8 个头并行，每头 d_k = d_v = 64，输出拼接后线性变换", "source": "§3.2.2, p.4"}
+        {"label": "独立投影", "text": "Q/K/V 经 h 组可学习线性变换，降至 dₖ 或 dᵥ", "source": "§3.2.2, p.4"},
+        {"label": "并行注意力", "text": "每个头执行缩放点积注意力，得到 dᵥ 维输出", "source": "§3.2.2, p.4–5"},
+        {"label": "拼接输出", "text": "连接所有头，再乘 Wᴼ 得到最终表示", "source": "§3.2.2, p.5"}
       ],
-      "notes": "这是方法的核心。Q、K、V 三个矩阵：Q 问我在找什么，K 是每个位置的标签，V 是内容。点积算相似度，除以根号 d_k 是为了数值稳定。多头就是把这个过程做 8 遍，每个头看 64 维，最后拼起来。",
-      "source": "§3.2, p.4",
-      "time": 90,
-      "instruction": 1
+      "cards": [
+        {"title": "论文配置", "text": "h=8，dₖ=dᵥ=d_model/h=64", "source": "§3.2.2, p.5"},
+        {"title": "为何多头", "text": "共同利用不同位置、不同表示子空间的信息", "source": "§3.2.2, p.5"}
+      ],
+      "notes": "重点不是简单复制同一份注意力，而是每组投影参数不同，因此各头能看到不同子空间。单头的加权平均容易混合信息，多头先分开再汇合；降维则控制整体计算量。机制讲完后，转到真正的翻译结果。",
+      "source": "§3.2.2, p.4–5"
     },
     {
-      "role": "result",
-      "title": "英德翻译达到 28.4 BLEU，超过此前所有模型 2 BLEU 以上",
-      "key": "大模型在 WMT 2014 英德任务上以 3.5 天 × 8 块 P100 完成，训练成本远低于对手。",
+      "role": "table",
+      "title": "WMT14 英德测试 BLEU 达 28.4",
+      "key": "大模型超过既有最佳单模型与集成结果，基础模型也全部领先。",
+      "support_quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+      "key_source": "Table 2, p.8",
       "table": {
-        "headers": ["模型", "英→德 BLEU", "英→法 BLEU", "训练代价 (EN-DE, FLOPs)"],
+        "headers": ["模型", "英德 BLEU"],
         "rows": [
-          ["ConvS2S Ensemble", "26.36", "41.29", "7.7×10¹⁹"],
-          ["Transformer (base)", "27.3", "38.1", "3.3×10¹⁸"],
-          ["Transformer (big)", "28.4", "41.8", "2.3×10¹⁹"]
+          ["GNMT + RL", "24.6"],
+          ["ConvS2S", "25.16"],
+          ["ConvS2S Ensemble", "26.36"],
+          ["Transformer (base)", "27.3"],
+          ["Transformer (big)", "28.4"]
         ],
-        "caption": "表 2 | 新科技 2014 测试集上的 BLEU 与训练代价（节选）",
         "source": "Table 2, p.8"
       },
-      "bullets": [
-        {"text": "比此前最佳结果（含集成模型）高出 2.0 BLEU 以上", "source": "§6.1, p.8"}
-      ],
-      "callout": "28.4 BLEU · 训练 3.5 天",
-      "notes": "主结果。看表格最后一行：28.4 BLEU，比 ConvS2S 的集成模型高 2 个 BLEU 以上，但训练代价只有它的三分之一。基础模型 27.3 也已经超过所有已发表模型。注意英法方向表中是 41.8。",
-      "source": "§6.1, p.8",
-      "time": 75,
+      "caption": "Table 2 节选 | WMT 2014 英德 newstest2014 测试集。",
+      "callout": {"text": "28.4 vs 26.36：超过既有最佳结果 2.0 BLEU 以上", "source": "Table 2, §6.1, p.8"},
+      "notes": "先确认这里读的是测试集，不要与下一页开发集混淆。基线中既有单模型也有集成；大模型代表质量上限，基础模型说明增益并非只来自扩大参数。接下来把测试集结论放下，转看开发集的控制变量实验。",
+      "source": "Table 2, §6.1, p.8",
       "instruction": 2
     },
     {
       "role": "table",
-      "title": "消融：8 个头、64 维键的基线配置接近最优",
-      "key": "头数过多或过少都掉点；减小键维度伤害更大，说明容量与可分辨性同样重要。",
+      "title": "开发集消融：单头与过多头都不优",
+      "key": "Table 3(A) 固定计算量，仅支持该开发集与配置下的判断。",
+      "support_quote": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.",
+      "key_source": "Table 3, §6.2, p.9",
       "table": {
-        "headers": ["变量", "配置", "开发集 PPL", "开发集 BLEU"],
+        "headers": ["设置", "头数 h", "dₖ", "dᵥ", "BLEU（dev）"],
         "rows": [
-          ["基线", "h=8, d_k=64", "4.92", "25.8"],
-          ["头数 A", "h=1", "5.29", "24.9"],
-          ["头数 A", "h=4", "5.00", "25.5"],
-          ["头数 A", "h=32", "5.01", "25.4"],
-          ["键维度 B", "d_k=16", "5.16", "25.1"],
-          ["键维度 B", "d_k=128", "4.91", "25.8"]
+          ["base", "8", "64", "64", "25.8"],
+          ["(A)", "1", "512", "512", "24.9"],
+          ["(A)", "4", "128", "128", "25.5"],
+          ["(A)", "16", "32", "32", "25.8"],
+          ["(A)", "32", "16", "16", "25.4"]
         ],
-        "caption": "表 3 | 架构变体在英德开发集 newstest2013 上的表现（节选）",
         "source": "Table 3, p.9"
       },
-      "notes": "消融实验回答两个问题：头数多少合适？键维度能不能缩小？看左半边：头数 1 个掉到 24.9，32 个也掉到 25.4，8 个最好。看右半边：键维度从 64 缩到 16 掉了 0.7 个点，说明容量不够不行。",
-      "source": "§6.2, p.9",
-      "time": 60,
+      "caption": "Table 3 节选 | base 与 (A)；英德 newstest2013 开发集，无检查点平均。",
+      "callout": {"text": "开发集：单头比最佳设置低 0.9 BLEU，过多头也不利", "source": "§6.2, p.9"},
+      "notes": "读表时沿着头数从少到多扫描，最优点不是越多越好；基础配置和十六头在开发集上并列，而单头明显落后。这里没有检查点平均，而且只改变表中所列设置，所以不能把它当成普适排序。下一页转向另一个容易被注意力忽略的要素：顺序。",
+      "source": "Table 3, §6.2, p.9",
       "instruction": 3
     },
     {
-      "role": "comparison",
-      "title": "自注意力以 O(1) 顺序操作换取 O(n²·d) 的计算量",
-      "key": "当序列长度 n 小于表示维度 d 时，自注意力每层比循环网络更快。",
-      "table": {
-        "headers": ["层类型", "每层复杂度", "顺序操作", "最大路径长度"],
-        "rows": [
-          ["自注意力", "O(n²·d)", "O(1)", "O(1)"],
-          ["循环", "O(n·d²)", "O(n)", "O(n)"],
-          ["卷积", "O(k·n·d²)", "O(1)", "O(log_k(n))"]
-        ],
-        "caption": "表 1 | 不同层类型的复杂度、顺序操作数与最大路径长度",
-        "source": "Table 1, p.6"
-      },
-      "notes": "解释为什么快：自注意力的顺序操作是常数级，所有位置同时算，适合硬件并行。代价是复杂度随序列长度平方增长，所以对超长序列不划算。这也是后续工作研究的方向。",
-      "source": "§4, p.6",
-      "time": 45
+      "role": "method",
+      "title": "去掉循环后，位置编码补上顺序信息",
+      "key": "自注意力本身不提供序列顺序，位置编码必须与词嵌入相加。",
+      "support_quote": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence.",
+      "key_source": "§3.5, p.6",
+      "steps": [
+        {"label": "相加注入", "text": "在编码器和解码器底部，将位置编码加到词嵌入", "source": "§3.5, p.6"},
+        {"label": "正弦 / 余弦", "text": "不同维度采用不同频率，位置编码维度等于 d_model", "source": "§3.5, p.6"},
+        {"label": "相对偏移", "text": "PE(pos+k) 可表示为 PE(pos) 的线性函数", "source": "§3.5, p.6"}
+      ],
+      "cards": [
+        {"title": "顺序归纳偏置", "text": "没有循环或卷积，必须显式注入相对或绝对位置", "source": "§3.5, p.6"},
+        {"title": "设计取舍", "text": "学习式位置嵌入效果接近；正弦方案可能支持长度外推", "source": "§3.5, p.6"}
+      ],
+      "notes": "注意力计算对输入集合做匹配，并不会天然知道哪个词在前。作者把位置向量直接加到嵌入上，让后续层同时看到词义和位置；正弦与余弦的相对偏移性质是选择固定函数的重要原因。接下来集中说明这些设计仍有哪些限制。",
+      "source": "§3.5, p.6"
     },
     {
       "role": "limitation",
-      "title": "边界：序列长度受平方复杂度限制，位置信息依赖正弦编码",
-      "bullets": [
-        {"text": "自注意力复杂度随 n 平方增长，长序列开销大于循环网络", "source": "§4, p.6"},
-        {"text": "位置信息由固定的正弦/余弦编码注入，而非学习得到", "source": "§3.5, p.6"},
-        {"text": "实验限于翻译与句法解析两项任务", "source": "p.10"}
+      "title": "优势有边界：长序列成本与自回归解码仍在",
+      "key": "训练更可并行，不等于所有长度都更快或生成完全并行。",
+      "cards": [
+        {"title": "序列长度", "text": "每层复杂度 O(n²·d)；论文仅在 n<d 时主张快于循环层", "source": "Table 1, §4, p.6–7"},
+        {"title": "有效分辨率", "text": "加权平均会降低有效分辨率，多头用于缓解", "source": "§2, p.2"},
+        {"title": "顺序生成", "text": "解码器仍自回归逐 token 生成，减少顺序性留作未来工作", "source": "§3, p.2；§7, p.10"},
+        {"title": "消融外推", "text": "头数结论仅来自英德 newstest2013 开发集设定", "source": "Table 3, p.9"}
       ],
-      "notes": "诚实地讲局限：第一，平方复杂度；第二，位置编码是手工设计的，当时没有对比学习式编码的结论；第三，只在两个任务上验证过。",
-      "source": "p.6",
-      "time": 40
+      "notes": "这里要把训练并行和推理并行分开：前者受益明显，后者仍受逐步生成约束。也不要把长序列场景套用到相同效率结论，注意力矩阵本身会带来平方项。最后收束时，只保留论文实际证据支持的主张。",
+      "source": "§2, §3, §4, §6.2, §7, p.2, p.6–10"
     },
     {
       "role": "conclusion",
-      "title": "结论：注意力机制本身就足以支撑高质量序列转换",
+      "title": "注意力支撑高质量翻译，顺序信息仍不可缺",
+      "key": "论文证明了该架构在所报告翻译实验中的质量与训练效率优势。",
       "takeaways": [
-        {"text": "纯注意力架构在英德翻译上达到 28.4 BLEU，训练成本显著更低", "source": "p.8"},
-        {"text": "同一架构在英文成分句法解析上达到 92.7，无需任务特定调优", "source": "p.10"},
-        {"text": "多头注意力与缩放点积是架构的两个关键设计", "source": "p.4"}
+        {"text": "架构：以多头注意力替代循环与卷积，提升训练并行性", "source": "§7, p.10"},
+        {"text": "结果：WMT14 英德测试 28.4 BLEU，领先既有最佳结果", "source": "Table 2, p.8"},
+        {"text": "机制：Q/K 匹配、缩放、V 加权；位置编码补充顺序", "source": "§3.2.1, p.4；§3.5, p.6"}
       ],
-      "boundary": "后续方向：推广到文本以外的输入输出模态，以及处理更长序列",
-      "notes": "回到开头的问题：不用循环行不行？行。三个要点：效果更好、更便宜、可迁移。最后指出论文自己提的方向——多模态和长序列，这正是后来几年的研究主线。谢谢大家。",
-      "source": "§7, p.10",
-      "time": 45
+      "boundary": {"text": "头数与维度结论限于 newstest2013 英德开发集；长序列和更少顺序生成仍需研究。", "source": "Table 3, §7, p.9–10"},
+      "notes": "回到开场问题，答案是在所报告的翻译实验中成立，而不是对所有序列任务无条件成立。讨论时可以围绕两点展开：位置归纳偏置怎样影响下游迁移，以及头数消融为什么必须限定在开发集语境。汇报到此，欢迎围绕这两个边界提问。",
+      "source": "§3.2.1, §3.5, §6.1, §7, p.4, p.6, p.8, p.10"
     }
   ],
-  "uncertainty": ["论文正文 §6.1 写英法方向 41.0 BLEU，而表 2 与摘要为 41.8，本汇报以表 2 为准。"]
+  "uncertainty": [
+    "表 3 消融来自 newstest2013 英德开发集，不能视作独立测试集结论。",
+    "论文未证明正弦位置编码必然可外推至更长序列；原文表述为可能。"
+  ]
 }

@@ -391,7 +391,17 @@ def run_finalize(
     current_events = read_json(work / "current_build_events.json", default=None)
     event_source = current_events if isinstance(current_events, list) else (state.get("events") or [])
     blank_figure_events = [e for e in event_source if e.get("kind") == "figure_blank"]
-    blank_figure_slides = {int(e.get("slide")) for e in blank_figure_events if e.get("slide")}
+    missing_figure_events = [e for e in event_source if e.get("kind") == "figure_missing"]
+    omitted_figure_events = blank_figure_events + missing_figure_events
+    omitted_figure_slides = {int(e.get("slide")) for e in omitted_figure_events if e.get("slide")}
+    chart_events = [e for e in event_source if e.get("kind") == "chart_rendered" and e.get("slide")]
+    for e in chart_events:
+        pos = int(e["slide"]) - 1
+        if 0 <= pos < len(plan.get("slides") or []):
+            plan["slides"][pos]["_chart_rendered"] = {
+                "label_column": e.get("label_column"), "value_column": e.get("value_column"),
+                "row_count": e.get("row_count"),
+            }
     mode = plan.get("mode") or brief.get("mode") or "build"
     # adapt mode with a distinct supplied target template: the deck is rebuilt on that
     # template (starting deck supplies content), so the template is the inheritance reference.
@@ -616,7 +626,7 @@ def run_finalize(
                 slides_claims[0]["evidence"] = ids
         else:
             for field, text in visible_texts(entry, plan):
-                if pos in blank_figure_slides and field.startswith("figure."):
+                if pos in omitted_figure_slides and field.startswith("figure."):
                     continue
                 claim_counter += 1
                 field_ids = list(dict.fromkeys(_field_evidence_ids(entry, field, ids)))
@@ -703,8 +713,8 @@ def run_finalize(
                         "method": (figures_by_id.get(entry["figure"]["id"]) or {}).get("method"),
                         "redrawable": (figures_by_id.get(entry["figure"]["id"]) or {}).get("redrawable"),
                         "caption": norm_text(entry["figure"].get("caption", "")),
-                        "rendered": pos not in blank_figure_slides,
-                        "issue": "blank_not_placed" if pos in blank_figure_slides else None,
+                        "rendered": pos not in omitted_figure_slides,
+                        "issue": next(("missing_not_placed" if e.get("kind") == "figure_missing" else "blank_not_placed" for e in omitted_figure_events if e.get("slide") and int(e["slide"]) == pos), None) if pos in omitted_figure_slides else None,
                     }
                     for _ in [0]
                     if isinstance(entry.get("figure"), dict) and entry["figure"].get("id")
@@ -732,7 +742,7 @@ def run_finalize(
         if not is_untouched:
             hay = _compact_cmp(" ".join(t.get("text", "") for t in deck_slide.get("texts", [])))
             for field, text in list(visible_texts(entry, plan)) + list(table_cell_texts(entry)):
-                if pos in blank_figure_slides and field.startswith("figure."):
+                if pos in omitted_figure_slides and field.startswith("figure."):
                     continue
                 key = _compact_cmp(text)
                 if len(key) >= 2 and key not in hay:
@@ -898,15 +908,17 @@ def run_finalize(
         if not has_caption:
             missing_captions.append(s["slide"])
             fig_warns.append(f"slide {s['slide']}: figure has no visible caption")
-    fig_status = "fail" if fig_issues else ("warn" if fig_warns or blank_figure_events else "pass")
+    fig_status = "fail" if fig_issues else ("warn" if fig_warns or omitted_figure_events else "pass")
     for e in blank_figure_events:
         fig_warns.append(f"slide {e.get('slide')}: {e.get('figure')} was blank/near-blank and was not placed; replace with source-backed content")
+    for e in missing_figure_events:
+        fig_warns.append(f"slide {e.get('slide')}: {e.get('figure')} was missing and was not placed; replace the reference or use source-backed content")
     checks.append(
         _check(
             "figure_policy",
             "Figures come from real sources, keep aspect ratio (no crop) and carry captions; blank rasters are rejected",
-            fig_status if figure_slides or blank_figure_events else "pass",
-            actual={"figure_slides": figure_slides, "low_ppi": low_ppi, "missing_captions": missing_captions, "blank_not_placed": blank_figure_events},
+            fig_status if figure_slides or omitted_figure_events else "pass",
+            actual={"figure_slides": figure_slides, "low_ppi": low_ppi, "missing_captions": missing_captions, "blank_not_placed": blank_figure_events, "missing_not_placed": missing_figure_events},
             detail="; ".join(fig_issues + fig_warns) if (fig_issues or fig_warns) else ("all pictures uncropped with captions" if figure_slides else "no figures used"),
         )
     )

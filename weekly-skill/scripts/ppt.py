@@ -789,6 +789,7 @@ class Converter:
             "time_budget_sec": deck.get("time_budget_sec") or brief.get("time_budget_sec"),
             "time_budget_source": brief.get("time_budget_source"),
             "story": deck.get("story") if isinstance(deck.get("story"), dict) else {},
+            "visual_engine": str(deck.get("visual_engine") or "studio"),
             "title": deck.get("title") or brief.get("title"),
             "subtitle": deck.get("subtitle") or brief.get("subtitle"),
             "requested_slide_count": brief.get("requested_slide_count"),
@@ -937,6 +938,24 @@ class Converter:
                     bullets.append({"text": text, "evidence": self.resolve(src, where), **({"level": 1} if isinstance(b, dict) and b.get("level") else {})})
         if provided_bullets:
             s["bullets"] = bullets
+        # Studio-only semantic components. They remain ordinary auditable plan data;
+        # legacy rendering ignores them, and edit/adapt never invokes Studio.
+        if e.get("cards"):
+            s["cards"] = [
+                {"title": str(c.get("title") or c.get("label") or "").strip(),
+                 "text": str(c.get("text") or c.get("body") or "").strip(),
+                 "evidence": self.resolve(c.get("source") or c.get("evidence"), where)}
+                for c in _as_list(e.get("cards")) if isinstance(c, dict)
+            ]
+        if e.get("metrics"):
+            s["metrics"] = [
+                {"value": str(m.get("value") or "").strip(),
+                 "label": str(m.get("label") or m.get("text") or "").strip(),
+                 "evidence": self.resolve(m.get("source") or m.get("evidence"), where)}
+                for m in _as_list(e.get("metrics")) if isinstance(m, dict)
+            ]
+        if isinstance(e.get("chart"), dict):
+            s["chart"] = dict(e["chart"])
         slide_ids = self.resolve(e.get("source"), where)
         for eid in s.get("claim_evidence") or []:
             if eid not in slide_ids:
@@ -1005,6 +1024,8 @@ class Converter:
         ids = list(slide_ids)
         for b in bullets:
             ids.extend(b.get("evidence") or [])
+        for component in (s.get("cards") or []) + (s.get("metrics") or []):
+            ids.extend(component.get("evidence") or [])
         fig_item = s.get("figure")
         if isinstance(fig_item, dict) and fig_item.get("id") in self.figures_by_id:
             cap = self.figures_by_id[fig_item["id"]].get("caption_evidence_id")
@@ -1033,7 +1054,8 @@ class Converter:
         if ids:
             s["evidence"] = ids
         if e.get("source"):
-            s["source_anchor"] = str(e["source"])
+            raw_anchor = e.get("source")
+            s["source_anchor"] = "; ".join(str(x) for x in raw_anchor) if isinstance(raw_anchor, (list, tuple)) else str(raw_anchor)
         # ---- advisory auto-fixes for NEW slides only: an existing slide keeps what the model did not touch ----
         if not is_existing and role not in planlib.ADMIN_ROLES and not norm_claim(s.get("claim")) and s.get("title"):
             s["claim"] = str(s["title"]).strip()          # claim-style title doubles as the claim (band hidden)
