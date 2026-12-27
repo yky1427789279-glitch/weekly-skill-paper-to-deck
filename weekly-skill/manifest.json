@@ -17,8 +17,8 @@
     },
     {
       "path": "examples/result.example.json",
-      "bytes": 15898,
-      "sha256": "35bedbc886ee44d05727bbd17e3f1fd9afe9f711c882d7a813c87b4c524e4730"
+      "bytes": 15910,
+      "sha256": "8104f87f52af3ef0f6d9034b794d5e5ee83e5fd1a133f144108e1b916d37f44f"
     },
     {
       "path": "GITHUB_URL.txt",
@@ -57,8 +57,8 @@
     },
     {
       "path": "scripts/ppt.py",
-      "bytes": 141103,
-      "sha256": "2b11c361b582232126550f7021f0a6fa8cbdb2ddc2d3f7cea976a2b98565c372"
+      "bytes": 141124,
+      "sha256": "5d9f246013d91f7f74438e300e29f2db50dfb0b008b067d380ac358c8be5b121"
     },
     {
       "path": "scripts/requirements.txt",
@@ -123,7 +123,7 @@
     {
       "path": "SUBMISSION.md",
       "bytes": 13950,
-      "sha256": "89127472e0716f8ee8f67da6c6d7225c6296123ff68e0021960d7cb6950ad4b6"
+      "sha256": "81533699452c54d9028196e4ae19cec4e6c22177ff353a0ec8955947c3ef43f3"
     }
   ]
 }

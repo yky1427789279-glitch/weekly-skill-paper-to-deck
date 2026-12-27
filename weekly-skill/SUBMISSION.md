@@ -124,7 +124,7 @@ compliance_checks, exceptions` + `slides[]`、`human_review`、`uncertainty`、`
 | PDF 加密 | `PDF_PASSWORD_REQUIRED`（不再误报为扫描版） | 不猜内容；其他材料继续；**状态降为 partial** | 6 项断言 |
 | 模板占位符不足 | Environment 段落 + `TEMPLATE_PLACEHOLDERS_SPARSE` | 模板自有版式上放原生文本框，母版不动 | 仅空白版式模板 5 项断言 |
 | 字体缺失 | 构建前报告主题字体 vs 本机字体；导出后 `render_fonts` | 保留主题，披露替换 | 环境 report 断言 |
-| 页数超限 | 精确值 / 区间两种语义 | 裁 agenda/section、补 closing/agenda；内容页不静默丢弃 | 8–10 区间 6 项断言 |
+| 页数超限 | 精确值 / 区间两种语义 | 裁 agenda/section、补 closing/agenda；内容页不静默丢弃 | 8–10 区间 7 项断言 |
 
 另外：6 条长要点在窄栏溢出 → 5 条移入讲稿、无裁切、`ok`；超过硬宽度上限的标题 + 8 条要点 + 缺标题/缺备注的
 "潦草 deck.json" → 4 类机械修复后 `ok`；锁定页被改 → 改动丢弃、页面与起始 deck 逐字一致；

@@ -2334,7 +2334,7 @@ def cmd_verify(args) -> int:
         cm = res.get("content_map") or []
         admin = {"cover", "closing", "agenda", "section", "references"}
         content = [c for c in cm if isinstance(c, dict) and str(c.get("role") or "") not in admin]
-        with_loc = sum(1 for c in content if c.get("locator") or c.get("source_anchor") or c.get("evidence_count"))
+        with_loc = sum(1 for c in content if c.get("locator") or c.get("source_anchor") or c.get("evidence_count") or c.get("evidence"))
         add("result.content_map", bool(cm) and (not content or with_loc == len(content)) and (len(cm) == n_slides if n_slides else True), f"{with_loc}/{len(content)} content slides with a source locator" + (f"; {len(cm)} entries for {n_slides} slides" if n_slides else ""))
         hr = res.get("human_review") or {}
         flagged_n = len(hr.get("unmatched_numbers") or []) + len(hr.get("exempted_numbers") or [])
