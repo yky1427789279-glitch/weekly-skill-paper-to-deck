@@ -146,7 +146,7 @@ def t3_sparse_template():
     for d in (work, out):
         if d.exists():
             shutil.rmtree(d)
-    rc, log = run(["inspect", "--input", str(case), "--work", str(work), "--output", str(out), "--no-draft"])
+    rc, log = run(["inspect", "--input", str(case), "--work", str(work), "--output", str(out)])
     check("sparse: brief flags the sparse template", "sparse template" in log)
     rc, log, conv, res, out = build(case, "sparse", copy.deepcopy(BASE))
     prs = deck_pptx(out)
@@ -253,7 +253,7 @@ def t9_nested():
 
 
 def t10_draft():
-    print("T10 inspect writes a safety-net draft before deck.json exists")
+    print("T10 inspect: clean output by default (skeleton only); --draft gives the extractive safety net")
     case = fresh("draft")
     work, out = PROBE / "wb_draft", PROBE / "ob_draft"
     for d in (work, out):
@@ -261,10 +261,18 @@ def t10_draft():
             shutil.rmtree(d)
     rc, log = run(["inspect", "--input", str(case), "--work", str(work), "--output", str(out)])
     res = load(out / "result.json") if (out / "result.json").is_file() else {}
-    check("draft: pptx + pdf exist right after inspect", (out / "presentation.pptx").is_file() and (out / "presentation.pdf").is_file())
-    check("draft: labelled draft in result.json", (res.get("draft") or {}).get("kind") == "safety_net" and "DRAFT" in str(res.get("status_reason")))
-    check("draft: 7 slides (requested count)", (out / "presentation.pptx").is_file() and len(deck_pptx(out).slides) == 7)
-    check("draft: environment section in brief", "## Environment" in log and "theme fonts" in log)
+    check("inspect default: result.json skeleton written", bool(res) and res.get("status") == "partial" and not res.get("draft"))
+    check("inspect default: no pptx / pdf in the output folder yet", not (out / "presentation.pptx").exists() and not (out / "presentation.pdf").exists())
+    check("inspect default: environment section in brief", "## Environment" in log and "theme fonts" in log)
+    work2, out2 = PROBE / "wb_draft2", PROBE / "ob_draft2"
+    for d in (work2, out2):
+        if d.exists():
+            shutil.rmtree(d)
+    rc2, log2 = run(["inspect", "--input", str(case), "--work", str(work2), "--output", str(out2), "--draft"])
+    res2 = load(out2 / "result.json") if (out2 / "result.json").is_file() else {}
+    check("inspect --draft: pptx + pdf exist right away", (out2 / "presentation.pptx").is_file() and (out2 / "presentation.pdf").is_file())
+    check("inspect --draft: labelled draft in result.json", (res2.get("draft") or {}).get("kind") == "safety_net" and "DRAFT" in str(res2.get("status_reason")))
+    check("inspect --draft: 7 slides (requested count)", (out2 / "presentation.pptx").is_file() and len(deck_pptx(out2).slides) == 7)
     rc, log, conv, res, out = build(case, "draft_after", copy.deepcopy(BASE))
     check("draft: build replaces it (draft marker gone)", not res.get("draft") and res.get("status") == "ok")
 
@@ -273,7 +281,7 @@ def t11_equations():
     print("T11 'Eq. N' is a citable locator")
     case = fresh("eq")
     rc, log, conv, res, out = build(case, "eq", copy.deepcopy(BASE))
-    rc_i, ilog = run(["inspect", "--input", str(case), "--work", str(PROBE / "wb_eq_i"), "--output", str(PROBE / "ob_eq_i"), "--no-draft"])
+    rc_i, ilog = run(["inspect", "--input", str(case), "--work", str(PROBE / "wb_eq_i"), "--output", str(PROBE / "ob_eq_i")])
     check("eq: inspect does not crash and lists the equations section when present", rc_i == 0 and ("## Equations" in ilog or "Equations" not in ilog))
 
 

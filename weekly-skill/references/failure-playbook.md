@@ -67,9 +67,8 @@ PASS / WARN / FAIL rows — fix the FAIL rows and rebuild.
 
 Priority when requests/time run low: (1) workorder instructions actually addressed,
 (2) numbers, units, captions, figure fidelity, (3) a valid `presentation.pptx` +
-`result.json` (both exist right after `inspect` as the safety-net draft, and again
-after the first `build`), (4) a revision pass on the montage. Never start a third
-`build` if the clock is close to the limit.
+`result.json` (both exist right after the first `build`), (4) a revision pass on the
+montage. Never start a third `build` if the clock is close to the limit.
 
 ## Never
 

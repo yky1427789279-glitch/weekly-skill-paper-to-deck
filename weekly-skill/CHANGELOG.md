@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.2.0 — 2026-12-27
+
+The 3.1.0 submission scored **69.67**, 5 points below the 3.0.0 submission (74.67); the platform
+does not disclose per-check scores. Across the four proxy cases 3.1.0's repairs and audits never
+fired on normal input (0 triggers), so the one behaviour change a graded run could see was that
+`inspect` wrote an extractive safety-net draft into `/app/output` (v1 = draft, output folder
+non-empty before the author's build). That default is reverted; everything else from 3.1.0 is
+kept — it is inert on normal decks and only acts on the edge conditions it was written for.
+
+### Changed
+
+- `inspect` writes only the `result.json` skeleton again (plus `work/`). The safety-net draft is
+  opt-in: `inspect --draft` (or `SLIDESKILL_DRAFT=1`) still produces the extractive PPTX + PDF
+  marked `draft`; the first `build` is version v1 again.
+- SKILL.md / README / failure-playbook: draft paragraph removed from the default flow.
+
 ## 3.1.0 — 2026-12-27
 
 Item-by-item audit of the task statement after the first platform evaluation of 3.0.0 (74.67).

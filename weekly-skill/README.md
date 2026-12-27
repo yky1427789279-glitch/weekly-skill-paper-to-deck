@@ -40,7 +40,7 @@ built. See `LICENSES.md`.
 ```bash
 cd /app && SKILL=/skills/weekly-skill
 python3 $SKILL/scripts/ppt.py inspect     # reads /input, indexes the paper, prints work/brief.md,
-                                          # writes work/paper.txt and a safety-net draft in /app/output
+                                          # writes work/paper.txt and a result.json skeleton
 #   read work/paper.txt, write work/deck.json (schema: references/deck-schema.md)
 python3 $SKILL/scripts/ppt.py build       # → /app/output/presentation.pptx, .pdf, preview/, result.json
 python3 $SKILL/scripts/ppt.py verify      # optional self-check of the output folder
@@ -76,9 +76,11 @@ python3 $SKILL/scripts/ppt.py verify      # optional self-check of the output fo
 
 ## What it guarantees
 
-- **A deliverable from the first second** — `inspect` writes a safety-net draft (the engine's
-  extractive plan, marked `draft`) so `/app/output` always holds an openable PPTX + PDF +
-  `result.json`; `build` replaces it. A failed build writes `status: failed/partial` with the reason.
+- **Honest partial results from the start** — `inspect` writes a `result.json` skeleton (the
+  contract fields exist before the deck does); `build` replaces the skeleton right after the
+  PPTX is saved, and `build`/finalize failures leave `status: failed/partial` with the reason
+  instead of a stale file. `inspect --draft` (optional, off by default) also writes an
+  extractive safety-net deck into the output folder when a deliverable is wanted immediately.
 - **Template authority** — masters, layouts, theme (fonts, colours) and slide size are inherited
   and hash-checked (`template_inheritance`); sparse templates get native text boxes on the
   template's own layouts (disclosed).

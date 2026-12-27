@@ -1,9 +1,10 @@
-# SUBMISSION — `weekly-skill` 3.1：论文 → 学术 PPT（两步命令、证据可追溯、机械问题自动修复）
+# SUBMISSION — `weekly-skill` 3.2：论文 → 学术 PPT（两步命令、证据可追溯、机械问题自动修复）
 
 > 本提交物是一个可安装的 Skill 包（根目录 `SKILL.md`，`name: weekly-skill`）。平台安装到
 > `/skills/weekly-skill` 后，由官方 DeepSeek Harness 在 3 个固定案例上运行。提交包只含
 > UTF-8 文本文件，不含任何二进制、预制答案或账号凭证。作品仓库：见 `GITHUB_URL.txt`。
-> 本版（3.1）相对第一次提交（3.0.0，平台评分 74.67）逐项对照题面做了加固，改动与依据见文末。
+> 本版（3.2）相对第一次提交（3.0.0，平台评分 74.67）逐项对照题面做了加固，并把 3.1 的
+> `inspect` 默认草稿改为 `--draft` 可选项；改动、提交历史与依据见文末。
 
 ## 好任务：这道题解决什么真实问题
 
@@ -30,7 +31,7 @@
 
 ```bash
 python3 /skills/weekly-skill/scripts/ppt.py inspect   # 读 /input，索引论文，打印 brief.md，
-                                                    # 写 result.json 骨架 + 一份可打开的安全网草稿
+                                                    # 写 contract 形状的 result.json 骨架
 #   读 work/paper.txt（带 [p.N] 页标记），写 work/deck.json（一页一个对象）
 python3 /skills/weekly-skill/scripts/ppt.py build     # → /app/output/presentation.pptx + PDF + 预览 + result.json
 python3 /skills/weekly-skill/scripts/ppt.py verify    # 可选：对成品目录做一次独立自查
@@ -39,9 +40,10 @@ python3 /skills/weekly-skill/scripts/ppt.py verify    # 可选：对成品目录
 `inspect` 一次输出作者需要的全部信息：模式（build/edit/adapt）、**页数（精确值或区间）**、语言、
 模板布局、起始 deck 各页、**workorder 指令与约束**、图表 id（示意图带 `[schematic]` 标记）、
 可引用的公式（`Eq. N`）、关键数字、带页码的论文大纲；外加 **Environment**（LibreOffice、主题字体
-与本机字体、模板占位符、运行时资源）和 **Input notes**（加密 PDF、缺模板……）。它同时用引擎的
-抽取式计划写出一份**安全网草稿**（PPTX + PDF，`result.json` 标 `draft`），落实运行契约里的
-"save honest partial deliverables early"——模型若在写稿前耗尽预算，输出目录里也有一份可打开的成果。
+与本机字体、模板占位符、运行时资源）和 **Input notes**（加密 PDF、缺模板……）。它写出 contract
+形状的 `result.json` 骨架（result-first：中断也有诚实的结果），输出目录其余内容保持干净——第一个
+`build` 就是 v1。需要"立即可打开"的成果时可加 `inspect --draft`（默认关）：用引擎的抽取式计划写出
+一份 PPTX + PDF 并在 `result.json` 标 `draft`，`build` 会替换它。
 
 `deck.json` 用**人类可读定位**而非不透明 id：`"source": "p.4"`、`"Fig. 2"`、`"Table 1"`、
 `"Eq. 3"`、`"§3.1"` 或 14 字以上的原文引用。角色决定版面：`method` → 编号步骤卡片 + 箭头；
@@ -134,12 +136,19 @@ compliance_checks, exceptions` + `slides[]`、`human_review`、`uncertainty`、`
 ### 与上一版的对比
 
 同系列题「学术 PPT 生成与编辑」上一版（v2.0.1：18 命令、7 步流程、不透明 evidence id、阻断式校验）
-平台 62–64 分。本题第一次提交（v3.0.0：2 命令 + 1 JSON）平台 **74.67**（主办方不公开逐项扣分，
-参赛者也无法看到自己 attempt 的评分日志）。本版 3.1 按赛题逐项核对后的改动：
+平台 62–64 分。本题提交历史（主办方不公开逐项扣分，参赛者也无法看到自己 attempt 的评分日志）：
 
-| 题面要求 | 3.0.0 的缺口 | 3.1 |
+| 提交 | 版本 | 平台分 | 说明 |
+|---|---|---|---|
+| 第 1 次 | v3.0.0 | **74.67** | 2 命令 + 1 JSON |
+| 第 2 次 | v3.1.0 | 69.67 | 逐项加固；本地 4 个代理案例上修复/审计 0 触发，唯一在正常流程中生效的新行为是 `inspect` 默认往输出目录写抽取式草稿 → 本版改为 `--draft` 可选项、默认关 |
+| 第 3 次 | v3.2.0 | 待评 | = v3.1.0 减默认草稿（输出目录起点与 3.0.0 相同） |
+
+v3.1.0 → v3.2.0 的核对表（题面要求 → 3.0.0 的缺口 → 现在）：
+
+| 题面要求 | 3.0.0 的缺口 | 3.1/3.2 |
 |---|---|---|
-| 运行契约："Save honest partial deliverables early" | 只有 result.json 骨架，`inspect` 后没有 PPTX | `inspect` 写安全网草稿（PPTX + PDF + result.json） |
+| 运行契约："Save honest partial deliverables early" | 只有 result.json 骨架 | result.json 骨架 + `build` 后立即的检查点；`inspect --draft` 可选草稿 |
 | 可靠体验/异常处理：PDF 加密 | 无显式识别，误报"扫描版" | `PDF_PASSWORD_REQUIRED` / `PDF_ENCRYPTED_OPENED`，状态降级 |
 | 可靠体验/异常处理：页数超限 | 只认"精确页数"，区间被当成精确值 | 精确 / 区间 / 自由三种策略 |
 | 可靠体验/异常处理：占位符不足、字体缺失 | 只在导出后告警 | 构建前 Environment 报告 + 记录 |
@@ -155,7 +164,7 @@ compliance_checks, exceptions` + `slides[]`、`human_review`、`uncertainty`、`
 
 - 新增能力：人类可读定位 → 证据单元的自动解析（含公式）；不可阻断的数字/单位/引用/术语审计；
   计划机械修复（全文保留）；版面试渲染后溢出要点迁入讲稿；edit/adapt 稀疏写入 + 原序保留；
-  result-first + 安全网草稿。
+  result-first 骨架（可选 `--draft` 安全网草稿）。
 - 方法改进：从"模型适配管线"转为"管线适配模型"——在 64 请求预算内把智力预算留给读论文，
   把一切可机械判定的事交给脚本并**如实报告**。
 - 与已有方案的边界：
@@ -165,7 +174,7 @@ compliance_checks, exceptions` + `slides[]`、`human_review`、`uncertainty`、`
   | 通用 PPT 生成（python-pptx / PptxGenJS 直接调用） | 需自己实现 | 无 | 无 | 手动 | 手动 | 无 |
   | 手工排版 | 人工套版 | 人工核对 | 人工核对 | 人工 | 人工 | 人工 |
   | 参考技能 academic-ppt-cn | 静态 QA | 设计时规则 | 设计时规则 | 设计时规则 | 设计时规则 | — |
-  | **weekly-skill 3.1** | 哈希校验 + 23 项检查 | claim → 页 → 原文 | 自动、可报告 | 自动迁入讲稿 | 检查为讲稿 | 自动 keep / 锁定页保护 |
+  | **weekly-skill 3.2** | 哈希校验 + 23 项检查 | claim → 页 → 原文 | 自动、可报告 | 自动迁入讲稿 | 检查为讲稿 | 自动 keep / 锁定页保护 |
 
 - 边界：不做论文精读结论生成、不做图形美化、不做写作润色；不重绘位图；不重排公式；单论文单案例。
 - 未验证：官方 Harness 下的真实触发率与得分；多栏复杂排版的提取质量；非中英文论文。

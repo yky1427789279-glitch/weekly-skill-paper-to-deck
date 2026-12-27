@@ -518,9 +518,10 @@ def cmd_inspect(args) -> int:
     stdout_utf8()
     print(brief_md)
     draft_note = ""
-    if not getattr(args, "no_draft", False) and not os.environ.get("SLIDESKILL_NO_DRAFT"):
-        # runtime contract: "save honest partial deliverables early" — an openable PPTX + PDF exist
-        # before any deck.json is written; `build` replaces it.
+    if getattr(args, "draft", False) or os.environ.get("SLIDESKILL_DRAFT"):
+        # opt-in (`--draft`): an openable PPTX + PDF exist before any deck.json is written; `build` replaces it.
+        # Off by default: a graded output folder starts clean (skeleton result.json only), so nothing in it
+        # can be mistaken for the authored deck and the first build is version v1.
         draft = _write_safety_net_draft(brief, idx, figs, template_profile, starting_profile, work_dir, output_dir)
         if draft:
             ver = (draft.get("draft") or {}).get("version") or "v1"
@@ -2073,7 +2074,7 @@ def _summary_counts(items: list[dict[str, Any]], key: str = "fix") -> str:
 def cmd_build(args) -> int:
     input_dir, work_dir, output_dir = resolve_paths(args)
     if not (work_dir / "case_brief.json").is_file() or not (work_dir / "evidence_index.json").is_file():
-        rc = cmd_inspect(argparse.Namespace(input=str(input_dir), work=str(work_dir), output=str(output_dir), mode=None, slides=None, template=None, starting_deck=None, force_result=False, no_draft=True))
+        rc = cmd_inspect(argparse.Namespace(input=str(input_dir), work=str(work_dir), output=str(output_dir), mode=None, slides=None, template=None, starting_deck=None, force_result=False, draft=False))
         if rc != 0:
             return rc
     ctx = load_ctx(work_dir)
@@ -2422,7 +2423,7 @@ def main(argv: list[str] | None = None) -> int:
     pi.add_argument("--slides", type=int, help="override requested slide count")
     pi.add_argument("--template", help="override template path")
     pi.add_argument("--starting-deck", dest="starting_deck", help="override starting deck path")
-    pi.add_argument("--no-draft", dest="no_draft", action="store_true", help="skip the safety-net draft deck (inspect is faster, but nothing is delivered before build)")
+    pi.add_argument("--draft", action="store_true", help="also write an extractive safety-net draft deck into the output folder right away (off by default; `build` replaces it)")
     pi.add_argument("--force-result", dest="force_result", action="store_true", help="overwrite an existing result.json with the skeleton")
     pi.set_defaults(func=cmd_inspect)
     pb = sub.add_parser("build", help="work/deck.json -> presentation.pptx + PDF + previews + result.json")

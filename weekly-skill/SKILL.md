@@ -48,9 +48,8 @@ figure ids (`FIG-…`, tagged `[schematic]` when they are architecture drawings)
 numbers, plus an **Environment** section (LibreOffice, theme fonts vs. installed fonts,
 template placeholders, runtime resources) and **Input notes** (encrypted PDF, missing
 template, …). Also writes `work/paper.txt` (every page starts with `[p.N]`, headings
-tagged `<heading>`) and — so that an openable deliverable exists from the first second —
-a **safety-net draft** (`/app/output/presentation.pptx` + PDF, extractive, marked
-`draft` in `result.json`). The draft is not your deck: `build` replaces it.
+tagged `<heading>`) and a `result.json` skeleton in `/app/output` (nothing else is
+written to `/app/output` yet — the skeleton is not a deliverable).
 
 ## 2. Read, then write `work/deck.json`
 
@@ -179,7 +178,7 @@ template with its content carried over — again write only the changes.
   (`"source": "p.7"`) or the equation (`"Eq. 3"`) and state the gap in `uncertainty`.
 - `build` prints `⚠ number(s) NOT found`, `⚠ … reference(s)`, `⚠ … unit(s)` or
   `⚠ … method name(s)` → check the paper; fix or remove; rebuild once.
-- Time nearly gone → the PPTX, PDF and `result.json` already exist (since `inspect`).
+- Time nearly gone → after a `build` the PPTX, PDF and `result.json` already exist.
   Do not start a third revision.
 - Never put workflow words on slides (evidence ids, `FIG-`, "this slide", "source:
   p.4" inside bullets — the caption carries the source line for you).
