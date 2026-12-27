@@ -288,17 +288,21 @@ def write_paper_txt(brief: dict[str, Any], index: dict[str, Any], work_dir: Path
     return path, len(text)
 
 
-def write_brief_md(brief: dict[str, Any], index: dict[str, Any], figs: dict[str, Any], template_profile: dict[str, Any], work_dir: Path, paper_path: Path, paper_chars: int) -> str:
+def write_brief_md(brief: dict[str, Any], index: dict[str, Any], figs: dict[str, Any], template_profile: dict[str, Any], work_dir: Path, paper_path: Path, paper_chars: int, equations: list[tuple[str, str]] | None = None, extra_sections: list[str] | None = None) -> str:
     L: list[str] = []
     mode = brief.get("mode") or "build"
     L.append(f"# Brief — case `{brief.get('case_id')}`")
     L.append("")
     L.append(f"- **mode**: `{mode}`  |  **language**: {brief.get('language') or 'zh'}  |  **audience**: {brief.get('audience') or 'not specified'}")
     req = brief.get("requested_slide_count")
-    if req is not None:
-        L.append(f"- **slide count**: exactly **{req}** (the workorder fixes it; fewer or more makes the result partial)")
+    rng = brief.get("slide_count_range")
+    if req is not None and rng:
+        L.append(f"- **slide count**: **{rng[0]}–{rng[1]}** (a range from the workorder: any count inside is compliant; more than {rng[1]} is trimmed, fewer than {rng[0]} padded)")
     else:
         L.append("- **slide count**: not fixed by the workorder (choose what the material supports; 8–14 is typical)")
+    wo_interp = ((brief.get("workorder") or {}).get("interpreted") or {})
+    if wo_interp.get("constraints"):
+        L.append("- **workorder constraints**: " + "; ".join(str(c) for c in wo_interp["constraints"][:6]))
     tp = brief.get("template") or {}
     if tp.get("path"):
         prof = template_profile or {}
@@ -367,7 +371,10 @@ def write_brief_md(brief: dict[str, Any], index: dict[str, Any], figs: dict[str,
             px = f.get("pixel_size") or []
             cap = _short(f.get("caption"), 110) if f.get("caption") else "(no caption)"
             where = f"p.{f['page']}" if f.get("page") else Path(str(f.get("file") or "")).name
-            L.append(f"- `{f['id']}`  {f.get('label') or f.get('method')}  {where}  {px[0] if px else '?'}×{px[1] if px else '?'}px  — {cap}")
+            kind = figure_kind(f)
+            L.append(f"- `{f['id']}`  {f.get('label') or f.get('method')}  {where}  {px[0] if px else '?'}×{px[1] if px else '?'}px  — {cap}" + (f"  [{kind}]" if kind else ""))
+        if any(figure_kind(f) == "schematic" for f in figures):
+            L.append("  (`schematic` = architecture / pipeline / overview drawing: it explains the method, it is **not** experimental evidence — put it on the method page, never alone on a results page)")
         L.append("")
     tables = [t for t in (figs.get("tables", []) or []) if not _is_intext_reference(t.get("caption"))]
     data_tables = figs.get("data_tables", []) or []
@@ -381,6 +388,10 @@ def write_brief_md(brief: dict[str, Any], index: dict[str, Any], figs: dict[str,
             nrows = len(t["rows"]) if isinstance(t.get("rows"), list) else (t.get("rows") or "?")
             L.append(f"- `{t['id']}`  {t.get('name')}  ({nrows} rows × {len(hdr)} cols; headers: {', '.join(map(str, hdr))})  — render natively with `\"table\": \"{t['id']}\"` or pick rows into an inline table")
         L.append("")
+    if equations:
+        L.append("## Equations (cite the display equation a slide restates with `\"source\": \"Eq. N\"`; the formula itself is not re-typeset)")
+        L.append("- " + " · ".join(f"`{lab}` {loc}" for lab, loc in equations[:24]))
+        L.append("")
     # key numbers: aggregate numeric tokens across units (most frequent first)
     nums = _key_numbers(index)
     if nums:
@@ -391,9 +402,12 @@ def write_brief_md(brief: dict[str, Any], index: dict[str, Any], figs: dict[str,
     L.append("## Full text")
     L.append(f"`{_rel(paper_path, work_dir.parent)}` ({paper_chars:,} chars). Every page starts with a `[p.N]` marker; headings are tagged `<heading>`. Read the pages that carry the results before you write numbers.")
     L.append("")
+    for sec in (extra_sections or []):
+        L.append(sec)
+        L.append("")
     L.append("## Next")
     L.append("1. Read `paper.txt` (the results/method pages at least).")
-    L.append("2. Write `work/deck.json` following SKILL.md §3 — one entry per slide, exact slide count, `\"source\"` locators for every claim that carries a number.")
+    L.append("2. Write `work/deck.json` following SKILL.md §2 — one entry per slide, the slide count above, `\"source\"` locators for every claim that carries a number.")
     L.append(f"3. Run `python3 {SKILL_ROOT}/scripts/ppt.py build`.")
     text = "\n".join(L)
     write_text(work_dir / "brief.md", text)
@@ -460,6 +474,8 @@ def cmd_inspect(args) -> int:
     t0 = time.time()
     with timer(work_dir, "inspect"):
         brief = intake.build_brief(input_dir, work_dir, overrides)
+    if overrides.get("slides") is not None:
+        brief["slide_count_range"] = None          # an explicit --slides override pins one number
     state = load_state(work_dir)
     state.update({"case_id": brief.get("case_id"), "mode": brief.get("mode"), "input_dir": str(input_dir), "work_dir": str(work_dir), "deps": deps})
     save_state(work_dir, state)
@@ -474,15 +490,68 @@ def cmd_inspect(args) -> int:
     save_state(work_dir, st)
     paper_path, paper_chars = write_paper_txt(brief, idx, work_dir)
     template_profile = read_json(work_dir / "template_profile.json")
-    brief_md = write_brief_md(brief, idx, figs, template_profile, work_dir, paper_path, paper_chars)
+    starting_profile = read_json(work_dir / "starting_deck_struct_profile.json")
+    ctx = {"brief": brief, "index": idx, "figs": figs, "template_profile": template_profile, "starting_profile": starting_profile, "work_dir": str(work_dir)}
+    try:
+        equations = Converter(ctx).equation_index()
+    except Exception:
+        equations = []
+    # what the input itself could not provide (encrypted PDF, missing template, …) goes into the brief
+    notes: list[str] = []
+    for exc_ in list(brief.get("exceptions") or []) + list(idx.get("exceptions") or []):
+        if isinstance(exc_, dict) and exc_.get("severity") in {"error", "warning"}:
+            notes.append(f"- [{exc_.get('severity')}] `{exc_.get('code')}`: {_short(exc_.get('message'), 150)}" + (f" → {_short(exc_.get('mitigation'), 120)}" if exc_.get("mitigation") else ""))
+    if brief.get("open_questions"):
+        notes.append("- open questions about the input: " + "; ".join(_short(q, 100) for q in brief["open_questions"][:4]))
+    extra_sections: list[str] = []
+    if notes:
+        extra_sections.append("## Input notes (what `inspect` could not get from the files — keep it honest)\n" + "\n".join(notes[:8]))
+    try:
+        env_lines, env_notes = environment_lines(brief, template_profile, deps, work_dir)
+        add_exceptions(work_dir, env_notes)
+        extra_sections.append("\n".join(env_lines).rstrip())
+    except Exception:
+        pass
+    brief_md = write_brief_md(brief, idx, figs, template_profile, work_dir, paper_path, paper_chars, equations=equations, extra_sections=extra_sections)
     if not (output_dir / "result.json").is_file() or getattr(args, "force_result", False):
         write_result_skeleton(output_dir, brief, "inspect")
     stdout_utf8()
     print(brief_md)
-    print(f"[inspect: {len(idx.get('units', []))} evidence units, {len(figs.get('figures', []))} figures, {time.time() - t0:.1f}s; result.json skeleton written to {_rel(output_dir, work_dir.parent)}]")
+    draft_note = ""
+    if not getattr(args, "no_draft", False) and not os.environ.get("SLIDESKILL_NO_DRAFT"):
+        # runtime contract: "save honest partial deliverables early" — an openable PPTX + PDF exist
+        # before any deck.json is written; `build` replaces it.
+        draft = _write_safety_net_draft(brief, idx, figs, template_profile, starting_profile, work_dir, output_dir)
+        if draft:
+            ver = (draft.get("draft") or {}).get("version") or "v1"
+            draft_note = f"; safety-net draft {ver} written to {_rel(output_dir, work_dir.parent)} (extractive, labelled `draft` in result.json — NOT the authored deck; your `build` replaces it)"
+        else:
+            draft_note = "; no safety-net draft (auto-plan unavailable) — run build as soon as deck.json exists"
+    print(f"[inspect: {len(idx.get('units', []))} evidence units, {len(figs.get('figures', []))} figures, {time.time() - t0:.1f}s; result.json skeleton in {_rel(output_dir, work_dir.parent)}{draft_note}]")
     if not deps.get("soffice"):
         print("[warn] LibreOffice (soffice) not found: the PPTX will still build, but there will be no PDF/previews and status=partial. If the runtime has an office-renderer, convert presentation.pptx with it and pass `build --pdf-source PATH`.]")
     return 0
+
+
+def _write_safety_net_draft(brief: dict[str, Any], idx: dict[str, Any], figs: dict[str, Any], template_profile: dict[str, Any] | None, starting_profile: dict[str, Any] | None, work_dir: Path, output_dir: Path) -> dict[str, Any] | None:
+    """An honest, openable deliverable BEFORE the model authors deck.json: the engine's extractive
+    auto-plan (verbatim source sentences, so every number is sourced), exported and finalized like
+    any build, labelled `draft` in result.json. `build` overwrites it."""
+    try:
+        dplan = planlib.auto_plan(brief, idx, figs, template_profile, starting_profile)
+        if not isinstance(dplan, dict) or not dplan.get("slides"):
+            return None
+        ctx = {"brief": brief, "index": idx, "figs": figs, "template_profile": template_profile, "starting_profile": starting_profile, "work_dir": str(work_dir)}
+        outcome = _finish_delivery(brief, dplan, ctx, work_dir, output_dir, label="draft", reason="safety-net draft: extractive deck written by inspect before deck.json exists", announce=False)
+        result = dict(outcome.get("result") or {})
+        ver = ((outcome.get("built") or {}).get("version_record") or {}).get("version") or "v1"
+        result["draft"] = {"version": ver, "kind": "safety_net", "note": "Extractive draft written by `inspect` before the model authored deck.json; the next `ppt.py build` replaces it."}
+        result["status_reason"] = f"DRAFT {ver} (safety net, extractive — not the authored deck): " + str(result.get("status_reason") or "")
+        write_json(output_dir / "result.json", result)
+        return result
+    except Exception as exc:
+        add_exceptions(work_dir, [exception("DRAFT_FAILED", f"Safety-net draft could not be written: {type(exc).__name__}: {str(exc)[:200]}", severity="info", effect="No deliverable exists before build; run `ppt.py build` as soon as deck.json is written.", mitigation="Proceed normally.", where="inspect")])
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -493,6 +562,8 @@ PAGE_RE = re.compile(r"(?:\bp{1,2}\.?\s*|page\s+|第\s*)(\d{1,3})", re.I)
 FIG_RE = re.compile(r"(?:\bfig(?:ure)?s?\.?\s*|图\s*)(\d{1,2})", re.I)
 TAB_RE = re.compile(r"(?:\btables?\s*(?:no\.?\s*)?|表\s*)(\d{1,2})", re.I)
 SEC_RE = re.compile(r"(?:§\s*|sec(?:tion)?s?\.?\s*)(\d+(?:\.\d+)*)", re.I)
+# "Eq. 3", "Equation (3)", "式(3)", "公式 3" — a display equation is evidence too (breakthrough direction 3)
+EQ_RE = re.compile(r"(?:\beq(?:uation)?s?\.?\s*\(?\s*|式\s*\(?\s*|公式\s*)(\d{1,2})\)?", re.I)
 # "Stage 1:", "Step 2 -", "Phase 3.", "第2步：", "STEP 4 " — structural ordinals, not data; the card
 # renderer already prints STEP n / KEY n, and the numeric audit must not count them as claims.
 ORDINAL_PREFIX_RE = re.compile(r"^\s*(?:step|stage|phase|part|阶段|第\s*[一二三四五六七八九十\d]+\s*步)\s*[一二三四五六七八九十\d]*\s*[:：.\-—–)]\s*", re.I)
@@ -523,6 +594,21 @@ def _as_list(v: Any) -> list[Any]:
     return list(v)
 
 
+def _equation_lines(text: str) -> list[tuple[str, str]]:
+    """(number, line) for display-equation lines: 'E = … (N)', or a short maths-like line that
+    ends with '(N)' (PDF extraction often splits the '=' onto the previous line)."""
+    out: list[tuple[str, str]] = []
+    for line in str(text or "").split("\n"):
+        s = line.strip()
+        m = re.search(r"[（(]\s*(\d{1,2})\s*[）)]\s*$", s)
+        if not m:
+            continue
+        body = s[: m.start()]
+        if "=" in body or (len(body) <= 60 and re.search(r"[=()·×^∑+*/−-]", body) and not re.match(r"^[A-Z][a-z]+\s+[a-z]", body)):
+            out.append((m.group(1), s))
+    return out
+
+
 def _to_bullet(b: Any) -> tuple[str, Any]:
     """Return (text, source) from a bullet that may be a string or {text, source}."""
     if isinstance(b, dict):
@@ -536,6 +622,21 @@ def norm_claim(v: Any) -> str:
     if isinstance(v, dict):
         v = v.get("text")
     return core.norm_text(str(v or "")) if v else ""
+
+
+# A schematic / architecture / pipeline figure explains; it is never measurement evidence.
+_SCHEMATIC_RE = re.compile(r"(overview|architecture|framework|pipeline|schematic|diagram|workflow|flow\s?chart|模型结构|框架图|流程图|示意图|结构图|体系结构|总体结构|总览)", re.I)
+_RESULTS_RE = re.compile(r"(results?\b|accuracy|precision|recall|comparison|compares|ablation|performance|bleu|error rate|improvement|outperform|曲线|对比|结果|性能|准确率|提升)", re.I)
+
+
+def figure_kind(f: dict[str, Any]) -> str:
+    """'schematic' | 'results' | '' from the paper's own caption/label text."""
+    text = f"{f.get('caption') or ''} {f.get('label') or ''}"
+    if _SCHEMATIC_RE.search(text) and not _RESULTS_RE.search(text):
+        return "schematic"
+    if _RESULTS_RE.search(text):
+        return "results"
+    return ""
 
 
 class Converter:
@@ -599,6 +700,30 @@ class Converter:
             return "result"
         return default
 
+    # -- figures ------------------------------------------------------------
+    def _figure_caption(self, caption: str, f: dict[str, Any] | None, where: str, role: str) -> str:
+        """The caption must name the figure that is actually shown, and a schematic must not
+        pass for experimental evidence. Both are mechanical corrections and are reported."""
+        caption = re.sub(r"\s+", " ", str(caption or "")).strip()
+        label = str((f or {}).get("label") or "").strip()
+        if f and not caption:
+            caption = str(f.get("caption") or label)
+        if f and label:
+            m = re.match(r"^\s*(?:fig(?:ure)?s?|图|table|表)\s*\.?\s*(\d+)", caption, re.I)
+            lab_num = re.search(r"(\d+)", label)
+            if m and lab_num and m.group(1) != lab_num.group(1):
+                # "Fig. 3 | …" under a picture that is Fig. 2 — renumber the caption to the real figure
+                self.report.setdefault("caption_label_fixed", []).append({"where": where, "shown": label, "caption_said": m.group(0).strip()})
+                rest = re.sub(r"^[\s.:：|｜\-–—]+", " ", caption[m.end():]).strip()
+                caption = f"{label} | {rest}" if rest else label
+            elif not m:
+                caption = f"{label} | {caption}"
+        if f and role in {"result", "comparison"} and figure_kind(f) == "schematic" and "schematic" not in caption.lower() and "示意" not in caption:
+            zh = re.search(r"[\u4e00-\u9fff]", caption)
+            caption = caption + ("（示意图，非实验数据）" if zh else " (schematic, not experimental data)")
+            self.report.setdefault("schematic_on_result", []).append({"where": where, "figure": f.get("id")})
+        return caption
+
     # -- evidence resolution ------------------------------------------------
     def resolve(self, src: Any, where: str = "") -> list[str]:
         """Human locator(s) -> evidence unit ids. Never raises; unknown -> []."""
@@ -643,7 +768,9 @@ class Converter:
                 add(self._label_units("table", m.group(1)))
             for m in SEC_RE.finditer(s):
                 add(self._section_units(m.group(1)))
-            rest = PAGE_RE.sub(" ", FIG_RE.sub(" ", TAB_RE.sub(" ", SEC_RE.sub(" ", s))))
+            for m in EQ_RE.finditer(s):
+                add(self._eq_units(m.group(1)))
+            rest = PAGE_RE.sub(" ", FIG_RE.sub(" ", TAB_RE.sub(" ", SEC_RE.sub(" ", EQ_RE.sub(" ", s)))))
             rest = re.sub(r"[\s,;，；/|()（）\[\]]+", " ", rest).strip()
             # section names like "Introduction", "Methods", "结论"
             if rest and len(rest) <= 40 and rest.lower() not in {"abstract", "paper", "source", "fig", "table"}:
@@ -683,6 +810,34 @@ class Converter:
                 ids.extend(lst[:10])
         return ids
 
+    def _eq_units(self, num: str) -> list[str]:
+        """Units carrying display equation (N) — 'E = … (N)' — so "Eq. N" is a citable locator."""
+        out: list[str] = []
+        for u in self.index.get("units", []):
+            if u.get("kind") in {"heading", "metadata", "reference"}:
+                continue
+            if any(n == num for n, _ in _equation_lines(str(u.get("text") or ""))):
+                out.append(u["id"])
+                if len(out) >= 2:
+                    break
+        return out
+
+    def equation_index(self, limit: int = 30) -> list[tuple[str, str]]:
+        """[(label, locator)] for the display equations found in the paper (for brief.md)."""
+        found: list[tuple[str, str]] = []
+        seen: set[str] = set()
+        for u in self.index.get("units", []):
+            if u.get("kind") in {"heading", "metadata", "reference"}:
+                continue
+            for n, _ in _equation_lines(str(u.get("text") or "")):
+                if n in seen or n == "0":
+                    continue
+                seen.add(n)
+                found.append((f"Eq. {n}", evidence.locator_string(u)))
+                if len(found) >= limit:
+                    return found
+        return found
+
     def _quote_units(self, q: str, top: int = 2) -> list[str]:
         qn = core.norm_text(q)
         ql = qn.lower()
@@ -708,7 +863,9 @@ class Converter:
             "title": deck.get("title") or brief.get("title"),
             "subtitle": deck.get("subtitle") or brief.get("subtitle"),
             "requested_slide_count": brief.get("requested_slide_count"),
-            "slide_count_policy": "exact" if brief.get("requested_slide_count") else "free",
+            # exact | range (workorder says "8-12 slides": anything inside the span is compliant) | free
+            "slide_count_policy": planlib._count_policy(brief),
+            "slide_count_range": list(brief["slide_count_range"]) if brief.get("slide_count_range") else None,
             "cover": {"meta_lines": [str(m) for m in _as_list(deck.get("meta"))]},
             "footer": deck.get("footer") if isinstance(deck.get("footer"), dict) else {},
             "slides": [],
@@ -851,17 +1008,32 @@ class Converter:
         if provided_bullets:
             s["bullets"] = bullets
         slide_ids = self.resolve(e.get("source"), where)
-        # figure
-        fig = e.get("figure") or e.get("fig") or e.get("image")
-        if fig and not (isinstance(fig, str) and fig.lower() in {"keep", "none", "existing"}):
-            if isinstance(fig, str):
-                if fig in self.figures_by_id:
-                    f = self.figures_by_id[fig]
-                    s["figure"] = {"id": fig, "caption": str(e.get("caption") or f.get("caption") or ""), "placement": e.get("placement") or "right", "source_note": f"p.{f['page']}" if f.get("page") else "", "evidence": []}
+        # figure — one id, an object, or up to two ids side by side ("多图并列")
+        fig = e.get("figure") or e.get("fig") or e.get("image") or e.get("figures")
+        fig_items = [x for x in _as_list(fig) if not (isinstance(x, str) and x.lower() in {"keep", "none", "existing"})]
+        if len(fig_items) > 2:
+            self.report.setdefault("extra_figures_dropped", []).append({"where": where, "ids": [str(x)[:40] for x in fig_items[2:]]})
+            fig_items = fig_items[:2]
+        caps = e.get("caption")
+        figs_resolved: list[dict[str, Any]] = []
+        for k, item in enumerate(fig_items):
+            cap_in = caps[k] if isinstance(caps, list) and k < len(caps) else caps
+            if isinstance(item, str):
+                if item in self.figures_by_id:
+                    f = self.figures_by_id[item]
+                    figs_resolved.append({"id": item, "caption": self._figure_caption(str(cap_in or f.get("caption") or ""), f, where, role), "placement": (e.get("placement") or "right") if k == 0 else "right", "source_note": f"p.{f['page']}" if f.get("page") else "", "evidence": []})
                 else:
-                    self.report["unknown_figures"].append({"where": where, "figure": fig})
-            elif isinstance(fig, dict):
-                s["figure"] = fig
+                    self.report["unknown_figures"].append({"where": where, "figure": item})
+            elif isinstance(item, dict):
+                f = self.figures_by_id.get(item.get("id"))
+                d = dict(item)
+                d["caption"] = self._figure_caption(str(item.get("caption") or cap_in or (f or {}).get("caption") or ""), f, where, role)
+                figs_resolved.append(d)
+        if figs_resolved:
+            s["figure"] = figs_resolved[0]
+            if len(figs_resolved) > 1:
+                s["figure_extra"] = figs_resolved[1:]
+                self.report.setdefault("multi_figure", []).append({"where": where, "ids": [x.get("id") for x in figs_resolved]})
         # table
         tbl = e.get("table")
         if tbl:
@@ -916,10 +1088,12 @@ class Converter:
         for b in bullets:
             ids.extend(b.get("evidence") or [])
         fig_item = s.get("figure")
-        if isinstance(fig_item, dict) and fig_item.get("id") in self.figures_by_id:
-            cap = self.figures_by_id[fig_item["id"]].get("caption_evidence_id")
-            if cap:
-                ids.append(cap)
+        fig_items_all = ([fig_item] if isinstance(fig_item, dict) else []) + [x for x in (s.get("figure_extra") or []) if isinstance(x, dict)]
+        for fi in fig_items_all:
+            if fi.get("id") in self.figures_by_id:
+                cap = self.figures_by_id[fi["id"]].get("caption_evidence_id")
+                if cap:
+                    ids.append(cap)
         tab_item = s.get("table")
         if isinstance(tab_item, dict) and tab_item.get("id") in self.tables_by_id:
             cap = self.tables_by_id[tab_item["id"]].get("caption_evidence_id")
@@ -995,13 +1169,19 @@ class Converter:
         req = plan.get("requested_slide_count")
         if req is None or plan["mode"] != "build":
             return
+        policy = plan.get("slide_count_policy") or "exact"
+        rng = plan.get("slide_count_range") or self.brief.get("slide_count_range")
+        if policy == "range" and rng:
+            lo, hi = int(rng[0]), int(rng[1])       # "页数上限": inside the span is compliant
+        else:
+            lo = hi = int(req)
         slides = plan["slides"]
         n = len(slides)
-        if n > int(req):
+        if n > hi:
             dropped: list[dict[str, Any]] = []
             # drop section dividers and agenda pages first (least information), from the end
             for role in ("section", "agenda"):
-                while len(slides) > int(req):
+                while len(slides) > hi:
                     cand = [s for s in slides if s.get("role") == role]
                     if not cand:
                         break
@@ -1010,12 +1190,12 @@ class Converter:
                     dropped.append({"title": s.get("title"), "role": role})
             if dropped:
                 self.report["auto_dropped"] = dropped
-            if len(slides) > int(req):
-                self.report["slide_count_over"] = {"have": len(slides), "requested": int(req)}
-        elif n < int(req):
+            if len(slides) > hi:
+                self.report["slide_count_over"] = {"have": len(slides), "requested": hi, "policy": policy}
+        elif n < lo:
             roles = [s.get("role") for s in slides]
             added: list[str] = []
-            while len(slides) < int(req):
+            while len(slides) < lo:
                 if "closing" not in roles:
                     slides.append({"index": len(slides) + 1, "role": "closing", "title": "Thank you" if plan.get("language") == "en" else "谢谢", "speaker_notes": "Thank the audience and open the floor for questions. " + ("Point back to the one-sentence takeaway of the talk." if plan.get("language") == "en" else "回到开头提出的问题，用一句话收束本次汇报的主结论。")})
                     added.append("closing")
@@ -1028,8 +1208,8 @@ class Converter:
                     break
             if added:
                 self.report["auto_added"] = added
-            if len(slides) != int(req):
-                self.report["slide_count_mismatch"] = {"have": len(slides), "requested": int(req)}
+            if len(slides) < lo:
+                self.report["slide_count_mismatch"] = {"have": len(slides), "requested": lo, "policy": policy}
         for i, s in enumerate(plan["slides"], start=1):
             s["index"] = i
 
@@ -1249,6 +1429,539 @@ def _field_text(slide: dict[str, Any], field: Any) -> str:
 
 
 # ---------------------------------------------------------------------------
+# plan sanitising — every mechanical validation error is fixed *and reported*
+# ---------------------------------------------------------------------------
+# `plan_validation` is a hard check in finalize: one leftover error (a 73-unit title, an 8th
+# bullet, a locked slide the model touched …) turns an otherwise complete deck into `partial`.
+# The fixes below are mechanical, lossless (nothing is deleted: full text goes to the notes)
+# and each one is printed by `build` and stored in work/deck_conversion.json.
+
+def _notes_supplement(slide: dict[str, Any], header: str, lines: list[str]) -> None:
+    base = str(slide.get("speaker_notes") or "").rstrip()
+    slide["speaker_notes"] = (base + "\n\n" if base else "") + header + "\n" + "\n".join(lines)
+
+
+def _first_source_sentence(unit: dict[str, Any] | None, limit: float) -> str:
+    text = core.norm_text((unit or {}).get("text") or "")
+    for sent in planlib._split_sentences(text):
+        if 18 <= len(sent) <= 260:
+            return planlib._shorten_to_units(sent, limit)
+    return planlib._shorten_to_units(text, limit) if text else ""
+
+
+def _drop_evidence_id(slide: dict[str, Any], eid: Any) -> None:
+    eid = str(eid)
+    if isinstance(slide.get("evidence"), list):
+        slide["evidence"] = [x for x in slide["evidence"] if str(x) != eid]
+    for b in slide.get("bullets") or []:
+        if isinstance(b, dict) and isinstance(b.get("evidence"), list):
+            b["evidence"] = [x for x in b["evidence"] if str(x) != eid]
+    for key in ("callout", "figure", "table"):
+        item = slide.get(key)
+        if isinstance(item, dict) and isinstance(item.get("evidence"), list):
+            item["evidence"] = [x for x in item["evidence"] if str(x) != eid]
+
+
+def sanitize_plan(plan: dict[str, Any], conv: Converter, ctx: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Loop validate_plan → fix → re-validate until no mechanical error is left (≤ 6 passes).
+    Returns the final validation report and the list of fixes applied."""
+    fixes: list[dict[str, Any]] = []
+    zh = str(plan.get("language") or "zh").startswith("zh")
+    hdr = {
+        "title": "完整标题（页面放不下，build 截短了页面标题）：" if zh else "Full title (shortened on the slide by build):",
+        "bullet": "完整表述（页面放不下，build 截短了该要点）：" if zh else "Full text (shortened on the slide by build):",
+        "moved": "补充要点（为避免页面溢出，build 把这些要点从页面移入讲稿）：" if zh else "Additional points (moved from the slide into the notes by build to avoid overflow):",
+    }
+
+    def note(kind: str, where: str, **kw: Any) -> None:
+        fixes.append({"fix": kind, "where": where, **kw})
+
+    def slide_at(sidx: Any) -> dict[str, Any] | None:
+        try:
+            i = int(sidx)
+        except Exception:
+            return None
+        slides = plan["slides"]
+        return slides[i - 1] if 1 <= i <= len(slides) else None
+
+    report: dict[str, Any] = {}
+    for _pass in range(6):
+        report = planlib.validate_plan(plan, ctx["index"], ctx["figs"], ctx["brief"], ctx["template_profile"], ctx["starting_profile"])
+        errs = list(report.get("errors") or [])
+        if not errs:
+            break
+        progress = False
+        to_drop: set[int] = set()
+        for e in errs:
+            code = e.get("code")
+            msg = str(e.get("message") or "")
+            sidx = e.get("slide")
+            s = slide_at(sidx) if sidx is not None else None
+            where = f"slide {sidx}" if sidx is not None else "plan"
+            if code == "plan.title_too_long" and s is not None:
+                full = str(s.get("title") or "")
+                short = planlib._shorten_to_units(full, planlib.HARD_TITLE_UNITS - 8)
+                if short and short != full and core.text_units(short) <= planlib.HARD_TITLE_UNITS:
+                    if norm_claim(s.get("claim")) == norm_claim(full):
+                        s["claim"] = short
+                    s["title"] = short
+                    _notes_supplement(s, hdr["title"], [full])
+                    note("title_shortened", where, kept=short[:80])
+                    progress = True
+            elif code == "plan.bullet_too_long" and s is not None:
+                m = re.search(r"bullets\[(\d+)\]", msg)
+                bullets = s.get("bullets") or []
+                if m and int(m.group(1)) < len(bullets):
+                    full = str(bullets[int(m.group(1))].get("text") or "")
+                    short = planlib._shorten_to_units(full, planlib.HARD_BULLET_UNITS - 10)
+                    if short and short != full:
+                        bullets[int(m.group(1))]["text"] = short
+                        _notes_supplement(s, hdr["bullet"], [full])
+                        note("bullet_shortened", where, kept=short[:80])
+                        progress = True
+            elif code == "plan.too_many_bullets" and s is not None:
+                bullets = s.get("bullets") or []
+                if len(bullets) > planlib.HARD_BULLETS:
+                    moved = bullets[planlib.HARD_BULLETS:]
+                    s["bullets"] = bullets[:planlib.HARD_BULLETS]
+                    _notes_supplement(s, hdr["moved"], [f"- {b.get('text')}" for b in moved])
+                    note("bullets_moved_to_notes", where, count=len(moved))
+                    progress = True
+            elif code == "plan.empty_bullet" and s is not None:
+                s["bullets"] = [b for b in (s.get("bullets") or []) if norm_claim(b.get("text") if isinstance(b, dict) else b)]
+                note("empty_bullets_removed", where)
+                progress = True
+            elif code == "plan.missing_title" and s is not None:
+                bullets = s.get("bullets") or []
+                s["title"] = planlib._shorten_to_units(str(bullets[0].get("text") or ""), 44) if bullets else str(s.get("role") or "content").capitalize()
+                note("title_from_first_bullet" if bullets else "title_from_role", where)
+                progress = True
+            elif code == "plan.missing_claim" and s is not None:
+                t = str(s.get("title") or "").strip()
+                if t:
+                    s["claim"] = t
+                    note("claim_title", where)
+                    progress = True
+            elif code == "plan.empty_slide" and s is not None:
+                ids = [i for i in (s.get("evidence") or []) if i in conv.units_by_id]
+                text = ""
+                for i in ids:
+                    text = _first_source_sentence(conv.units_by_id.get(i), 60)
+                    if text:
+                        break
+                if not text:
+                    for u in ctx["index"].get("units", []):
+                        text = _first_source_sentence(u, 60)
+                        if text:
+                            break
+                if text:
+                    s["bullets"] = [{"text": text, "evidence": ids[:1]}]
+                    note("bullet_from_cited_source", where, text=text[:80])
+                    progress = True
+            elif code == "plan.missing_notes" and s is not None:
+                s["speaker_notes"] = conv._default_notes(str(s.get("role") or "content"))
+                note("default_notes", where)
+                progress = True
+            elif code == "plan.missing_evidence" and s is not None:
+                ids = list(conv.meta_ids) or [u["id"] for u in ctx["index"].get("units", [])][:1]
+                if ids:
+                    s["evidence"] = ids
+                    note("evidence_fallback", where)
+                    progress = True
+            elif code == "plan.unknown_evidence" and s is not None:
+                _drop_evidence_id(s, e.get("evidence_id"))
+                note("unknown_evidence_dropped", where, id=str(e.get("evidence_id")))
+                progress = True
+            elif code in {"plan.unknown_figure", "plan.figure_missing_id"} and s is not None:
+                fid = str((s.get("figure") or {}).get("id"))
+                s.pop("figure", None)
+                note("figure_dropped", where, id=fid)
+                progress = True
+            elif code == "plan.figure_file_missing" and s is not None:
+                fig = s.pop("figure", None) or {}
+                cap = str(fig.get("caption") or "")
+                if cap:
+                    s.setdefault("bullets", []).append({"text": planlib._shorten_to_units(cap, 60), "evidence": [x for x in (s.get("evidence") or [])][:2]})
+                _add_uncertainty(plan, f"Figure {fig.get('id')} could not be extracted from the PDF; its caption is cited instead (no image on the slide).", zh)
+                note("figure_without_file_replaced_by_caption", where, id=str(fig.get("id")))
+                progress = True
+            elif code == "plan.table_not_structured" and s is not None:
+                tab = s.pop("table", None) or {}
+                cap = str(tab.get("caption") or "")
+                if cap:
+                    s.setdefault("bullets", []).append({"text": planlib._shorten_to_units(cap, 60), "evidence": list(tab.get("evidence") or (s.get("evidence") or [])[:2])})
+                _add_uncertainty(plan, f"Table {tab.get('id')} has no structured rows in the PDF; it is cited by caption instead of being re-typed.", zh)
+                note("unstructured_table_replaced_by_caption", where, id=str(tab.get("id")))
+                progress = True
+            elif code in {"plan.unknown_table", "plan.table_empty"} and s is not None:
+                s.pop("table", None)
+                note("table_dropped", where)
+                progress = True
+            elif code == "plan.inline_table_no_evidence" and s is not None:
+                tab = s.get("table") or {}
+                ids = list(s.get("evidence") or [])
+                if not ids:
+                    for r in (tab.get("rows") or [])[:3]:
+                        for c in r[:2]:
+                            hit = evidence.find_evidence(ctx["index"], str(c), top=1, numbers_only=True)
+                            if hit:
+                                ids = [hit[0]["id"]]
+                                break
+                        if ids:
+                            break
+                if not ids:
+                    ids = list(conv.meta_ids)
+                if ids:
+                    tab["evidence"] = ids
+                    s["evidence"] = list(dict.fromkeys(list(s.get("evidence") or []) + ids))
+                    note("table_evidence_fallback", where)
+                    progress = True
+            elif code == "plan.locked_slide_modified" and s is not None:
+                ed = dict(s.get("edit") or {})
+                for k in ("title", "subtitle", "claim", "bullets", "callout", "figure", "figure_extra", "table", "speaker_notes"):
+                    s.pop(k, None)
+                ed["action"] = "keep"
+                ed["ops"] = []
+                ed["reason"] = "locked by the workorder — requested changes were discarded by build"
+                s["edit"] = ed
+                note("locked_changes_discarded", f"{where} (starting slide {ed.get('source_slide')})")
+                progress = True
+            elif code == "plan.duplicate_source_slide" and s is not None:
+                src = (s.get("edit") or {}).get("source_slide")
+                first = next((o for o in plan["slides"] if o is not s and (o.get("edit") or {}).get("source_slide") == src), None)
+                if first is not None:
+                    for k in ("title", "subtitle", "claim", "bullets", "callout", "figure", "table", "speaker_notes"):
+                        if k in s and k not in first:
+                            first[k] = s[k]
+                    (first.setdefault("edit", {})).setdefault("ops", []).extend((s.get("edit") or {}).get("ops") or [])
+                    to_drop.add(id(s))
+                    note("duplicate_entries_merged", where, source_slide=src)
+                    progress = True
+            elif code == "plan.source_slide_out_of_range" and s is not None:
+                ed = dict(s.get("edit") or {})
+                ed.pop("source_slide", None)
+                ed["action"] = "new"
+                s["edit"] = ed
+                note("entry_became_new_slide", where)
+                progress = True
+            elif code == "plan.remove_missing_target" and s is not None:
+                to_drop.add(id(s))
+                note("remove_without_target_dropped", where)
+                progress = True
+            elif code in {"plan.bad_edit_op", "plan.bad_replace_op", "plan.bad_delete_op"} and s is not None:
+                m = re.search(r"ops\[(\d+)\]", msg)
+                ops = list((s.get("edit") or {}).get("ops") or [])
+                if m and int(m.group(1)) < len(ops):
+                    ops.pop(int(m.group(1)))
+                    s.setdefault("edit", {})["ops"] = ops
+                    note("bad_op_dropped", where)
+                    progress = True
+            elif code == "plan.first_slide_not_cover":
+                plan["allow_no_cover"] = True
+                note("allow_no_cover", where)
+                progress = True
+            elif code in {"plan.slide_count_mismatch", "plan.slide_count_out_of_range"}:
+                conv._fix_slide_count(plan)
+                note("slide_count_repaired", where)
+                progress = True
+        if to_drop:
+            plan["slides"] = [x for x in plan["slides"] if id(x) not in to_drop]
+            for i, x in enumerate(plan["slides"], start=1):
+                x["index"] = i
+        if not progress:
+            break
+    report = planlib.validate_plan(plan, ctx["index"], ctx["figs"], ctx["brief"], ctx["template_profile"], ctx["starting_profile"])
+    return report, fixes
+
+
+def _add_uncertainty(plan: dict[str, Any], text: str, zh: bool = False) -> None:
+    lst = plan.setdefault("uncertainty", [])
+    if text and text not in lst:
+        lst.append(text)
+
+
+def fit_plan_to_layout(plan: dict[str, Any], brief: dict[str, Any], ctx: dict[str, Any], work_dir: Path) -> list[dict[str, Any]]:
+    """Trial-build into a scratch folder: bullets that still overflow their box at the floor font
+    size are moved — whole, from the end — into the speaker notes. Nothing is clipped and nothing
+    is shrunk below the floor; the content stays available to the presenter."""
+    moves: list[dict[str, Any]] = []
+    shortened: list[dict[str, Any]] = []
+    zh = str(plan.get("language") or "zh").startswith("zh")
+    hdr = "补充要点（为避免页面溢出，build 把这些要点从页面移入讲稿）：" if zh else "Additional points (moved from the slide into the notes by build to avoid overflow):"
+    hdr2 = "完整表述（页面放不下，build 截短了该要点）：" if zh else "Full text (shortened on the slide by build):"
+    # a cheap pre-screen: one or two short bullets on a slide with room to spare never reach the floor size
+    def _risky(s: dict[str, Any]) -> bool:
+        b = s.get("bullets") or []
+        if not b:
+            return False
+        units = [core.text_units(str(x.get("text") or "")) for x in b]
+        media = bool(s.get("figure")) or bool(s.get("table"))
+        return len(b) >= 3 or max(units) > 36 or (media and len(b) >= 2) or (bool(s.get("callout")) and len(b) >= 2)
+    risky = any(_risky(s) for s in plan["slides"])
+    for _attempt in range(8 if risky else 0):
+        if not any(s.get("bullets") for s in plan["slides"]):
+            break
+        scratch = Path(work_dir) / "_fit_probe"
+        try:
+            if scratch.exists():
+                shutil.rmtree(scratch, ignore_errors=True)
+            probe = deck.build_deck(plan, brief, ctx["index"], ctx["figs"], work_dir, scratch, label="fit-probe", reason="layout fit probe (not a version)")
+        except Exception:
+            break
+        finally:
+            shutil.rmtree(scratch, ignore_errors=True)
+        over: dict[int, int] = {}
+        for ev in probe.get("events") or []:
+            if ev.get("kind") == "text_overflow_risk" and ev.get("field") == "bullets":
+                try:
+                    over[int(ev.get("slide") or 0)] = over.get(int(ev.get("slide") or 0), 0) + 1
+                except Exception:
+                    pass
+        if not over:
+            break
+        progress = False
+        for sidx in sorted(over):
+            if not (1 <= sidx <= len(plan["slides"])):
+                continue
+            s = plan["slides"][sidx - 1]
+            bullets = s.get("bullets") or []
+            if len(bullets) >= 2:
+                k = 1 if len(bullets) <= 3 else 2          # two at a time on a crowded slide
+                moved = bullets[-k:]
+                s["bullets"] = bullets[:-k]
+                _notes_supplement(s, hdr, [f"- {b.get('text')}" for b in moved])
+                moves.extend({"slide": sidx, "moved": str(b.get("text"))[:80]} for b in moved)
+                progress = True
+            elif len(bullets) == 1:
+                full = str(bullets[0].get("text") or "")
+                u = core.text_units(full)
+                short = planlib._shorten_to_units(full, max(20.0, u * 0.6)) if u > 20 else full
+                if short and short != full:
+                    bullets[0]["text"] = short
+                    _notes_supplement(s, hdr2, [full])
+                    shortened.append({"slide": sidx, "kept": short[:80]})
+                    progress = True
+        if not progress:
+            break
+    return moves, shortened
+
+
+# ---------------------------------------------------------------------------
+# reference / unit / terminology audit (advisory): figure numbers cited on a slide must exist
+# in the paper, a unit next to a number must be the paper's unit, a method name must be the
+# paper's name. Nothing here blocks; everything here is reported and written to result.json.
+# ---------------------------------------------------------------------------
+
+_MENTION_RE = re.compile(r"(?<![A-Za-z])(fig(?:ure)?s?\.?\s*\d{1,2}|图\s*\d{1,2}|tables?\s*\d{1,2}|表\s*\d{1,2})(?!\d)", re.I)
+_UNIT_ALT = (
+    r"%|‰|°C|°F|pp|ms|μs|µs|s|min|h|d|w|yr|years?|seconds?|minutes?|hours?|days?|percent|GB|MB|TB|kB|KB|KiB|MiB|GiB|bytes?|kb|Kb|Mb|Gb|bps|"
+    r"Hz|kHz|MHz|GHz|THz|eV|keV|MeV|GeV|J|kJ|MJ|W|kW|mW|V|mV|kV|A|mA|N|Pa|kPa|MPa|GPa|bar|atm|mol|mM|ppb|ppm|dB|"
+    r"m|mm|cm|nm|µm|μm|um|km|kg|mg|g|L|mL|µL|px|pt|tokens?|params?|FLOPs?|fps|FPS|BLEU|m/s|km/h|mph"
+)
+_NUM_UNIT_RE = re.compile(rf"(?<![\w.])(\d[\d,]*(?:\.\d+)?|\.\d+)\s*({_UNIT_ALT})(?![A-Za-z])")
+_ACR_RE = re.compile(r"(?<![A-Za-z0-9])([A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,6})*)(?![a-z])")
+_ACR_STOP = {"FIG", "FIGS", "TABLE", "STEP", "KEY", "PDF", "PPT", "PPTX", "CSV", "JSON", "XML", "HTML", "HTTP", "TODO", "TBD", "OK", "NOTE", "NOT", "NO", "YES", "VS", "NB", "ET", "AL", "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "Q&A", "N/A", "GPU", "CPU", "TPU", "RAM", "API", "URL", "URI", "DOI", "ID", "IDS", "UID", "UI", "UX", "IoT"}
+
+
+def _norm_num(n: str) -> str:
+    n = str(n).replace(",", "").strip()
+    return n[1:] if n.startswith("0.") else n
+
+
+def _norm_unit(u: str) -> str:
+    return str(u).replace("µ", "μ").lower()
+
+
+def audit_references(plan: dict[str, Any], conv: Converter, ctx: dict[str, Any]) -> dict[str, Any]:
+    zh = str(plan.get("language") or "zh").startswith("zh")
+    known_fig: set[str] = set()
+    known_tab: set[str] = set()
+    for f in conv.figs.get("figures", []) or []:
+        known_fig.update(re.findall(r"\d+", str(f.get("label") or "")))
+        m = re.match(r"\s*(?:fig(?:ure)?s?\.?\s*|图\s*)(\d+)", str(f.get("caption") or ""), re.I)
+        if m:
+            known_fig.add(m.group(1))
+    for t in conv.figs.get("tables", []) or []:
+        known_tab.update(re.findall(r"\d+", str(t.get("label") or "")))
+    for t in conv.figs.get("data_tables", []) or []:
+        known_tab.update(re.findall(r"\d+", str(t.get("name") or "")))
+    out: dict[str, Any] = {"unknown_mentions": [], "mention_vs_shown": [], "unit_warnings": [], "unknown_terms": [], "checked": {"mentions": 0, "unit_pairs": 0, "terms": 0}}
+    paper_lower = " " + " ".join(str(u.get("text") or "") for u in ctx["index"].get("units", [])).lower() + " "
+    terms_seen: set[str] = set()
+    for s in plan["slides"]:
+        if (s.get("edit") or {}).get("action") == "remove":
+            continue
+        sidx = s.get("index")
+        texts: list[tuple[str, str]] = []
+        for k in ("title", "claim"):
+            v = s.get(k)
+            if v:
+                texts.append((k, str(v.get("text") if isinstance(v, dict) else v)))
+        for b in planlib.effective_bullets(s):
+            texts.append(("bullets", str(b.get("text") or "")))
+        co = s.get("callout")
+        if isinstance(co, dict) and co.get("text"):
+            texts.append(("callout", str(co["text"])))
+        figs_all = ([s["figure"]] if isinstance(s.get("figure"), dict) else []) + [x for x in (s.get("figure_extra") or []) if isinstance(x, dict)]
+        for fi in figs_all:
+            if fi.get("caption"):
+                texts.append(("caption", str(fi["caption"])))
+        tab = s.get("table")
+        if isinstance(tab, dict) and tab.get("caption"):
+            texts.append(("caption", str(tab["caption"])))
+        # --- figure / table numbers mentioned on the slide
+        shown: set[tuple[str, str]] = set()
+        for fi in figs_all:
+            f = conv.figures_by_id.get(fi.get("id"))
+            if f:
+                shown.update(("fig", n) for n in re.findall(r"\d+", str(f.get("label") or "")))
+        mentions: list[tuple[str, bool]] = []
+        for field, text in texts:
+            for m in _MENTION_RE.finditer(text):
+                tok = m.group(1)
+                num = re.search(r"\d+", tok).group(0)
+                is_tab = bool(re.match(r"(?:table|表)", tok, re.I))
+                mentions.append((num, is_tab))
+                out["checked"]["mentions"] += 1
+                if num not in (known_tab if is_tab else known_fig):
+                    out["unknown_mentions"].append({"slide": sidx, "mention": tok, "field": field, "context": text[:80]})
+        if shown and mentions:
+            other = sorted({f"{'Table' if t else 'Fig.'} {n}" for (n, t) in mentions if ("tab" if t else "fig", n) not in shown})
+            if other:
+                out["mention_vs_shown"].append({"slide": sidx, "shown": sorted({f"Fig. {n}" for (_, n) in shown if _ == "fig"}), "text_mentions": other})
+        # --- units: the unit printed next to a number must be a unit the paper uses for that number
+        ev_text = "\n".join(str((conv.units_by_id.get(i) or {}).get("text") or "") for i in (s.get("evidence") or []))
+        ev_units: dict[str, set[str]] = {}
+        for m in _NUM_UNIT_RE.finditer(ev_text):
+            ev_units.setdefault(_norm_num(m.group(1)), set()).add(_norm_unit(m.group(2)))
+        for field, text in texts:
+            for m in _NUM_UNIT_RE.finditer(text):
+                num, unit = _norm_num(m.group(1)), _norm_unit(m.group(2))
+                out["checked"]["unit_pairs"] += 1
+                seen = ev_units.get(num)
+                if seen and unit not in seen:
+                    out["unit_warnings"].append({"slide": sidx, "number": m.group(1), "unit_on_slide": m.group(2), "units_in_source": sorted(seen), "field": field, "context": text[:80]})
+        # --- terms: an acronym / method name on a slide must occur in the paper
+        if s.get("role") != "cover":
+            for field, text in texts:
+                if field == "caption":
+                    continue
+                for m in _ACR_RE.finditer(text):
+                    term = m.group(1)
+                    if term in _ACR_STOP or term.isdigit() or term in terms_seen:
+                        continue
+                    out["checked"]["terms"] += 1
+                    if re.search(rf"(?<![a-z0-9]){re.escape(term.lower())}(?![a-z0-9])", paper_lower) is None:
+                        terms_seen.add(term)
+                        out["unknown_terms"].append({"slide": sidx, "term": term, "field": field, "context": text[:80]})
+    unc = plan.setdefault("uncertainty", [])
+    for it in out["unknown_mentions"][:6]:
+        line = (f"第 {it['slide']} 页引用了“{it['mention']}”，但论文中没有这个编号（请核对）。" if zh else f"Slide {it['slide']} cites '{it['mention']}', which the paper does not contain (verify).")
+        if line not in unc:
+            unc.append(line)
+    for it in out["unit_warnings"][:6]:
+        line = (f"第 {it['slide']} 页“{it['number']} {it['unit_on_slide']}”的单位与原文不一致（原文为 {', '.join(it['units_in_source'][:3])}）。" if zh else f"Slide {it['slide']}: '{it['number']} {it['unit_on_slide']}' — the paper uses {', '.join(it['units_in_source'][:3])} for this number.")
+        if line not in unc:
+            unc.append(line)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# environment report (fonts, template placeholders, runtime resources) — "identify before build"
+# ---------------------------------------------------------------------------
+
+_CJK_FONT_RE = re.compile(r"CJK|Source Han|WenQuanYi|SimSun|SimHei|YaHei|PingFang|Droid Sans Fallback|AR PL|Noto Sans (SC|TC|JP|KR)|Noto Serif (SC|TC|JP|KR)|Hei|Song|Kai|Ming|思源|黑体|宋体|楷体", re.I)
+
+
+def _font_inventory() -> dict[str, Any]:
+    families: set[str] = set()
+    r = core.run_cmd(["fc-list", ":", "family"], timeout=25)
+    if r.get("ok") and r.get("stdout"):
+        for line in str(r["stdout"]).splitlines():
+            for fam in line.split(","):
+                if fam.strip():
+                    families.add(fam.strip())
+    if not families:
+        windir = os.environ.get("WINDIR") or r"C:\Windows"
+        roots = ["/usr/share/fonts", "/usr/local/share/fonts", "/opt/fonts", str(Path.home() / ".fonts"), str(Path.home() / ".local/share/fonts"), "/Library/Fonts", str(Path.home() / "Library/Fonts"), os.path.join(windir, "Fonts")]
+        for d in roots:
+            try:
+                for p in Path(d).rglob("*"):
+                    if p.suffix.lower() in {".ttf", ".otf", ".ttc"}:
+                        families.add(p.stem)
+            except Exception:
+                pass
+    cjk = sorted(f for f in families if _CJK_FONT_RE.search(f))
+    return {"count": len(families), "cjk": cjk, "families": sorted(families)}
+
+
+def _font_present(family: str, families: list[str]) -> bool:
+    fam = family.lower().replace(" ", "")
+    return any(fam == f.lower().replace(" ", "") or fam in f.lower() or f.lower() in fam for f in families if f)
+
+
+def _resources_yaml_content(brief: dict[str, Any], work_dir: Path) -> str:
+    """environment/resources.yaml lives under /input in the Harbor layout, but some runtimes put
+    it next to the work dir; look in the usual places before giving up."""
+    ry = brief.get("resources_yaml") or {}
+    content = str(ry.get("content") or "")
+    if content:
+        return content
+    for cand in (Path("/app/environment/resources.yaml"), Path("/environment/resources.yaml"), Path(work_dir).parent / "environment" / "resources.yaml", Path(work_dir) / "environment" / "resources.yaml"):
+        try:
+            if cand.is_file():
+                return read_text(cand)
+        except Exception:
+            pass
+    return ""
+
+
+def environment_lines(brief: dict[str, Any], template_profile: dict[str, Any] | None, deps: dict[str, Any], work_dir: Path) -> tuple[list[str], list[dict[str, Any]]]:
+    L: list[str] = []
+    notes: list[dict[str, Any]] = []
+    zh = str(brief.get("language") or "zh").startswith("zh")
+    L.append("## Environment (checked by `inspect`)")
+    if deps.get("soffice"):
+        L.append("- LibreOffice: found → PDF export + previews available")
+    else:
+        L.append("- LibreOffice: NOT found → the PPTX still builds, but there is no PDF/preview (`partial`). If resources.yaml names an office renderer, convert `presentation.pptx` with it and run `build --pdf-source PATH`.")
+    try:
+        fonts = _font_inventory()
+        tf = {k: v for k, v in (((template_profile or {}).get("theme") or {}).get("fonts") or {}).items() if v}
+        if tf:
+            missing = [v for v in tf.values() if not _font_present(v, fonts["families"])]
+            L.append("- theme fonts: " + ", ".join(f"{k}={v}" for k, v in tf.items()) + (" — not installed here, the PDF substitutes them (the PPTX keeps the theme; `render_fonts` discloses it — never rename fonts)" if missing else ""))
+        if fonts["cjk"]:
+            L.append(f"- fonts installed: {fonts['count']} families; CJK-capable: {', '.join(fonts['cjk'][:4])}")
+        else:
+            L.append(f"- fonts installed: {fonts['count']} families; NO CJK-capable font")
+            if zh:
+                notes.append(exception("FONT_CJK_MISSING", "No CJK-capable font is installed in this sandbox: Chinese text renders as boxes in the PDF/PNG preview (the PPTX itself is unaffected).", severity="warning", effect="PDF/PNG previews are not faithful for Chinese text.", mitigation="Install a CJK font if the sandbox allows it; otherwise disclose in uncertainty.", where="inspect"))
+    except Exception as exc:
+        L.append(f"- fonts: inventory failed ({type(exc).__name__})")
+    layouts = (template_profile or {}).get("layouts") or []
+    if layouts:
+        n_title = sum(1 for l in layouts if l.get("has_title"))
+        n_body = sum(1 for l in layouts if l.get("body_boxes"))
+        L.append(f"- template layouts: {len(layouts)} · with a title placeholder: {n_title} · with a body placeholder: {n_body}")
+        if n_title == 0 or n_body == 0:
+            L.append("  - sparse template: missing placeholders are replaced by native text boxes placed on the template's own layouts (masters/theme untouched)")
+            notes.append(exception("TEMPLATE_PLACEHOLDERS_SPARSE", f"The template has {len(layouts)} layout(s): {n_title} with a title placeholder, {n_body} with a body placeholder.", severity="info", effect="Content goes into native text boxes on the template's layouts; masters, theme and slide size are still inherited.", mitigation="None required; check the previews.", where="inspect"))
+    content = _resources_yaml_content(brief, work_dir)
+    items: list[str] = []
+    for line in content.splitlines():
+        m = re.match(r"^\s*-?\s*(?:name|tool|id|command|bin|path)\s*:\s*(.+?)\s*$", line)
+        if m and m.group(1) not in items:
+            items.append(m.group(1).strip("'\""))
+    if items:
+        L.append("- runtime resources (`environment/resources.yaml`): " + "; ".join(items[:16]))
+    else:
+        L.append("- runtime resources: `environment/resources.yaml` not found (optional file)")
+    L.append("")
+    return L, notes
+
+
+# ---------------------------------------------------------------------------
 # build
 # ---------------------------------------------------------------------------
 
@@ -1300,10 +2013,67 @@ DECK_HINT = """deck.json must be a JSON object with a `slides` list. Minimal for
 Full schema: references/deck-schema.md."""
 
 
+def _finish_delivery(brief, plan, ctx, work_dir: Path, output_dir: Path, *, label: str, reason: str, validation_report=None, pdf_source=None, announce: bool = True, skip_export: bool = False) -> dict[str, Any]:
+    """build → post-build checkpoint → export (PDF + previews) → finalize. Shared by `build` and the
+    safety-net draft. Raises only from the build step (the caller reports BUILD FAILED)."""
+    built = _run_build(brief, plan, ctx, work_dir, output_dir, label=label, reason=reason)
+    write_post_build_result(output_dir, brief, "preliminary result after build; export/finalize have not completed yet")
+    export_report: dict[str, Any] = {}
+    if not skip_export:
+        with timer(work_dir, "export"):
+            export_report = render.export_and_render(Path(built["pptx_path"]), output_dir, work_dir, pdf_source=pdf_source)
+        add_exceptions(work_dir, export_report.get("exceptions"))
+        exp = export_report.get("export", {})
+        if announce:
+            if exp.get("ok"):
+                pdf = export_report.get("pdf", {})
+                prev = export_report.get("previews", {})
+                print(f"export: {exp.get('pdf_path')} ({exp.get('engine')}) — {pdf.get('page_count')} pages, {len(pdf.get('fonts') or [])} fonts, previews {prev.get('count')} + montage {'✓' if prev.get('montage') else '✗'}")
+            else:
+                print("export FAILED (recorded; result will be partial):")
+                for e in exp.get("exceptions", [])[:4]:
+                    print(f"  - [{e.get('severity')}] {e.get('code')}: {_short(e.get('message'), 160)}")
+    plan_for_finalize = plan
+    if plan.get("mode") == "adapt":
+        pb = read_json(work_dir / "plan_built.json")
+        if isinstance(pb, dict) and pb.get("slides"):
+            plan_for_finalize = pb
+    with timer(work_dir, "finalize"):
+        try:
+            result = finalize.run_finalize(brief, planlib.normalise_plan(plan_for_finalize, brief), work_dir, output_dir, validation_report=validation_report, render_report=None if skip_export else read_json(work_dir / "render_report.json"))
+        except Exception as exc:
+            if announce:
+                print(f"ERROR: finalize crashed: {type(exc).__name__}: {exc}")
+            result = write_post_build_result(output_dir, brief, f"finalize crashed: {type(exc).__name__}: {exc}")
+    state = load_state(work_dir)
+    state["result_status"] = result.get("status")
+    state["result_generated_at"] = result.get("generated_at")
+    save_state(work_dir, state)
+    fix_rollback_hints(work_dir, output_dir)
+    return {"result": result, "built": built, "export": export_report}
+
+
+def write_failed_result(output_dir: Path, brief: dict[str, Any], reason: str, pptx_exists: bool) -> dict[str, Any]:
+    result = write_post_build_result(output_dir, brief, reason)
+    result["status"] = "partial" if pptx_exists else "failed"
+    result["status_reason"] = reason + (" — the presentation.pptx in the output folder is from an earlier build/draft, not from this run." if pptx_exists else " — no presentation.pptx was produced.")
+    result["exceptions"] = list(result.get("exceptions") or []) + [exception("BUILD_FAILED", reason, severity="error", effect="No deck was produced in this run.", mitigation="Fix deck.json (see the hint above) and run `ppt.py build` again.", where="ppt.build")]
+    write_json(output_dir / "result.json", result)
+    return result
+
+
+def _summary_counts(items: list[dict[str, Any]], key: str = "fix") -> str:
+    by: dict[str, int] = {}
+    for it in items:
+        k = str(it.get(key) or "?")
+        by[k] = by.get(k, 0) + 1
+    return ", ".join(f"{k} ×{v}" if v > 1 else k for k, v in by.items())
+
+
 def cmd_build(args) -> int:
     input_dir, work_dir, output_dir = resolve_paths(args)
     if not (work_dir / "case_brief.json").is_file() or not (work_dir / "evidence_index.json").is_file():
-        rc = cmd_inspect(argparse.Namespace(input=str(input_dir), work=str(work_dir), output=str(output_dir), mode=None, slides=None, template=None, starting_deck=None))
+        rc = cmd_inspect(argparse.Namespace(input=str(input_dir), work=str(work_dir), output=str(output_dir), mode=None, slides=None, template=None, starting_deck=None, force_result=False, no_draft=True))
         if rc != 0:
             return rc
     ctx = load_ctx(work_dir)
@@ -1311,8 +2081,21 @@ def cmd_build(args) -> int:
     deck_path = Path(args.deck) if args.deck else work_dir / "deck.json"
     deck = read_json(deck_path)
     if not isinstance(deck, dict) or not _as_list(deck.get("slides")):
-        print(f"ERROR: {deck_path} is missing or has no `slides` list.\n{DECK_HINT}")
-        return 2
+        alt = None
+        if isinstance(deck, dict):
+            # a model may nest the list under another key (deck/pages/outline) or wrap it in a result object
+            for k in ("deck", "pages", "outline", "plan", "presentation", "data", "result"):
+                if isinstance(deck.get(k), dict) and _as_list(deck[k].get("slides")):
+                    alt = deck[k]
+                    break
+                if _as_list(deck.get(k)) and all(isinstance(x, dict) for x in _as_list(deck[k])):
+                    alt = {"slides": deck[k]}
+                    break
+        if alt is not None:
+            deck = alt | {k: v for k, v in deck.items() if k not in alt and not isinstance(v, (list, dict))}
+        else:
+            print(f"ERROR: {deck_path} is missing or has no `slides` list.\n{DECK_HINT}")
+            return 2
     t0 = time.time()
     conv = Converter(ctx)
     try:
@@ -1320,16 +2103,27 @@ def cmd_build(args) -> int:
     except Exception as exc:
         print(f"ERROR: could not convert deck.json: {type(exc).__name__}: {exc}\n{DECK_HINT}")
         return 2
+    # 1) mechanical plan repair (validation errors are hard failures in finalize)  2) numeric audit
+    # 3) layout fit (overflowing bullets → notes)  4) reference / unit / term audit
+    report, fixes = sanitize_plan(plan, conv, ctx)
     resolved, spaced, flagged = auto_resolve_numbers(plan, conv, ctx)
+    report, fixes2 = sanitize_plan(plan, conv, ctx)
+    fixes += fixes2
+    moves, shortened = fit_plan_to_layout(plan, brief, ctx, work_dir)
+    if moves or shortened:
+        report, fixes3 = sanitize_plan(plan, conv, ctx)
+        fixes += fixes3
+    audit = audit_references(plan, conv, ctx)
     report = planlib.validate_plan(plan, ctx["index"], ctx["figs"], brief, ctx["template_profile"], ctx["starting_profile"])
     write_json(work_dir / "plan_validation.json", report)
     write_json(work_dir / "slide_plan.json", plan)
-    write_json(work_dir / "deck_conversion.json", {"report": rep, "numbers_resolved": resolved, "numbers_spaced_pdf": spaced, "numbers_flagged": flagged, "validation_errors": len(report["errors"]), "validation_warnings": len(report["warnings"])})
+    write_json(work_dir / "deck_conversion.json", {"report": rep, "sanitizer_fixes": fixes, "bullets_moved_to_notes": moves, "bullets_shortened": shortened, "reference_audit": audit, "numbers_resolved": resolved, "numbers_spaced_pdf": spaced, "numbers_flagged": flagged, "validation_errors": len(report["errors"]), "validation_warnings": len(report["warnings"])})
     stdout_utf8()
     print(f"deck.json → {len(plan['slides'])} slides (mode={plan['mode']}, language={plan.get('language')}) in {time.time() - t0:.1f}s")
     for k, label in (("auto_cover", "added a cover slide from material.json"), ("auto_dropped", "dropped low-information slides to meet the slide count"), ("auto_added", "added slides to reach the requested count")):
         if rep.get(k):
-            print(f"  auto-fix: {label}: {[d.get('title') or d.get('role') for d in rep[k]] if isinstance(rep[k], list) else ''}")
+            items = rep[k] if isinstance(rep[k], list) else [rep[k]]
+            print(f"  auto-fix: {label}: " + ", ".join(str((d.get("title") or d.get("role")) if isinstance(d, dict) else d) for d in items))
     quiet_fixes = []
     if rep.get("auto_claim"):
         quiet_fixes.append(f"claim=title on {len(rep['auto_claim'])} slide(s) without `key`")
@@ -1341,14 +2135,27 @@ def cmd_build(args) -> int:
         quiet_fixes.append(f"stripped 'Step/Stage n' prefix from {len(rep['stripped_ordinals'])} text(s) (cards print STEP n)")
     if rep.get("auto_kept"):
         quiet_fixes.append(f"kept unmentioned starting slides in place: {rep['auto_kept']}")
+    if rep.get("multi_figure"):
+        quiet_fixes.append(f"two figures side by side on {len(rep['multi_figure'])} slide(s)")
     if quiet_fixes:
         print("  auto-fix: " + "; ".join(quiet_fixes))
+    if rep.get("caption_label_fixed"):
+        print(f"  auto-fix: caption renumbered to the figure actually shown on {len(rep['caption_label_fixed'])} slide(s): " + "; ".join(f"{x['where']} '{x['caption_said']}'→'{x['shown']}'" for x in rep["caption_label_fixed"][:4]))
+    if rep.get("schematic_on_result"):
+        print(f"  ⚠ schematic/architecture figure presented on a results slide ({', '.join(x['where'] for x in rep['schematic_on_result'][:4])}): it is not experimental evidence — the caption now says so; consider moving it to the method page")
+    if fixes:
+        print(f"  auto-fix (plan): {len(fixes)} mechanical repair(s): {_summary_counts(fixes)}" + (" — full text of anything shortened/moved is in the speaker notes" if any(f["fix"] in {"title_shortened", "bullet_shortened", "bullets_moved_to_notes"} for f in fixes) else ""))
+    if moves or shortened:
+        where_m = sorted({m['slide'] for m in moves}); where_s = sorted({m['slide'] for m in shortened})
+        print(f"  auto-fix (layout): {len(moves)} bullet(s) that did not fit at the minimum font size moved into the speaker notes on slide(s) {where_m}" + (f"; {len(shortened)} last bullet(s) shortened on slide(s) {where_s} (full text in the notes)" if shortened else "") + " — nothing clipped")
     if rep.get("slide_count_over"):
-        print(f"  ⚠ slide count {rep['slide_count_over']['have']} > requested {rep['slide_count_over']['requested']}: remove {rep['slide_count_over']['have'] - rep['slide_count_over']['requested']} slide(s) from deck.json and rebuild")
+        o = rep["slide_count_over"]
+        print(f"  ⚠ slide count {o['have']} > {o.get('policy') == 'range' and 'maximum' or 'requested'} {o['requested']}: remove {o['have'] - o['requested']} slide(s) from deck.json and rebuild")
     if rep.get("slide_count_mismatch"):
-        print(f"  ⚠ slide count {rep['slide_count_mismatch']['have']} ≠ requested {rep['slide_count_mismatch']['requested']}: fix deck.json and rebuild")
+        m_ = rep["slide_count_mismatch"]
+        print(f"  ⚠ slide count {m_['have']} < {m_.get('policy') == 'range' and 'minimum' or 'requested'} {m_['requested']}: add result/discussion pages and rebuild")
     if rep.get("unresolved_sources"):
-        print(f"  ⚠ {len(rep['unresolved_sources'])} `source` locator(s) not matched to the paper: " + "; ".join(f"{u['where']} '{_short(u['source'], 30)}'" for u in rep["unresolved_sources"][:5]) + " — use `p.N`, `Fig. N`, `Table N` or a verbatim quote")
+        print(f"  ⚠ {len(rep['unresolved_sources'])} `source` locator(s) not matched to the paper: " + "; ".join(f"{u['where']} '{_short(u['source'], 30)}'" for u in rep["unresolved_sources"][:5]) + " — use `p.N`, `Fig. N`, `Table N`, `Eq. N` or a verbatim quote")
     if rep.get("unknown_figures"):
         print(f"  ⚠ unknown figure/table id(s): {[u.get('figure') or u.get('table') for u in rep['unknown_figures']]} — use ids from brief.md")
     if resolved:
@@ -1357,6 +2164,16 @@ def cmd_build(args) -> int:
         print(f"  {len(spaced)} number(s) present in the PDF only as spaced digits (exempted with locator): " + "; ".join(f"s{s_['slide']} '{s_['token']}'→{s_['locator']}" for s_ in spaced[:4]))
     if flagged:
         print(f"  ⚠ {len(flagged)} number(s) NOT found anywhere in the sources (verify or remove): " + "; ".join(f"s{f['slide']} '{f['token']}'" for f in flagged[:6]))
+    ck = audit.get("checked") or {}
+    if audit["unknown_mentions"]:
+        print(f"  ⚠ {len(audit['unknown_mentions'])} figure/table reference(s) to numbers the paper does not have: " + "; ".join(f"s{x['slide']} '{x['mention']}'" for x in audit["unknown_mentions"][:6]) + " — cite a figure/table from brief.md or drop the reference")
+    if audit["mention_vs_shown"]:
+        print(f"  note: slide text cites a different figure than the one shown on {len(audit['mention_vs_shown'])} slide(s): " + "; ".join(f"s{x['slide']} shows {x['shown']} but says {x['text_mentions']}" for x in audit["mention_vs_shown"][:3]))
+    if audit["unit_warnings"]:
+        print(f"  ⚠ {len(audit['unit_warnings'])} number+unit pair(s) whose unit differs from the paper: " + "; ".join(f"s{x['slide']} '{x['number']} {x['unit_on_slide']}' (paper: {', '.join(x['units_in_source'][:2])})" for x in audit["unit_warnings"][:5]))
+    if audit["unknown_terms"]:
+        print(f"  ⚠ {len(audit['unknown_terms'])} acronym(s)/method name(s) not found in the paper: " + ", ".join(f"'{x['term']}' (s{x['slide']})" for x in audit["unknown_terms"][:6]) + " — use the paper's exact name")
+    print(f"  reference audit: {ck.get('mentions', 0)} figure/table mention(s), {ck.get('unit_pairs', 0)} number+unit pair(s), {ck.get('terms', 0)} term(s) checked against the paper")
     crs = plan.get("change_requests") or []
     if crs:
         by = {}
@@ -1374,48 +2191,44 @@ def cmd_build(args) -> int:
 
     label = getattr(args, "label", None) or ("v" + str(len(versioning.load_versions(work_dir).get("items", [])) + 1))
     reason = getattr(args, "reason", None) or ""
+    budget = float(os.environ.get("SLIDESKILL_BUDGET_SECONDS") or 900)
+    skip_export = bool(budget and (time.time() - t0) > max(60.0, budget - 90.0))
+    if skip_export:
+        print(f"budget guard: {time.time() - t0:.0f}s elapsed of {budget:.0f}s — skipping export; finalize records the missing PDF")
     try:
-        built = _run_build(brief, plan, ctx, work_dir, output_dir, label=label, reason=reason)
+        outcome = _finish_delivery(brief, plan, ctx, work_dir, output_dir, label=label, reason=reason, validation_report=report, pdf_source=getattr(args, "pdf_source", None), skip_export=skip_export)
     except Exception as exc:
         print(f"BUILD FAILED: {type(exc).__name__}: {exc}")
         import traceback
         traceback.print_exc()
+        write_failed_result(output_dir, brief, f"build failed: {type(exc).__name__}: {str(exc)[:300]}", (output_dir / "presentation.pptx").is_file())
         return 3
+    result = dict(outcome["result"] or {})
+    built = outcome["built"]
     rec = built["version_record"]
     print(f"build: {built['pptx_path']} — {built['slide_count']} slides, version {rec['version']} ({time.time() - t0:.1f}s)")
-    write_post_build_result(output_dir, brief, "preliminary result after build; export/finalize have not completed yet")
-    budget = float(os.environ.get("SLIDESKILL_BUDGET_SECONDS") or 900)
-    if budget and (time.time() - t0) > max(60.0, budget - 90.0):
-        print(f"budget guard: {time.time() - t0:.0f}s elapsed of {budget:.0f}s — skipping export; finalize records the missing PDF")
-    else:
-        with timer(work_dir, "export"):
-            export_report = render.export_and_render(Path(built["pptx_path"]), output_dir, work_dir, pdf_source=getattr(args, "pdf_source", None))
-        add_exceptions(work_dir, export_report.get("exceptions"))
-        exp = export_report.get("export", {})
-        if exp.get("ok"):
-            pdf = export_report.get("pdf", {})
-            prev = export_report.get("previews", {})
-            print(f"export: {exp.get('pdf_path')} ({exp.get('engine')}) — {pdf.get('page_count')} pages, {len(pdf.get('fonts') or [])} fonts, previews {prev.get('count')} + montage {'✓' if prev.get('montage') else '✗'}")
-        else:
-            print("export FAILED (recorded; result will be partial):")
-            for e in exp.get("exceptions", [])[:4]:
-                print(f"  - [{e.get('severity')}] {e.get('code')}: {_short(e.get('message'), 160)}")
-    plan_for_finalize = plan
-    if plan["mode"] == "adapt":
-        pb = read_json(work_dir / "plan_built.json")
-        if isinstance(pb, dict) and pb.get("slides"):
-            plan_for_finalize = pb
-    with timer(work_dir, "finalize"):
-        try:
-            result = finalize.run_finalize(brief, planlib.normalise_plan(plan_for_finalize, brief), work_dir, output_dir, validation_report=report, render_report=read_json(work_dir / "render_report.json"))
-        except Exception as exc:
-            print(f"ERROR: finalize crashed: {type(exc).__name__}: {exc}")
-            result = write_post_build_result(output_dir, brief, f"finalize crashed: {type(exc).__name__}: {exc}")
-    state = load_state(work_dir)
-    state["result_status"] = result.get("status")
-    state["result_generated_at"] = result.get("generated_at")
-    save_state(work_dir, state)
-    fix_rollback_hints(work_dir, output_dir)
+    # a deck whose numbers could not be audited against the paper is not "ok", whatever the
+    # mechanical checks say: an unreadable source (password, no text layer) must show in the status
+    unreadable = [e for e in (result.get("exceptions") or []) if isinstance(e, dict) and e.get("code") in {"PDF_PASSWORD_REQUIRED", "PDF_TEXT_EMPTY", "PYMUPDF_MISSING", "PDF_OPEN_FAILED"}]
+    if unreadable and result.get("status") == "ok":
+        codes = sorted({str(e.get("code")) for e in unreadable})
+        result["status"] = "partial"
+        result["status_reason"] = "The source PDF could not be read (" + ", ".join(codes) + "): slide claims and numbers could not be audited against the paper."
+        result["partial_reasons"] = sorted(set(list(result.get("partial_reasons") or []) + codes))
+        result["uncertainty"] = list(result.get("uncertainty") or []) + [result["status_reason"] + " Deliver only content you can vouch for from other supplied materials."]
+    try:
+        # what the scripts changed and checked, written by the script (not by hand) for reviewers
+        result["build_audit"] = {
+            "plan_repairs": fixes,
+            "bullets_moved_to_notes": moves,
+            "bullets_shortened": shortened,
+            "reference_audit": audit,
+            "numbers": {"evidence_auto_resolved": resolved, "pdf_spaced_exempt": spaced, "not_found_in_sources": flagged},
+            "figure_panels": sum(1 for ev in built.get("slide_events") or [] if (ev.get("figure_panels") or 0) > 1),
+        }
+        write_json(output_dir / "result.json", result)
+    except Exception:
+        pass
     comp = result.get("compliance_checks", {})
     print(f"finalize: status={result.get('status')}" + (f" — {_short(result.get('status_reason'), 160)}" if result.get("status") != "ok" else " — all hard checks pass"))
     print(f"  compliance: {comp.get('overall')} {comp.get('summary')}")
@@ -1427,8 +2240,112 @@ def cmd_build(args) -> int:
         print(f"  human review: unmatched={hr.get('unmatched_numbers')} exempted={[x.get('token') if isinstance(x, dict) else x for x in (hr.get('exempted_numbers') or [])][:8]}")
     print(f"  deliverables: {output_dir / 'presentation.pptx'}, presentation.pdf, preview/montage.png, result.json, claim_source_map.json")
     print(f"  total: {time.time() - t0:.1f}s")
-    print("NEXT: if you can view images, look at preview/montage.png (and 1–2 slide PNGs). To revise: edit deck.json and run `ppt.py build` again. Otherwise deliver.")
+    print("NEXT: if you can view images, look at preview/montage.png (and 1–2 slide PNGs). To revise: edit deck.json and run `ppt.py build` again (every build is a new version). Otherwise deliver. Optional: `ppt.py verify` re-checks the output folder.")
     return 0 if result.get("status") in {"ok", "partial"} else 1
+
+
+# ---------------------------------------------------------------------------
+# verify: independent self-check of a finished output folder (the documented 自查方法)
+# ---------------------------------------------------------------------------
+
+def cmd_verify(args) -> int:
+    out = Path(getattr(args, "output", None) or os.environ.get("SLIDESKILL_OUTPUT") or DEFAULT_OUTPUT_DIR)
+    work = Path(getattr(args, "work", None) or os.environ.get("SLIDESKILL_WORK") or DEFAULT_WORK_DIR)
+    brief = read_json(work / "case_brief.json", default={}) or {}
+    res = read_json(out / "result.json", default=None)
+    rows: list[tuple[str, str, str]] = []
+
+    def add(cid: str, ok: bool | None, detail: str, warn_only: bool = False) -> None:
+        status = "skipped" if ok is None else ("pass" if ok else ("warn" if warn_only else "fail"))
+        rows.append((cid, status, detail))
+
+    stdout_utf8()
+    print(f"verify: {out}")
+    pptx, pdf, montage = out / "presentation.pptx", out / "presentation.pdf", out / "preview" / "montage.png"
+    add("files.pptx", pptx.is_file(), f"presentation.pptx {pptx.stat().st_size:,} B" if pptx.is_file() else "presentation.pptx missing")
+    add("files.pdf", pdf.is_file(), "presentation.pdf present" if pdf.is_file() else "presentation.pdf missing (no export)", warn_only=True)
+    add("files.previews", montage.is_file(), "preview/montage.png present" if montage.is_file() else "preview/montage.png missing", warn_only=True)
+    fields = _contract_fields(brief) if brief else list(core.OUTPUT_CONTRACT_FIELDS)
+    contract_ok = isinstance(res, dict) and all(f in res for f in fields)
+    add("result.contract", contract_ok, ("result.json has " + ", ".join(fields)) if contract_ok else "result.json missing or lacking a contract field")
+    n_slides = 0
+    if pptx.is_file():
+        try:
+            from pptx import Presentation
+            prs = Presentation(str(pptx))
+            slides = list(prs.slides)
+            n_slides = len(slides)
+            no_notes, textless, min_pt, pic, tab = [], [], None, 0, 0
+            for i, s in enumerate(slides, start=1):
+                talk = planlib.notes_talk(s.notes_slide.notes_text_frame.text if s.has_notes_slide else "")
+                if len(talk) < planlib.MIN_NOTES_CHARS:
+                    no_notes.append(i)
+                has_text = False
+                for sh in s.shapes:
+                    try:
+                        name = str(sh.name or "")
+                        if getattr(sh, "has_table", False) and sh.has_table:
+                            tab += 1
+                            has_text = True
+                        if getattr(sh, "has_text_frame", False) and core.norm_text(sh.text_frame.text):
+                            has_text = True
+                            if not name.startswith(("PAGE_NUMBER", "FOOTER_", "CARD_BAR", "CAPTION_")):   # furniture is allowed to be small
+                                for p in sh.text_frame.paragraphs:
+                                    for r in p.runs:
+                                        if r.font.size is not None:
+                                            pt = float(r.font.size.pt)
+                                            min_pt = pt if min_pt is None else min(min_pt, pt)
+                        if sh.shape_type is not None and int(sh.shape_type) == 13:
+                            pic += 1
+                    except Exception:
+                        continue
+                if not has_text:
+                    textless.append(i)
+            if not textless:
+                add("deck.readable", True, f"{n_slides} slides read with python-pptx")
+            req, rng = brief.get("requested_slide_count"), brief.get("slide_count_range")
+            if req is not None and rng:
+                add("deck.slide_count", int(rng[0]) <= n_slides <= int(rng[1]), f"{n_slides} slides (workorder range {rng[0]}–{rng[1]})")
+            elif req is not None:
+                add("deck.slide_count", n_slides == int(req), f"{n_slides} slides (workorder: exactly {req})")
+            else:
+                add("deck.slide_count", n_slides >= 3, f"{n_slides} slides (no fixed count)")
+            add("deck.speaker_notes", not no_notes, f"{n_slides - len(no_notes)}/{n_slides} slides carry a talk track" + (f"; missing/short on {no_notes[:8]}" if no_notes else ""))
+            add("deck.editable_text", not textless, "every slide carries editable text" if not textless else f"slides without any text: {textless[:8]}")
+            add("deck.font_floor", min_pt is None or min_pt >= 11.5, f"smallest explicit font {min_pt}pt" if min_pt is not None else "no explicit run sizes (inherits the layout)")
+            add("deck.visuals", True, f"{pic} picture(s), {tab} native table(s)")
+        except Exception as exc:
+            add("deck.readable", False, f"python-pptx could not read the deck: {type(exc).__name__}: {str(exc)[:120]}")
+    if pdf.is_file() and n_slides:
+        try:
+            try:
+                import pymupdf as fitz
+            except ImportError:
+                import fitz
+            with fitz.open(str(pdf)) as d:
+                pages = d.page_count
+            add("pdf.pages", pages == n_slides, f"{pages} PDF pages vs {n_slides} slides")
+        except Exception as exc:
+            add("pdf.pages", None, f"PDF not inspected ({type(exc).__name__})")
+    if isinstance(res, dict):
+        add("result.status", res.get("status") == "ok", f"status={res.get('status')}" + (f" — {_short(res.get('status_reason'), 120)}" if res.get("status") != "ok" else ""), warn_only=True)
+        comp = res.get("compliance_checks") or {}
+        add("result.compliance", not (comp.get("summary") or {}).get("fail"), f"compliance {comp.get('overall')} {comp.get('summary')}", warn_only=True)
+        cm = res.get("content_map") or []
+        admin = {"cover", "closing", "agenda", "section", "references"}
+        content = [c for c in cm if isinstance(c, dict) and str(c.get("role") or "") not in admin]
+        with_loc = sum(1 for c in content if c.get("locator") or c.get("source_anchor") or c.get("evidence_count"))
+        add("result.content_map", bool(cm) and (not content or with_loc == len(content)) and (len(cm) == n_slides if n_slides else True), f"{with_loc}/{len(content)} content slides with a source locator" + (f"; {len(cm)} entries for {n_slides} slides" if n_slides else ""))
+        hr = res.get("human_review") or {}
+        flagged_n = len(hr.get("unmatched_numbers") or []) + len(hr.get("exempted_numbers") or [])
+        add("result.human_review", flagged_n == 0, f"{flagged_n} item(s) need a human look (human_review in result.json)" if flagged_n else "nothing flagged for human review", warn_only=True)
+    w = max(len(r[0]) for r in rows)
+    for cid, status, detail in rows:
+        print(f"  [{status.upper():7}] {cid.ljust(w)}  {detail}")
+    fails = [r for r in rows if r[1] == "fail"]
+    warns = [r for r in rows if r[1] == "warn"]
+    print(f"verify: {'PASS' if not fails else 'FAIL'} — {len(rows) - len(fails) - len(warns)} pass, {len(warns)} warn, {len(fails)} fail" + ("; fix the FAIL rows (references/failure-playbook.md), then rebuild" if fails else ""))
+    return 0 if not fails else 1
 
 
 # ---------------------------------------------------------------------------
@@ -1505,6 +2422,8 @@ def main(argv: list[str] | None = None) -> int:
     pi.add_argument("--slides", type=int, help="override requested slide count")
     pi.add_argument("--template", help="override template path")
     pi.add_argument("--starting-deck", dest="starting_deck", help="override starting deck path")
+    pi.add_argument("--no-draft", dest="no_draft", action="store_true", help="skip the safety-net draft deck (inspect is faster, but nothing is delivered before build)")
+    pi.add_argument("--force-result", dest="force_result", action="store_true", help="overwrite an existing result.json with the skeleton")
     pi.set_defaults(func=cmd_inspect)
     pb = sub.add_parser("build", help="work/deck.json -> presentation.pptx + PDF + previews + result.json")
     pb.add_argument("--deck", help="deck.json path (default work/deck.json)")
@@ -1515,6 +2434,10 @@ def main(argv: list[str] | None = None) -> int:
     pb.add_argument("--reason", help="one-line reason for this build")
     pb.add_argument("--pdf-source", dest="pdf_source", help="adopt a PDF rendered by an external tool (e.g. the runtime's office-renderer) instead of LibreOffice")
     pb.set_defaults(func=cmd_build)
+    pv = sub.add_parser("verify", help="self-check a finished output folder (files, slide count, notes, fonts, PDF pages, result.json)")
+    pv.add_argument("--output", help="output directory (default /app/output)")
+    pv.add_argument("--work", help="work directory (default /app/work)")
+    pv.set_defaults(func=cmd_verify)
     pc = sub.add_parser("check-package", help="lint this skill package against the submission limits")
     pc.add_argument("--dir", help="package root (default: this skill)")
     pc.set_defaults(func=cmd_check_package)

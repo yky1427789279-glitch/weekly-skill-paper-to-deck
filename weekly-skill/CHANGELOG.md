@@ -1,5 +1,62 @@
 # Changelog
 
+## 3.1.0 — 2026-12-27
+
+Item-by-item audit of the task statement after the first platform evaluation of 3.0.0 (74.67).
+Every change is additive and reported; the two-command flow is unchanged.
+
+### Added
+
+- **Safety-net draft.** `inspect` builds the engine's extractive plan through the normal
+  build → export → finalize path and leaves an openable PPTX + PDF + `result.json` (marked
+  `draft`) in the output folder before any `deck.json` exists — the runtime contract's "save
+  honest partial deliverables early". `--no-draft` skips it.
+- **Environment report in brief.md** before anything is built: LibreOffice, theme fonts vs.
+  installed fonts (CJK-capable or not), template layouts with/without title and body
+  placeholders (`TEMPLATE_PLACEHOLDERS_SPARSE`), `environment/resources.yaml` (also looked up
+  next to the work dir), plus **Input notes** for every intake/evidence exception.
+- **Plan repair loop.** `build` re-validates and mechanically fixes what would otherwise be a
+  hard `plan_validation` failure: over-long titles and bullets shortened at clause boundaries
+  (full text in the notes), more than 7 bullets → extras moved to the notes, missing
+  title/claim/notes/evidence, empty content slides (one verbatim source sentence), unknown
+  figure/table ids, missing image files, unstructured PDF tables, inline tables without
+  evidence, **changes on locked slides discarded**, duplicate / out-of-range / target-less edit
+  entries, malformed ops. Every repair is printed (`auto-fix (plan)`) and stored in
+  `result.json.build_audit`.
+- **Layout fit.** `build` trial-renders the plan; bullets that still overflow at the floor font
+  size move into a labelled notes block (a lone last bullet is shortened) — nothing is clipped.
+- **Audits**: units next to numbers vs. the paper (`2.6 ms` vs `2.6 s`), figure/table numbers
+  cited in slide text (`Fig. 7` the paper does not have; text citing a different figure than the
+  one shown), acronyms / method names absent from the paper. Captions are renumbered to the
+  figure actually shown; a schematic figure on a results page is labelled as such. All written
+  to `result.json.build_audit.reference_audit` and `uncertainty`.
+- **Slide-count range** (`"8-10"`): exact / range / free policies; trim over the maximum,
+  pad under the minimum. `--slides` override pins one number.
+- **Encrypted PDFs**: `PDF_PASSWORD_REQUIRED` (no guessing; result downgraded to `partial` even
+  if mechanical checks pass) and `PDF_ENCRYPTED_OPENED` (permissions-only encryption); no longer
+  mis-reported as `PDF_TEXT_EMPTY`.
+- **Equation locators** `"Eq. N"` / `"Equation (3)"` / `"式(3)"` resolve to the unit carrying the
+  display equation; brief.md lists the equations it can find. Figures are tagged
+  `[schematic]` / `[results]` in brief.md.
+- **Two figures side by side**: `"figure": ["FIG-…", "FIG-…"]` with one caption each.
+  Truncated tables disclose it in the caption.
+- **`ppt.py verify`**: independent self-check of an output folder (files, slide count, notes,
+  editable text, font floor, PDF pages, result.json contract / status / content_map /
+  human_review) — the documented 自查方法.
+- `scripts/requirements.txt`; README sections for inputs/outputs, dependency versions and
+  licenses, template requirements, boundary conditions, self-check, maintenance and reuse.
+
+### Fixed
+
+- `build` crashed with a traceback whenever the model wrote **fewer** slides than requested
+  (the auto-added-slides line treated role names as dicts) — no deck beyond the skeleton.
+- `deck.json` nested under another key (`{"deck": {"slides": […]}}`) is accepted.
+- A failed build now writes `status: failed/partial` with the reason instead of leaving the
+  previous `result.json` untouched.
+- SKILL.md: skill-directory fallback when the package is not at `/skills/weekly-skill`; Chinese
+  trigger words in the description (498 chars); workorder constraints in brief.md; "Next" points
+  at §2.
+
 ## 3.0.0 — 2026-12-27
 
 Rewrite of the model-facing surface for the 论文转学术 PPT task (sibling of 学术 PPT 生成与编辑).

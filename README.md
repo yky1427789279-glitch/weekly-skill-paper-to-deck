@@ -13,10 +13,14 @@
 **模型做智力工作，脚本做机械工作；模型面对的只有两条命令 + 一个 JSON 文件。**
 
 ```bash
-python3 weekly-skill/scripts/ppt.py inspect   # 读 /input，索引论文，打印 brief.md（页数/指令/图表 id/关键数字/大纲）
+python3 weekly-skill/scripts/ppt.py inspect   # 读 /input，索引论文，打印 brief.md（页数/指令/图表 id/公式/关键数字/大纲/环境），并写一份安全网草稿
 #   读 work/paper.txt，写 work/deck.json（schema: weekly-skill/references/deck-schema.md）
 python3 weekly-skill/scripts/ppt.py build     # → presentation.pptx + PDF + 预览 + result.json
+python3 weekly-skill/scripts/ppt.py verify    # 可选：对成品目录做一次独立自查
 ```
+
+`build` 会把能机械修的都修掉并逐条报告（超长标题/要点截短、多余要点移入讲稿、锁定页改动丢弃、图注改号……），
+再对数字、单位、图表编号引用、方法名做审计；只有需要作者判断的事才以 ⚠ 标出。
 
 ## 效果（本地代理 A/B，可复跑）
 
@@ -41,8 +45,9 @@ python3 weekly-skill/scripts/ppt.py build     # → presentation.pptx + PDF + �
 weekly-skill/              参赛作品（与提交包逐字节一致）
 cases/build|edit|adapt/    合成自测案例（含 deck.json），CI 跑这三组
 cases/real-attention/      真实论文案例（fetch.sh 下载 arXiv PDF；deck.json 为作者所写）
-docs/                      A/B 结果与预览图
-.github/workflows/ci.yml   check-package + 三模式 smoke test（要求 status=ok）
+tests/boundary_tests.py    题面点名的边界条件 + 鲁棒性路径（页数区间/加密 PDF/稀疏模板/溢出/锁定页/审计…），50 项断言
+docs/                      A/B 结果、边界测试结果与预览图
+.github/workflows/ci.yml   check-package + 三模式 smoke + verify + 边界测试 + 真实论文（要求 status=ok）
 ```
 
 ## 复跑

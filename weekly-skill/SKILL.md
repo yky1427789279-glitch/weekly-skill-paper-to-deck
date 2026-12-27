@@ -1,28 +1,28 @@
 ---
 name: weekly-skill
 description: >-
-  Turn a research paper plus /input case.json, material.json and
-  slide-workorder.json into an editable academic deck on the supplied PPTX
-  template or starting deck: storyline, claim-style slides, figure/table evidence
-  mapping, speaker notes, PDF export with previews, and a contract-shaped
-  result.json. Use for paper-to-slides, 学术 PPT, 论文转 PPT, build/edit/adapt deck,
-  presentation.pptx, or /input/case.json slide tasks. Two commands:
-  scripts/ppt.py inspect, write work/deck.json, scripts/ppt.py build.
+  Turn a research paper (/input case.json, material.json, slide-workorder.json, PPTX
+  template or starting deck) into an editable academic deck: storyline, claim-style
+  slides, figure/table/equation evidence mapping, speaker notes, number/reference
+  audit, PDF export + previews, contract-shaped result.json. Use for paper-to-slides,
+  论文转 PPT, 学术 PPT/汇报/幻灯片, presentation.pptx, build/edit/adapt deck from
+  /input/case.json. Two commands: scripts/ppt.py inspect, write work/deck.json,
+  scripts/ppt.py build.
 ---
 
 # weekly-skill — paper → academic deck in two commands
 
 The scripts do the mechanical work: template inheritance, text fitting, evidence
-locators, numeric audit, PDF export, previews, compliance report. You do the
-intellectual work: read the paper, decide the storyline, write claim-style slides
-and a talk track. **Never write a slide claim or number you cannot point to in the
-paper.**
+locators, number/unit/reference audit, plan repair, PDF export, previews, compliance
+report. You do the intellectual work: read the paper, decide the storyline, write
+claim-style slides and a talk track. **Never write a slide claim, number, unit or
+figure reference you cannot point to in the paper.**
 
 ## 0. What you are given
 
 | Path | Meaning |
 |---|---|
-| `/input/case.json`, `/input/task.md` | the case: `case_id`, task text, maybe `mode`, `language`, `slide_count`, `output_contract` |
+| `/input/case.json`, `/input/task.md` | the case: `case_id`, task text, maybe `mode`, `language`, `slide_count` (a number or a range), `output_contract` |
 | `/input/material.json` | paper title / authors / venue |
 | `/input/artifacts/slide-workorder.json` | the binding spec: `mode` (`build` / `edit` / `adapt`), `desired_slide_count`, `language`, template, starting deck, `locked_slides`, `slide_instructions[]` |
 | `/input/target-template.pptx` | the template to build on (masters, theme, slide size are inherited — never restyled) |
@@ -30,7 +30,10 @@ paper.**
 | `/input/resources/` | the paper PDF, CSV/XLSX tables, supplied images |
 | `/app/work`, `/app/output` | work here, deliver there |
 
-Budget: 64 model requests, 900 s. The flow is **two shell calls plus one JSON file**.
+The CLI is `/skills/weekly-skill/scripts/ppt.py`; if that path does not exist, the
+skill directory is the folder containing this file — use `<skill dir>/scripts/ppt.py`
+with `python3` (or `python`). Budget: 64 model requests, 900 s. The flow is **two
+shell calls plus one JSON file**.
 
 ## 1. `inspect` — one call
 
@@ -38,11 +41,16 @@ Budget: 64 model requests, 900 s. The flow is **two shell calls plus one JSON fi
 python3 /skills/weekly-skill/scripts/ppt.py inspect
 ```
 
-Prints `work/brief.md`: mode, **exact slide count**, language, template layouts,
-starting-deck slides (edit/adapt), **workorder instructions**, figure ids (`FIG-…`),
-tables (`TAB-…`, `DATA-…`), key numbers, paper outline with page numbers. Also writes
-`work/paper.txt` (every page starts with `[p.N]`, headings tagged `<heading>`) and a
-`result.json` skeleton in `/app/output`.
+Prints `work/brief.md`: mode, **slide count** (exact or a range), language, template
+layouts, starting-deck slides (edit/adapt), **workorder instructions and constraints**,
+figure ids (`FIG-…`, tagged `[schematic]` when they are architecture drawings), tables
+(`TAB-…`, `DATA-…`), display equations (`Eq. N`), key numbers, paper outline with page
+numbers, plus an **Environment** section (LibreOffice, theme fonts vs. installed fonts,
+template placeholders, runtime resources) and **Input notes** (encrypted PDF, missing
+template, …). Also writes `work/paper.txt` (every page starts with `[p.N]`, headings
+tagged `<heading>`) and — so that an openable deliverable exists from the first second —
+a **safety-net draft** (`/app/output/presentation.pptx` + PDF, extractive, marked
+`draft` in `result.json`). The draft is not your deck: `build` replaces it.
 
 ## 2. Read, then write `work/deck.json`
 
@@ -60,11 +68,12 @@ Then write **one object per slide** (full schema: `references/deck-schema.md`):
                  {"text": "Another phrase", "source": "§1, p.2"}],
      "notes": "What to say, what to point at, then the transition to the next slide.", "source": "§1, p.2"},
     {"role": "method", "title": "What the method does, as a claim", "key": "…",
+     "figure": "FIG-S1-1", "caption": "Fig. 1 | Architecture of the model.",
      "steps": [{"text": "Generate candidate windows (512 tokens)", "source": "p.3"},
-               {"text": "Verify each candidate against the evidence", "source": "p.3"}],
+               {"text": "Verify each candidate against the evidence", "source": "Eq. 2, p.3"}],
      "notes": "…", "source": "§2, p.3"},
     {"role": "result", "title": "Verification lifts accuracy from 72.0% to 91.4%", "key": "…",
-     "figure": "FIG-S1-1", "caption": "Fig. 1 | Accuracy of the four methods.",
+     "figure": "FIG-S1-2", "caption": "Fig. 2 | Accuracy of the four methods.",
      "bullets": [{"text": "Without verification accuracy falls to 84.1%", "source": "p.4"}],
      "callout": "91.4% · +19.4 pp", "notes": "…", "source": "§3, p.4", "time": 60},
     {"role": "conclusion", "title": "Verification is the source of the gain",
@@ -78,29 +87,36 @@ Then write **one object per slide** (full schema: `references/deck-schema.md`):
 Rules that decide quality (each maps to a scored dimension):
 
 1. **Storyline from the contribution, not the section order.** Background → gap →
-   question → method → results → limitations → conclusion. Drop what the paper
-   spends pages on but the talk does not need; keep every result the main claim
-   depends on.
+   question → method → results → limitations → conclusion. Keep every result the main
+   claim depends on; keep the limitation.
 2. **Title = the takeaway** ("Verification lifts accuracy from 72.0% to 91.4%"), never a
    label ("Results"). `key` is one sentence under the title.
 3. **One idea per slide**, ≤ 3 bullets, each a phrase a speaker can say aloud (≤ 20
    words). Long sentences belong in `notes`, not on the slide.
 4. **`source` on every bullet, figure and number**: `"p.4"`, `"Fig. 2"`, `"Table 1"`,
-   `"§3.2"`, `"p.5 Fig. 1"` or a verbatim quote (14+ chars). `build` audits every
-   number on a slide against the pages you cite, resolves missing citations
-   automatically, and flags numbers that exist nowhere in the paper.
-5. **`notes` is a talk track** — what to say, where to look in the figure, the
-   transition — never a copy of the slide text, never an instruction ("state the
-   takeaway").
-6. **Role decides the layout**: `method` → `steps` (numbered cards with arrows);
-   `conclusion` → `takeaways` + `boundary` band; `result`/`figure` → `figure` +
-   `caption` + `callout`; `table` → `"table": "DATA-S2-1"` or inline
+   `"§3.2"`, `"Eq. 3"`, `"p.5 Fig. 1"` or a verbatim quote (14+ chars). `build` audits
+   every number against the pages you cite, resolves missing citations automatically,
+   and flags numbers, units (`2.6 ms` vs the paper's `2.6 s`), figure/table numbers
+   (`Fig. 7` that the paper does not have) and method names that are not in the paper.
+5. **Numbers keep their meaning.** Quote them exactly with the paper's unit; label a
+   baseline's or prior work's number as such ("prior best 25.8 BLEU"); a derived number
+   (a difference you computed) is written as the paper states it or avoided.
+6. **Figures are evidence, used as extracted** (aspect ratio kept, never redrawn). A
+   `[schematic]` figure explains the method — never let it stand alone on a results
+   page. Two exhibits side by side: `"figure": ["FIG-S1-2", "FIG-S1-3"]` with
+   `"caption": ["Fig. 2 | …", "Fig. 3 | …"]`. Captions start with the real label
+   (`build` renumbers a caption that names another figure).
+7. **`notes` is a talk track** — what to say, where to look in the figure, the
+   transition, one line on what to answer if asked — never a copy of the slide text,
+   never an instruction ("state the takeaway").
+8. **Role decides the layout**: `method` → `steps` (numbered cards with arrows) or the
+   architecture figure; `conclusion` → `takeaways` + `boundary` band; `result`/`figure`
+   → `figure` + `caption` + `callout`; `table` → `"table": "DATA-S2-1"` or inline
    `{"headers": […], "rows": [[…]], "source": "Table 1, p.4"}`. Other roles:
    `background gap question objective discussion limitation comparison agenda section closing`.
-7. **Slide count is exact** (brief.md). Tag the slide that fulfils each workorder
-   instruction with `"instruction": <n>` (n = the `[n]` in brief.md).
-8. Figures are used as extracted (aspect ratio kept, never cropped or redrawn from
-   memory). Never invent numbers, curves or conditions.
+9. **Slide count as brief.md states it** — exactly N, or inside a range. Tag the slide
+   that fulfils each workorder instruction with `"instruction": <n>` (the `[n]` in
+   brief.md).
 
 ## 3. `build` — one call
 
@@ -111,20 +127,26 @@ python3 /skills/weekly-skill/scripts/ppt.py build
 Writes to `/app/output`: `presentation.pptx` (editable, on your template),
 `presentation.pdf`, `preview/montage.png` + `preview/slide-NN.png`, `result.json`
 (`status` ok | partial, `content_map`, `compliance_checks`, `exceptions`,
-`human_review`), `claim_source_map.json`, `plan.json`, `time_record.json`,
-`change_records.json`. The command prints what it auto-fixed, numbers it could not
-find in the paper, the workorder mapping and validation notes. **Nothing blocks**:
-a slide with an unmatched locator still renders; the report tells you what to fix.
+`human_review`, `build_audit`), `claim_source_map.json`, `plan.json`, `time_record.json`,
+`change_records.json`, `versions/`. The command prints what it **auto-fixed**
+(dropped/added slides for the count, shortened titles, bullets moved into the notes
+instead of overflowing, captions renumbered, changes on locked slides discarded — the
+full text always survives in the notes), what it **could not find** (numbers, locators,
+ids) and the **reference audit** (phantom figure numbers, changed units, unknown
+terms). **Nothing blocks**: an imperfect `deck.json` still yields a complete deck; the
+report tells you what is worth one revision.
 
 If you can view images, look at `preview/montage.png` (and 1–2 slide PNGs): fix
-empty-looking pages, wrapped titles, tiny figures or wrong storyline in
-`deck.json` and run `build` again (every run is a new version, diffs recorded).
-If you cannot, rely on the printed notes and deliver — the PPTX and PDF are complete.
+empty-looking pages, wrong storyline or flagged numbers in `deck.json` and run `build`
+again (every run is a new version, diffs recorded). If you cannot, fix what the report
+flags and deliver. `python3 …/ppt.py verify` re-checks the output folder (files, slide
+count, notes, fonts, PDF pages, result.json) — optional, one call.
 
 ## 4. Edit and adapt
 
 Write **only what changes**; unmentioned starting slides are kept in place
-automatically and locked slides stay untouched.
+automatically and locked slides stay untouched (a change to a locked slide is discarded
+and reported).
 
 ```json
 {"slides": [
@@ -144,20 +166,25 @@ template with its content carried over — again write only the changes.
 
 ## 5. When something is wrong
 
+- **Input notes** in brief.md name the problem: `PDF_PASSWORD_REQUIRED` (encrypted
+  paper — do not guess its content; build from other supplied material and say so in
+  `uncertainty`; the result is honestly `partial`), `PDF_TEXT_EMPTY` (scanned),
+  `TEMPLATE_MISSING`, `WORKORDER_MISSING`, sparse template (placeholders are replaced by
+  native text boxes — nothing for you to do).
 - No LibreOffice in the sandbox → no PDF; `status` becomes `partial` with
-  `EXPORT_TOOL_MISSING`. If the runtime has an `office-renderer`, convert
-  `presentation.pptx` with it and run `build --pdf-source PATH`; else deliver the PPTX and say
-  so in `uncertainty`.
-- Figure not extracted / formula is an image / PDF encrypted or scanned → do not
-  redraw or guess; cite the page (`"source": "p.7"`) and state the gap in `uncertainty`.
-- `build` prints `⚠ number(s) NOT found` → check the paper; fix or remove the number,
-  rebuild once.
-- Time nearly gone → after `build` the PPTX, PDF and `result.json` already exist.
+  `EXPORT_TOOL_MISSING`. If the Environment section or `environment/resources.yaml`
+  names an `office-renderer`, convert `presentation.pptx` with it and run
+  `build --pdf-source PATH`; else deliver the PPTX and say so in `uncertainty`.
+- Figure not extracted / formula is an image → do not redraw or guess; cite the page
+  (`"source": "p.7"`) or the equation (`"Eq. 3"`) and state the gap in `uncertainty`.
+- `build` prints `⚠ number(s) NOT found`, `⚠ … reference(s)`, `⚠ … unit(s)` or
+  `⚠ … method name(s)` → check the paper; fix or remove; rebuild once.
+- Time nearly gone → the PPTX, PDF and `result.json` already exist (since `inspect`).
   Do not start a third revision.
 - Never put workflow words on slides (evidence ids, `FIG-`, "this slide", "source:
   p.4" inside bullets — the caption carries the source line for you).
 
 References (read only when needed): `references/deck-schema.md` (every field, edit
-ops, examples), `references/story-and-layout.md` (narrative presets, information
-density, CJK typography, figure handling), `references/failure-playbook.md`
-(symptom → cause → fix).
+ops, the repairs `build` makes, examples), `references/story-and-layout.md` (narrative
+presets, information density, CJK typography, figure handling),
+`references/failure-playbook.md` (symptom → cause → fix).

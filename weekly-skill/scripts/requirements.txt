@@ -1,0 +1,7 @@
+# weekly-skill runtime dependencies (Python 3.10+; tested on 3.12).
+# The harness sandbox usually has them; `ppt.py inspect` pip-installs anything missing.
+python-pptx>=1.0,<2      # PPTX read/write           (tested 1.0.2)  MIT
+pymupdf>=1.24           # PDF text/figures/fonts     (tested 2.3)    AGPL-3.0 / commercial
+Pillow>=10              # previews + montage         (tested 13.0)   HPND
+PyYAML>=6               # strict frontmatter lint    (tested 6.0.5)  MIT
+# External, optional: LibreOffice (soffice) for PDF export and previews (MPL-2.0).

@@ -1,14 +1,14 @@
 {
   "name": "weekly-skill",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "task": "论文转学术 PPT (ppt-c7b80f0d)",
   "entry": "SKILL.md",
   "cli": "scripts/ppt.py",
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 3371,
-      "sha256": "66031df9356091eeaf43947197ea7b3afa7e1d58020588e239410e22cdadd3ea"
+      "bytes": 7335,
+      "sha256": "c3c27e0177707452f03173c2c2aa8d5eed05160fff5782017a63923f77b0e610"
     },
     {
       "path": "examples/deck.example.json",
@@ -17,8 +17,8 @@
     },
     {
       "path": "examples/result.example.json",
-      "bytes": 15862,
-      "sha256": "9dd80752e86ebc1e1a5a37490901492bf4ca49f988b2a23d99cbb64b7bbd817b"
+      "bytes": 15898,
+      "sha256": "35bedbc886ee44d05727bbd17e3f1fd9afe9f711c882d7a813c87b4c524e4730"
     },
     {
       "path": "GITHUB_URL.txt",
@@ -32,23 +32,23 @@
     },
     {
       "path": "README.md",
-      "bytes": 5809,
-      "sha256": "cdedc7b2406acf7798247f62cd50d5fc97ef7e56f659a058a30fd51ba7d31635"
+      "bytes": 12335,
+      "sha256": "1eec1ad22dafc254c3dd9d0422a113fc07d8adb7eb7def7cda2612e82377b497"
     },
     {
       "path": "references/deck-schema.md",
-      "bytes": 8487,
-      "sha256": "c205eace5d87d1b9d591d8789d5084a4775061b714e644998298bd5afc974850"
+      "bytes": 12126,
+      "sha256": "279aaf169d8b170203951a6e8be3c639acc1bc8e284a4458747e8f22da988267"
     },
     {
       "path": "references/failure-playbook.md",
-      "bytes": 6567,
-      "sha256": "e91c88810e3702e3ca3cda2ea3e3633e5e6629b7ad3da8d636489f0d2e5b251d"
+      "bytes": 9244,
+      "sha256": "630541eb24ce2c5bb5a1a925661633abbb140ff36c7f622bc50d0a694a077494"
     },
     {
       "path": "references/story-and-layout.md",
-      "bytes": 6550,
-      "sha256": "ec244cf7e6a87e9d1250df9ff0f3b6ddb022a1030b3ae665f5ad04f92c1b2b22"
+      "bytes": 9329,
+      "sha256": "322dba2d0cf5ef0a7fa3fec5b6025203e0e67d68c690a5edd75be354ec4ee07b"
     },
     {
       "path": "scripts/local_baseline.py",
@@ -57,8 +57,13 @@
     },
     {
       "path": "scripts/ppt.py",
-      "bytes": 82046,
-      "sha256": "7f87cb7299a0c5319396bca55a557a631fec5507a8af3d7899ae1963e7085aef"
+      "bytes": 141103,
+      "sha256": "2b11c361b582232126550f7021f0a6fa8cbdb2ddc2d3f7cea976a2b98565c372"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "bytes": 550,
+      "sha256": "772e4e33d281c369c7b36d79352917dbcc1971c6a1b967ab5b4e88f3cb6829a1"
     },
     {
       "path": "scripts/sslib/__init__.py",
@@ -68,17 +73,17 @@
     {
       "path": "scripts/sslib/core.py",
       "bytes": 20409,
-      "sha256": "5cbd1d5ec908c583317d8964a4ac2f30e6d0dc936d571de4fdd58e2e3a566436"
+      "sha256": "aa321d17155a06fbb03f574e5fa89fd84684d2379da6769ecae333147a9ec814"
     },
     {
       "path": "scripts/sslib/deck.py",
-      "bytes": 86365,
-      "sha256": "de4cd5893782ccb9ecdb66b7aea7eaf7720caffa77a1e29c1b59c4d0dbb877d1"
+      "bytes": 87879,
+      "sha256": "32caea3fdd66bdd20b49c7cc29b40e588f62f9039b657f87f062eddcc3e6ce93"
     },
     {
       "path": "scripts/sslib/evidence.py",
-      "bytes": 48699,
-      "sha256": "7ce2eef9ee5181aea21f11d2b261a2576f21700efa573741cc56c4db5fe7fd94"
+      "bytes": 50349,
+      "sha256": "77183fe86044a60bcaf5143e072793fb2be9c9f69749584ad04e3eecff56c271"
     },
     {
       "path": "scripts/sslib/finalize.py",
@@ -112,13 +117,13 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 9024,
-      "sha256": "b45519f10dcdff2f1bab1c6de023c1cdd34f58244108710ef3aebb060183086f"
+      "bytes": 11535,
+      "sha256": "67103d2143300bc2f6fe8cf979b67ffab8a277e5fb7f0477bbc54fdd2e64483f"
     },
     {
       "path": "SUBMISSION.md",
-      "bytes": 8311,
-      "sha256": "d8bc0cc87713ae19df8f6c77b1520fbff51b32a3a440b6dff0b9efe5c7f26b43"
+      "bytes": 13950,
+      "sha256": "89127472e0716f8ee8f67da6c6d7225c6296123ff68e0021960d7cb6950ad4b6"
     }
   ]
 }

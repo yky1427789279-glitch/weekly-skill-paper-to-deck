@@ -31,6 +31,9 @@ jobs:
             test -s /tmp/o_$m/presentation.pdf
             python -c "import json,sys; r=json.load(open('/tmp/o_$m/result.json')); missing=[f for f in ('case_id','status','editable_source','export_artifact','content_map','compliance_checks','exceptions') if f not in r]; assert not missing, missing; print('result.json contract fields ok')"
           done
+          python weekly-skill/scripts/ppt.py verify --work /tmp/w_build --output /tmp/o_build
+      - name: Boundary conditions — slide-count range, encrypted PDF, sparse template, overflow, locked slide, audits (50 assertions)
+        run: python -B -X utf8 tests/boundary_tests.py
       - name: Real paper (public arXiv PDF) — build must end status=ok
         run: |
           set -e
