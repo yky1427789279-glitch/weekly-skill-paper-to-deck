@@ -100,6 +100,9 @@ compliance_checks, exceptions` + `slides[]`、`human_review`、`uncertainty`）�
 | edit | 2 页改动 + 1 新页，其余不写 | 8 页；未提及的 3 页按原序保留，锁定页哈希不变，正文保留；`ok` |
 | adapt | **1 条**改动 | 其余 6 页自动在目标模板上重建并继承标题/正文/图/备注；`ok` |
 
+以上三组 + 真实论文构建在作品仓库的 GitHub Actions（Ubuntu，Python 3.12，LibreOffice）上每次推送
+自动复跑，当前全部通过（`finalize: status=ok`，仓库首页有 CI 徽章）——任何人克隆仓库即可复跑，不依赖作者机器。
+
 ### 与上一版的对比（同系列题，作者自述）
 
 同系列题「学术 PPT 生成与编辑」上一版（18 命令、7 步流程、不透明 evidence id、阻断式校验）
