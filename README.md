@@ -1,5 +1,8 @@
 # weekly-skill — 论文 → 学术 PPT（Playground「论文转学术 PPT」参赛作品）
 
+[![CI](https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck/actions/workflows/ci.yml/badge.svg)](https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck/actions/workflows/ci.yml)
+*Linux CI：check-package → build / edit / adapt 冒烟 → 真实论文（arXiv）构建，均要求 `status=ok`*
+
 > 作品本体在 **[`weekly-skill/`](weekly-skill/)**（入口 [`weekly-skill/SKILL.md`](weekly-skill/SKILL.md)）。
 > 本仓库是 Playground 题目 **ppt-c7b80f0d「论文转学术 PPT」** 的参赛作品；同系列题「学术 PPT 生成与编辑」的上一版见 [weekly-skill (v2.0.1)](https://github.com/yky1427789279-glitch/weekly-skill)。
 
