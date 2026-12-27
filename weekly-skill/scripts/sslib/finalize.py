@@ -52,6 +52,7 @@ from .versioning import load_change_records, load_versions, strip_internal_plan
 
 
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9._%-]+|[\u4e00-\u9fff]|\d+(?:\.\d+)?%?")
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 # Sub/superscripts, arrows, math operators and variation selectors are re-encoded in PDF text
 # extraction; units containing them are reported separately instead of counted as fidelity misses.
 _EXOTIC_TEXT_RE = re.compile(r"[\u2070-\u209f\u2190-\u21ff\u2200-\u22ff\u2a00-\u2aff\ufe0f]")
@@ -82,6 +83,32 @@ def _lexical_overlap(claim: str, evidence_text: str) -> float:
         return 1.0
     et = _content_tokens(evidence_text)
     return round(len(ct & et) / len(ct), 3)
+
+
+def _rank_claim_units(claim_text: str, claim_units: list[tuple[str, dict[str, Any]]]) -> list[tuple[str, dict[str, Any]]]:
+    """Rank only units already cited by the claim; never introduce new evidence.
+
+    This is a deterministic presentation ranking, not a semantic-entailment decision.
+    Substantive units outrank headings/references, then exact claim numbers, lexical
+    overlap and shared technical terms. Original citation order breaks every tie.
+    """
+    numbers = [n.get("raw") for n in extract_numbers(claim_text or "")]
+    tokens = _content_tokens(claim_text or "")
+    ranked = []
+    for position, (eid, unit) in enumerate(claim_units):
+        text = str(unit.get("text") or "")
+        kind = str(unit.get("kind") or "").lower()
+        # Some PDF extractors type section labels as paragraphs. A short, number-free
+        # label is still weaker support than the paragraph/caption that explains it.
+        explicit_nonclaim = kind in {"heading", "reference", "references"}
+        short_label = len(text.strip()) < 60 and not extract_numbers(text)
+        # Full paragraphs/captions → short label-like paragraphs → explicit headings/refs.
+        support_tier = 2 if explicit_nonclaim else (1 if short_label else 0)
+        number_hits = sum(1 for raw in numbers if raw and raw in text)
+        overlap = _lexical_overlap(claim_text or "", text)
+        shared = len(tokens & _content_tokens(text))
+        ranked.append(((support_tier, -number_hits, -overlap, -shared, position), (eid, unit)))
+    return [item for _, item in sorted(ranked, key=lambda pair: pair[0])]
 
 
 def _best_quote(unit_text: str, claim_text: str, limit: int = 240) -> str:
@@ -146,6 +173,8 @@ def _field_evidence_ids(entry: dict[str, Any], field: str, slide_ids: list[str])
                 ids = _clean(b.get("evidence"))
         except Exception:
             ids = []
+    elif field == "claim":
+        ids = _clean(entry.get("claim_evidence"))
     elif field == "callout":
         c = entry.get("callout")
         if isinstance(c, dict):
@@ -359,6 +388,10 @@ def run_finalize(
     versions = load_versions(work)
     change_records = load_change_records(work)
     state = read_json(work / "state.json", default={}) or {}
+    current_events = read_json(work / "current_build_events.json", default=None)
+    event_source = current_events if isinstance(current_events, list) else (state.get("events") or [])
+    blank_figure_events = [e for e in event_source if e.get("kind") == "figure_blank"]
+    blank_figure_slides = {int(e.get("slide")) for e in blank_figure_events if e.get("slide")}
     mode = plan.get("mode") or brief.get("mode") or "build"
     # adapt mode with a distinct supplied target template: the deck is rebuilt on that
     # template (starting deck supplies content), so the template is the inheritance reference.
@@ -384,8 +417,9 @@ def run_finalize(
     checks: list[dict[str, Any]] = []
     exceptions: list[dict[str, Any]] = list(brief.get("exceptions") or [])
     exceptions.extend(evidence_index.get("exceptions") or [])
-    # build/versioning exceptions are persisted in state["exceptions"] by CLI
-    exceptions.extend(state.get("exceptions") or [])
+    # Build/versioning history stays in state; the delivered result uses only this build.
+    current_exceptions = read_json(work / "current_build_exceptions.json", default=None)
+    exceptions.extend(current_exceptions if isinstance(current_exceptions, list) else (state.get("exceptions") or []))
     if render_report and render_report.get("exceptions"):
         exceptions.extend(render_report["exceptions"])
 
@@ -442,6 +476,27 @@ def run_finalize(
         )
     )
 
+    # ---- 2b. presentation time budget ---------------------------------------
+    time_budget = plan.get("time_budget_sec") or brief.get("time_budget_sec")
+    allocated_time = int(vstats.get("allocated_time_sec") or 0)
+    untimed = list(vstats.get("untimed_slides") or [])
+    time_status = "skipped"
+    time_detail = "No total presentation duration was supplied; per-slide time is optional."
+    if time_budget:
+        time_status = "warn" if untimed or allocated_time > int(time_budget) else "pass"
+        time_detail = f"budget={int(time_budget)}s; allocated={allocated_time}s; remaining={int(time_budget) - allocated_time}s; untimed_slides={untimed}"
+    checks.append(
+        _check(
+            "time_budget",
+            "Per-slide speaking times fit the supplied presentation duration",
+            time_status,
+            expected=int(time_budget) if time_budget else None,
+            actual=allocated_time if time_budget else None,
+            detail=time_detail,
+            untimed_slides=untimed,
+        )
+    )
+
     # ---- 3. narrative roles ------------------------------------------------
     aligned = _align_plan_to_deck(plan, brief, starting_profile)
     roles = [s.get("role") for s in aligned]
@@ -457,6 +512,17 @@ def run_finalize(
             "pass" if not narrative_issues else "warn",
             actual=roles,
             detail="; ".join(narrative_issues) if narrative_issues else "role sequence present: " + " → ".join(str(r) for r in roles),
+        )
+    )
+    story_stats = vstats.get("story") or {}
+    story_issue_count = len(story_stats.get("missing_fields") or []) + len(story_stats.get("key_evidence_missing") or []) + len(story_stats.get("role_issues") or [])
+    checks.append(
+        _check(
+            "story_contract",
+            "Optional story contract is complete and its key exhibits are on slides",
+            "skipped" if not story_stats.get("provided") else ("pass" if story_issue_count == 0 else "warn"),
+            actual=story_stats,
+            detail="No story object supplied; existing decks remain valid." if not story_stats.get("provided") else "Question/main claim/boundary fields, key-exhibit anchors and answering/limitation roles checked.",
         )
     )
 
@@ -550,10 +616,14 @@ def run_finalize(
                 slides_claims[0]["evidence"] = ids
         else:
             for field, text in visible_texts(entry, plan):
+                if pos in blank_figure_slides and field.startswith("figure."):
+                    continue
                 claim_counter += 1
-                field_ids = _field_evidence_ids(entry, field, ids)
+                field_ids = list(dict.fromkeys(_field_evidence_ids(entry, field, ids)))
                 cited_units = [units_by_id[e] for e in field_ids if e in units_by_id]
-                overlap = _lexical_overlap(text, " ".join(u.get("text", "") for u in cited_units)) if cited_units else None
+                evidence_text = " ".join(u.get("text", "") for u in cited_units)
+                cross_language = bool(evidence_text) and bool(_CJK_RE.search(text)) != bool(_CJK_RE.search(evidence_text))
+                overlap = None if not cited_units or cross_language else _lexical_overlap(text, evidence_text)
                 if not field_ids:
                     verification = "no_evidence_cited"
                 elif (
@@ -574,17 +644,30 @@ def run_finalize(
                         "cited": bool(field_ids),
                         "verification": verification,
                         "lexical_overlap": overlap,
+                        "language_check": "cross_language_not_scored" if cross_language else ("same_language_lexical_overlap" if cited_units else "no_evidence"),
                     }
                 )
             if not ids:
                 missing_evidence_slides.append(pos)
                 unverified_slides.append(pos)
             for c in slides_claims:
-                cited_ids = c.get("evidence") or []
+                cited_ids = list(dict.fromkeys(c.get("evidence") or []))
                 claim_units = [(eid, units_by_id[eid]) for eid in cited_ids if eid in units_by_id]
+                selected_units = _rank_claim_units(c["text"], claim_units)[:3]
+                selected_evidence = [
+                    {
+                        "id": eid,
+                        "source_id": u.get("source_id"),
+                        "locator": locator_string(u),
+                        "page": u.get("page"),
+                        "label": u.get("label"),
+                        "quote": truncate(u.get("text", ""), 260),
+                    }
+                    for eid, u in selected_units
+                ]
                 quotes = [
                     {"id": eid, "quote": _best_quote(u.get("text", ""), c["text"])}
-                    for eid, u in claim_units[:4]
+                    for eid, u in selected_units
                 ]
                 claim_entries.append(
                     {
@@ -593,19 +676,13 @@ def run_finalize(
                         "role": role,
                         "field": c["field"],
                         "claim_text": c["text"],
-                        "evidence": [
-                            {
-                                "id": e["id"],
-                                "source_id": e["source_id"],
-                                "locator": e["locator"],
-                                "quote": e["quote"],
-                            }
-                            for e in evidence_expanded
-                        ],
+                        "candidate_evidence_count": len(claim_units),
+                        "evidence": selected_evidence,
                         "quotes": quotes,
                         "cited": c["cited"],
                         "verification": c["verification"],
                         "lexical_overlap": c.get("lexical_overlap"),
+                        "language_check": c.get("language_check"),
                     }
                 )
 
@@ -626,6 +703,8 @@ def run_finalize(
                         "method": (figures_by_id.get(entry["figure"]["id"]) or {}).get("method"),
                         "redrawable": (figures_by_id.get(entry["figure"]["id"]) or {}).get("redrawable"),
                         "caption": norm_text(entry["figure"].get("caption", "")),
+                        "rendered": pos not in blank_figure_slides,
+                        "issue": "blank_not_placed" if pos in blank_figure_slides else None,
                     }
                     for _ in [0]
                     if isinstance(entry.get("figure"), dict) and entry["figure"].get("id")
@@ -653,6 +732,8 @@ def run_finalize(
         if not is_untouched:
             hay = _compact_cmp(" ".join(t.get("text", "") for t in deck_slide.get("texts", [])))
             for field, text in list(visible_texts(entry, plan)) + list(table_cell_texts(entry)):
+                if pos in blank_figure_slides and field.startswith("figure."):
+                    continue
                 key = _compact_cmp(text)
                 if len(key) >= 2 and key not in hay:
                     rendered_missing.append({"slide": pos, "field": field, "text": truncate(text, 70)})
@@ -782,11 +863,11 @@ def run_finalize(
     checks.append(
         _check(
             "speaker_notes",
-            "Every slide has a talk track (≥10 chars before the evidence block) plus an evidence block on new slides",
+            "Every slide has a non-empty talk track (≥10 chars); source extracts stay in claim_source_map",
             notes_status,
             expected=actual_count,
             actual=actual_count - len(notes_missing),
-            detail=f"missing/too short talk track: {notes_missing}; evidence blocks present on {len(notes_evidence)} slides (evidence text does not count towards the talk track)",
+            detail=f"missing/too short talk track: {notes_missing}; legacy evidence blocks remaining on {len(notes_evidence)} slides (evidence text does not count towards the talk track)",
         )
     )
 
@@ -817,13 +898,15 @@ def run_finalize(
         if not has_caption:
             missing_captions.append(s["slide"])
             fig_warns.append(f"slide {s['slide']}: figure has no visible caption")
-    fig_status = "fail" if fig_issues else ("warn" if fig_warns else "pass")
+    fig_status = "fail" if fig_issues else ("warn" if fig_warns or blank_figure_events else "pass")
+    for e in blank_figure_events:
+        fig_warns.append(f"slide {e.get('slide')}: {e.get('figure')} was blank/near-blank and was not placed; replace with source-backed content")
     checks.append(
         _check(
             "figure_policy",
-            "Figures come from real sources, keep aspect ratio (no crop) and carry captions",
-            fig_status if figure_slides else "pass",
-            actual={"figure_slides": figure_slides, "low_ppi": low_ppi, "missing_captions": missing_captions},
+            "Figures come from real sources, keep aspect ratio (no crop) and carry captions; blank rasters are rejected",
+            fig_status if figure_slides or blank_figure_events else "pass",
+            actual={"figure_slides": figure_slides, "low_ppi": low_ppi, "missing_captions": missing_captions, "blank_not_placed": blank_figure_events},
             detail="; ".join(fig_issues + fig_warns) if (fig_issues or fig_warns) else ("all pictures uncropped with captions" if figure_slides else "no figures used"),
         )
     )
@@ -837,7 +920,7 @@ def run_finalize(
             tid = t.get("id")
             if tid and tid not in data_tables_by_id and tid not in tables_by_id:
                 table_issues.append(f"slide {c['slide']}: table id '{tid}' is not traceable to a source table")
-    trunc_events = [e for e in (state.get("events") or []) if e.get("kind") == "table_rows_truncated"]
+    trunc_events = [e for e in event_source if e.get("kind") == "table_rows_truncated"]
     checks.append(
         _check(
             "table_policy",
@@ -1195,7 +1278,7 @@ def run_finalize(
     for c in fails:
         exceptions.append(exception("CHECK_FAILED:" + c["id"], c.get("detail", "")[:400] or c["title"], severity="error", effect="Delivery is marked partial until resolved.", mitigation="Fix the underlying issue and rerun build/export/finalize.", where="compliance"))
     for c in warns:
-        if c["id"] in {"render_fonts", "footer_and_page_numbers", "render_text_fidelity", "render_overflow_clipping", "narrative_roles", "workorder_coverage"}:
+        if c["id"] in {"render_fonts", "footer_and_page_numbers", "render_text_fidelity", "render_overflow_clipping", "narrative_roles", "story_contract", "workorder_coverage", "time_budget"}:
             exceptions.append(exception("CHECK_WARN:" + c["id"], c.get("detail", "")[:400] or c["title"], severity="warning", effect="Review before delivery.", mitigation="Adjust the plan/template or disclose in notes.", where="compliance"))
     exceptions = dedupe_exceptions(exceptions)
 
@@ -1247,8 +1330,9 @@ def run_finalize(
             "with_evidence": sum(1 for c in claim_entries if c["evidence"]),
             "cited": sum(1 for c in claim_entries if c.get("cited")),
             "cited_low_overlap": sum(1 for c in claim_entries if c.get("verification") == "cited_low_overlap"),
+            "cross_language_not_scored": sum(1 for c in claim_entries if c.get("language_check") == "cross_language_not_scored"),
             "untouched_not_reverified": sum(1 for c in claim_entries if c.get("verification") == "untouched_slide_not_reverified"),
-            "wording_note": "cited = an existing evidence id is attached and a quote sentence is provided; it is a citation check, not a semantic entailment check (see lexical_overlap).",
+            "wording_note": "Each claim retains at most three deterministically selected units from its own cited evidence; slide-level numeric audits still use the full citation set. cited means an evidence id and source extract are present, not semantic entailment. Cross-language lexical overlap is not scored.",
         },
     }
     write_json(out / "claim_source_map.json", claim_source_map)
@@ -1453,7 +1537,7 @@ def run_finalize(
         "exceptions": exceptions,
         "provenance": {
             "skill": {"name": "weekly-skill", "version": SKILL_VERSION, "dir": str(Path(__file__).resolve().parent.parent.parent)},
-            "generated_by": "academic-slides skill pipeline (slideskill.py)",
+            "generated_by": "academic-slides skill pipeline (scripts/ppt.py)",
             "mode": mode,
             "mode_source": brief.get("mode_source"),
             "language": plan.get("language"),
@@ -1478,6 +1562,9 @@ def run_finalize(
             "delivered_slide_count": actual_count,
             "slide_count_policy": policy,
             "slide_count_matches_workorder": bool(count_ok),
+            "time_budget_sec": int(time_budget) if time_budget else None,
+            "allocated_time_sec": allocated_time,
+            "untimed_slides": untimed,
             "change_requests": plan.get("change_requests") or [],
         },
         "claim_source_map": {
@@ -1486,6 +1573,7 @@ def run_finalize(
             "with_evidence": claim_source_map["summary"]["with_evidence"],
             "cited": claim_source_map["summary"]["cited"],
             "cited_low_overlap": claim_source_map["summary"]["cited_low_overlap"],
+            "cross_language_not_scored": claim_source_map["summary"]["cross_language_not_scored"],
             "untouched_not_reverified": claim_source_map["summary"]["untouched_not_reverified"],
             "note": "cited = evidence id attached + supporting quote sentence; semantic entailment is not checked, see lexical_overlap and human_review.low_overlap_claims.",
         },
@@ -1523,7 +1611,7 @@ def run_finalize(
             "compliance": summary,
         },
         "workorder": {
-            "interpreted": {k: wp.get(k) for k in ("mode", "mode_source", "requested_slide_count", "slide_count_source", "language", "audience", "locked_slides", "constraints", "slide_instructions")},
+            "interpreted": {k: wp.get(k) for k in ("mode", "mode_source", "requested_slide_count", "slide_count_source", "language", "audience", "time_budget_sec", "time_budget_source", "locked_slides", "constraints", "slide_instructions")},
             "open_questions": brief.get("open_questions") or [],
         },
         "human_review": {
@@ -1623,7 +1711,8 @@ def _delivery_notes(brief: dict[str, Any], plan: dict[str, Any], result: dict[st
         lines.append("")
     lines.append("## Rebuild / revise")
     lines.append("")
-    lines.append("- Edit `work/slide_plan.json` (or `slideskill.py plan-template`), then run `slideskill.py validate-plan`, `build`, `export`, `finalize`.")
-    lines.append("- Roll back the deck to an earlier version: `slideskill.py rollback --version v1`, then `export` and `finalize`.")
+    lines.append("- From `/app`, edit `work/deck.json`, then run `python3 /skills/weekly-skill/scripts/ppt.py build`; the PPTX, PDF, previews and result records are regenerated together.")
+    lines.append("- To re-read the inputs or change template/deck overrides, run `python3 /skills/weekly-skill/scripts/ppt.py inspect` first, then revise `work/deck.json` and build again.")
+    lines.append("- Earlier PPTX and plan snapshots are kept in `versions/`; copy a snapshot aside before rebuilding. Every build writes a new version and page-level diff.")
     lines.append("")
     return "\n".join(lines)

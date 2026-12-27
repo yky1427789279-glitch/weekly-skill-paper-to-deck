@@ -1,2 +1,2 @@
-https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck
+https://github.com/yky1427789279-glitch/weekly-skill-paper-to-deck/tree/main/weekly-skill
 SKILL.md

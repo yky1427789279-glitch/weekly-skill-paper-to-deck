@@ -1,17 +1,17 @@
 {
   "schema": "academic-slides-result/v1",
-  "generated_at": "2026-12-27T16:25:14+08:00",
+  "generated_at": "2026-12-27T23:45:36+08:00",
   "case_id": "REAL-ATTENTION-ZH",
   "status": "ok",
   "status_reason": "All core checks passed",
   "partial_reasons": [],
   "editable_source": {
-    "path": "out_real\\presentation.pptx",
+    "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\presentation.pptx",
     "rel_path": "presentation.pptx",
     "kind": "pptx",
     "editable": true,
-    "sha256": "8b1705307a0609a7e923e1fcea77993c1ddf0b9caa5c98fe85405de5127a1bc9",
-    "bytes": 177074,
+    "sha256": "43b4ed7fa3750799255490e32cccf10ca6b41a2f31499faeaffd7dffe869fa88",
+    "bytes": 157949,
     "slide_count": 10,
     "slide_size_in": [
       13.333,
@@ -19,7 +19,7 @@
     ],
     "inheritance": {
       "reference": "template",
-      "reference_path": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx",
+      "reference_path": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\target-template.pptx",
       "reference_fingerprint": "05e738ff24e9a1db7b392860cad156222d2895f4cfdb7b66429fd415628f18b4",
       "final_fingerprint": "05e738ff24e9a1db7b392860cad156222d2895f4cfdb7b66429fd415628f18b4",
       "fingerprint_equal": true,
@@ -53,41 +53,38 @@
       ],
       "soft_notes": []
     },
-    "current_version": "v4",
+    "current_version": "v1",
     "versions": [
-      "v1",
-      "v2",
-      "v3",
-      "v4"
+      "v1"
     ]
   },
   "export_artifact": {
     "exists": true,
-    "path": "out_real\\presentation.pdf",
+    "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\presentation.pdf",
     "rel_path": "presentation.pdf",
     "kind": "pdf",
-    "sha256": "16e1aa919b1390e1f5599ba3d1fdc17e822b37b926b00bbbcfc1f80e2fdeb93c",
-    "bytes": 512933,
+    "sha256": "294a6e0a423906f511b52788162ce4d8dec982ef801dc71a0c8950b0afc096e7",
+    "bytes": 353067,
     "pages": 10,
     "page_size_pt": [
       960.01,
       540.0
     ],
     "engine": "libreoffice:soffice.COM",
-    "preview_dir": "out_real\\preview",
+    "preview_dir": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview",
     "previews": [
-      "out_real\\preview\\slide-01.png",
-      "out_real\\preview\\slide-02.png",
-      "out_real\\preview\\slide-03.png",
-      "out_real\\preview\\slide-04.png",
-      "out_real\\preview\\slide-05.png",
-      "out_real\\preview\\slide-06.png",
-      "out_real\\preview\\slide-07.png",
-      "out_real\\preview\\slide-08.png",
-      "out_real\\preview\\slide-09.png",
-      "out_real\\preview\\slide-10.png"
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-01.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-02.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-03.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-04.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-05.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-06.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-07.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-08.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-09.png",
+      "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-10.png"
     ],
-    "montage": "out_real\\preview\\montage.png",
+    "montage": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\montage.png",
     "render_report": "render_report.json"
   },
   "slides": [
@@ -261,16 +258,12 @@
             "E-S1-P1-17",
             "E-S1-P1-18",
             "E-S1-P1-19",
-            "E-S1-P1-20",
-            "E-S1-P1-21",
-            "E-S1-P1-22",
-            "E-S1-P1-23",
-            "E-S1-P1-24",
-            "E-S1-P1-25"
+            "E-S1-P1-20"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 1.0
+          "lexical_overlap": 1.0,
+          "language_check": "same_language_lexical_overlap"
         },
         {
           "claim_id": "S01-C2",
@@ -296,16 +289,12 @@
             "E-S1-P1-17",
             "E-S1-P1-18",
             "E-S1-P1-19",
-            "E-S1-P1-20",
-            "E-S1-P1-21",
-            "E-S1-P1-22",
-            "E-S1-P1-23",
-            "E-S1-P1-24",
-            "E-S1-P1-25"
+            "E-S1-P1-20"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S01-C3",
@@ -331,16 +320,12 @@
             "E-S1-P1-17",
             "E-S1-P1-18",
             "E-S1-P1-19",
-            "E-S1-P1-20",
-            "E-S1-P1-21",
-            "E-S1-P1-22",
-            "E-S1-P1-23",
-            "E-S1-P1-24",
-            "E-S1-P1-25"
+            "E-S1-P1-20"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.667
+          "lexical_overlap": 0.667,
+          "language_check": "same_language_lexical_overlap"
         },
         {
           "claim_id": "S01-C4",
@@ -366,16 +351,12 @@
             "E-S1-P1-17",
             "E-S1-P1-18",
             "E-S1-P1-19",
-            "E-S1-P1-20",
-            "E-S1-P1-21",
-            "E-S1-P1-22",
-            "E-S1-P1-23",
-            "E-S1-P1-24",
-            "E-S1-P1-25"
+            "E-S1-P1-20"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.167
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         }
       ],
       "evidence": [
@@ -436,77 +417,59 @@
         {
           "id": "E-S1-P1-07",
           "source_id": "S1",
-          "locator": "p.1, Niki Parmar∗",
+          "locator": "p.1, Niki Parmar∗ Google Research nikip@google.com",
           "page": 1,
-          "section": "Niki Parmar∗",
+          "section": "Niki Parmar∗ Google Research nikip@google.com",
           "kind": "heading",
-          "quote": "Niki Parmar∗"
+          "quote": "Niki Parmar∗ Google Research nikip@google.com"
         },
         {
           "id": "E-S1-P1-08",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Jakob Uszkoreit∗ Google Research usz@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
+          "section": "Jakob Uszkoreit∗ Google Research usz@google.com",
           "kind": "heading",
-          "quote": "Jakob Uszkoreit∗"
+          "quote": "Jakob Uszkoreit∗ Google Research usz@google.com"
         },
         {
           "id": "E-S1-P1-09",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Jakob Uszkoreit∗ Google Research usz@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
+          "section": "Jakob Uszkoreit∗ Google Research usz@google.com",
           "kind": "paragraph",
           "quote": "Google Brain avaswani@google.com"
         },
         {
           "id": "E-S1-P1-10",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Jakob Uszkoreit∗ Google Research usz@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
+          "section": "Jakob Uszkoreit∗ Google Research usz@google.com",
           "kind": "paragraph",
           "quote": "Google Brain noam@google.com"
         },
         {
           "id": "E-S1-P1-11",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Llion Jones∗ Google Research llion@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
-          "kind": "paragraph",
-          "quote": "Google Research nikip@google.com"
+          "section": "Llion Jones∗ Google Research llion@google.com",
+          "kind": "heading",
+          "quote": "Llion Jones∗ Google Research llion@google.com"
         },
         {
           "id": "E-S1-P1-12",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Aidan N. Gomez∗† University of Toronto aidan@cs.toronto.edu",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
-          "kind": "paragraph",
-          "quote": "Google Research usz@google.com"
+          "section": "Aidan N. Gomez∗† University of Toronto aidan@cs.toronto.edu",
+          "kind": "heading",
+          "quote": "Aidan N. Gomez∗† University of Toronto aidan@cs.toronto.edu"
         },
         {
           "id": "E-S1-P1-13",
-          "source_id": "S1",
-          "locator": "p.1, Llion Jones∗",
-          "page": 1,
-          "section": "Llion Jones∗",
-          "kind": "heading",
-          "quote": "Llion Jones∗"
-        },
-        {
-          "id": "E-S1-P1-14",
-          "source_id": "S1",
-          "locator": "p.1, Aidan N. Gomez∗†",
-          "page": 1,
-          "section": "Aidan N. Gomez∗†",
-          "kind": "heading",
-          "quote": "Aidan N. Gomez∗†"
-        },
-        {
-          "id": "E-S1-P1-15",
           "source_id": "S1",
           "locator": "p.1, Łukasz Kaiser∗",
           "page": 1,
@@ -515,25 +478,7 @@
           "quote": "Łukasz Kaiser∗"
         },
         {
-          "id": "E-S1-P1-16",
-          "source_id": "S1",
-          "locator": "p.1, Łukasz Kaiser∗",
-          "page": 1,
-          "section": "Łukasz Kaiser∗",
-          "kind": "paragraph",
-          "quote": "Google Research llion@google.com"
-        },
-        {
-          "id": "E-S1-P1-17",
-          "source_id": "S1",
-          "locator": "p.1, Łukasz Kaiser∗",
-          "page": 1,
-          "section": "Łukasz Kaiser∗",
-          "kind": "paragraph",
-          "quote": "University of Toronto aidan@cs.toronto.edu"
-        },
-        {
-          "id": "E-S1-P1-18",
+          "id": "E-S1-P1-14",
           "source_id": "S1",
           "locator": "p.1, Łukasz Kaiser∗",
           "page": 1,
@@ -542,25 +487,16 @@
           "quote": "Google Brain lukaszkaiser@google.com"
         },
         {
-          "id": "E-S1-P1-19",
+          "id": "E-S1-P1-15",
           "source_id": "S1",
-          "locator": "p.1, Illia Polosukhin∗‡",
+          "locator": "p.1, Illia Polosukhin∗‡ illia.polosukhin@gmail.com",
           "page": 1,
-          "section": "Illia Polosukhin∗‡",
+          "section": "Illia Polosukhin∗‡ illia.polosukhin@gmail.com",
           "kind": "heading",
-          "quote": "Illia Polosukhin∗‡"
+          "quote": "Illia Polosukhin∗‡ illia.polosukhin@gmail.com"
         },
         {
-          "id": "E-S1-P1-20",
-          "source_id": "S1",
-          "locator": "p.1, Illia Polosukhin∗‡",
-          "page": 1,
-          "section": "Illia Polosukhin∗‡",
-          "kind": "paragraph",
-          "quote": "illia.polosukhin@gmail.com"
-        },
-        {
-          "id": "E-S1-P1-21",
+          "id": "E-S1-P1-16",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -569,7 +505,7 @@
           "quote": "Abstract"
         },
         {
-          "id": "E-S1-P1-22",
+          "id": "E-S1-P1-17",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -578,7 +514,7 @@
           "quote": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new si…"
         },
         {
-          "id": "E-S1-P1-23",
+          "id": "E-S1-P1-18",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -587,7 +523,7 @@
           "quote": "∗Equal contribution.Listing order is random.Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspec…"
         },
         {
-          "id": "E-S1-P1-24",
+          "id": "E-S1-P1-19",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -596,7 +532,7 @@
           "quote": "†Work performed while at Google Brain. ‡Work performed while at Google Research."
         },
         {
-          "id": "E-S1-P1-25",
+          "id": "E-S1-P1-20",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -607,7 +543,7 @@
       ],
       "figures": [],
       "tables": [],
-      "speaker_notes": "今天讲 2017 年的 Transformer。核心问题：不做循环、不做卷积，只靠注意力能不能做好序列建模？答案是能，而且训练更便宜。我会按背景、方法、结果、消融、结论五部分来讲。 —— 证据与定位 —— - E-S1-P1-01 | p.1 | “Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or” - E-S1-P1-02 | p.1, scholarly works. | “scholarly works.” - E-S1-P1-03 | p.1, Attention Is All You Need | “Attention Is All You Need” - E-S1-P1-04 | p.1, arXiv:1706.03762v7 [cs.CL] 2 Aug 2023 | “arXiv:1706.03762v7 [cs.CL] 2 Aug 2023” - E-S1-P1-05 | p.1, Ashish Vaswani∗ | “Ashish Vaswani∗” - E-S1-P1-06 | p.1, Noam Shazeer∗ | “Noam Shazeer∗” - E-S1-P1-07 | p.1, Niki Parmar∗ | “Niki Parmar∗” - E-S1-P1-08 | p.1, Jakob Uszkoreit∗ | “Jakob Uszkoreit∗” - E-S1-P1-09 | p.1, Jakob Uszkoreit∗ | “Google Brain avaswani@google.com” - E-S1-P1-10 | p.1, Jakob Uszkoreit∗ | “Google Brain noam@google.com” - E-S1-P1-11 | p.1, Jakob Uszkoreit∗ | “Google Research nikip@google.com” - E-S1-P1-12 | p.1, Jakob Uszkoreit∗ | “Google Research usz@google.com” - E-S1-P1-13 | p.1, Llion Jones∗ | “Llion Jones∗” - E-S1-P1-14 | p.1, Aidan N. Gomez∗† | “Aidan N. Gomez∗†” - E-S1-P1-15 | p.1, Łukasz Kaiser∗ | “Łukasz Kaiser∗” - E-S1-P1-16 | p.1, Łukasz Kaiser∗ | “Google Research llion@google.com” - E-S1-P1-17 | p.1, Łukasz Kaiser∗ | “University of Toronto aidan@cs.toronto.edu” - E-S1-P1-18 | p.1, Łukasz Kaiser∗ | “Google Brain lukaszkaiser@google.com” - E-S1-P1-19 | p.1, Illia Polosukhin∗‡ | “Illia Polosukhin∗‡” - E-S1-P1-20 | p.1, Illia Polosukhin∗‡ | “illia.polosukhin@gmail.com” - E-S1-P1-21 | p.1, Abstract | “Abstract” - E-S1-P1-22 | p.1, Abstract | “The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.The best performing models also con…” - E-S1-P1-23 | p.1, Abstract | “∗Equal contribution.Listing order is random.Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.Ashish, with Illia, designed and impleme…” - E-S1-P1-24 | p.1, Abstract | “†Work performed while at Google Brain. ‡Work performed while at Google Research.” - E-S1-P1-25 | p.1, Abstract | “31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.”",
+      "speaker_notes": "今天讲 2017 年的 Transformer。核心问题：不做循环、不做卷积，只靠注意力能不能做好序列建模？答案是能，而且训练更便宜。我会按背景、方法、结果、消融、结论五部分来讲。",
       "notes_talk": "今天讲 2017 年的 Transformer。核心问题：不做循环、不做卷积，只靠注意力能不能做好序列建模？答案是能，而且训练更便宜。我会按背景、方法、结果、消融、结论五部分来讲。",
       "notes_present": true,
       "source_anchor": "p.1",
@@ -667,7 +603,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S02-C2",
@@ -709,7 +646,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S02-C3",
@@ -731,8 +669,9 @@
             "E-S1-P2-13"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S02-C4",
@@ -754,8 +693,9 @@
             "E-S1-P2-13"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S02-C5",
@@ -786,8 +726,9 @@
             "E-S1-P8-24"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         }
       ],
       "evidence": [
@@ -1082,7 +1023,7 @@
       ],
       "figures": [],
       "tables": [],
-      "speaker_notes": "先交代背景：那时候最好的翻译模型都是 RNN。RNN 的问题不是效果，是算不动——每一步都要等上一步。引出问题：能不能把循环彻底拿掉，只用注意力？ —— 证据与定位 —— - E-S1-P2-01 | p.2, 1 Introduction | “1 Introduction” - E-S1-P2-02 | p.2, 1 Introduction | “Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequen…” - E-S1-P2-03 | p.2, 1 Introduction | “Recurrent models typically factor computation along the symbol positions of the input and output sequences.Aligning the positions to steps in computation time, they generate a seq…” - E-S1-P2-04 | p.2, 1 Introduction | “Attention mechanisms have become an integral part of compelling sequence modeling and transduc- tion models in various tasks, allowing modeling of dependencies without regard to t…” - E-S1-P2-05 | p.2, 1 Introduction | “In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input…” - E-S1-P2-06 | p.2, 2 Background | “2 Background” - E-S1-P2-07 | p.2, 2 Background | “The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks…” - E-S1-P2-08 | p.2, 2 Background | “Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence.S…” - E-S1-P2-09 | p.2, 2 Background | “End-to-end memory networks are based on a recurrent attention mechanism instead of sequence- aligned recurrence and have been shown to perform well on simple-language question ans…” - E-S1-P2-10 | p.2, 2 Background | “To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output withou…” - E-S1-P2-11 | p.2, 3 Model Architecture | “3 Model Architecture” - E-S1-P2-12 | p.2, 3 Model Architecture | “Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations ( x 1 , ...,…” - E-S1-P2-13 | p.2, 3 Model Architecture | “2” - E-S1-P3-03 | p.3, 3.1 Encoder and Decoder Stacks | “3.1 Encoder and Decoder Stacks” - E-S1-P3-04 | p.3, 3.1 Encoder and Decoder Stacks | “Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers.The first is a multi-head self-attention mechanism, and the second is a simple…” - E-S1-P3-05 | p.3, 3.1 Encoder and Decoder Stacks | “Decoder: The decoder is also composed of a stack of N= 6 identical layers.In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which per…” - E-S1-P7-06 | p.7, 5.1 Training Data and Batching | “5.1 Training Data and Batching” - E-S1-P7-07 | p.7, 5.1 Training Data and Batching | “We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs.Sentences were encoded using byte-pair encoding [3], which has a shared s…” - E-S1-P8-16 | p.8, 6.1 Machine Translation | “6.1 Machine Translation” - E-S1-P8-17 | p.8, 6.1 Machine Translation | “On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles)…” - E-S1-P8-18 | p.8, 6.1 Machine Translation | “On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the…” - E-S1-P8-19 | p.8, 6.1 Machine Translation | “For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals.For the big models, we averaged the last 20 che…” - E-S1-P8-20 | p.8, 6.1 Machine Translation | “Table 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature.We estimate the number of floating point op…” - E-S1-P3-06 | p.3, 3.2 Attention | “3.2 Attention” - E-S1-P3-07 | p.3, 3.2 Attention | “An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.The output is comput…” - E-S1-P3-08 | p.3, 3.2 Attention | “3” - E-S1-P7-08 | p.7, 5.2 Hardware and Schedule | “5.2 Hardware and Schedule” - E-S1-P7-09 | p.7, 5.2 Hardware and Schedule | “We trained our models on one machine with 8 NVIDIA P100 GPUs.For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 second…” - E-S1-P8-21 | p.8, 6.2 Model Variations | “6.2 Model Variations” - E-S1-P8-22 | p.8, 6.2 Model Variations | “To evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German transla…” - E-S1-P8-23 | p.8, 6.2 Model Variations | “5 We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.” - E-S1-P8-24 | p.8, 6.2 Model Variations | “8”",
+      "speaker_notes": "先交代背景：那时候最好的翻译模型都是 RNN。RNN 的问题不是效果，是算不动——每一步都要等上一步。引出问题：能不能把循环彻底拿掉，只用注意力？",
       "notes_talk": "先交代背景：那时候最好的翻译模型都是 RNN。RNN 的问题不是效果，是算不动——每一步都要等上一步。引出问题：能不能把循环彻底拿掉，只用注意力？",
       "notes_present": true,
       "source_anchor": "§1, p.2",
@@ -1140,11 +1081,6 @@
             "E-S1-P1-18",
             "E-S1-P1-19",
             "E-S1-P1-20",
-            "E-S1-P1-21",
-            "E-S1-P1-22",
-            "E-S1-P1-23",
-            "E-S1-P1-24",
-            "E-S1-P1-25",
             "E-S1-P10-01",
             "E-S1-P10-02",
             "E-S1-P10-03",
@@ -1169,7 +1105,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S03-C2",
@@ -1209,11 +1146,6 @@
             "E-S1-P1-18",
             "E-S1-P1-19",
             "E-S1-P1-20",
-            "E-S1-P1-21",
-            "E-S1-P1-22",
-            "E-S1-P1-23",
-            "E-S1-P1-24",
-            "E-S1-P1-25",
             "E-S1-P10-01",
             "E-S1-P10-02",
             "E-S1-P10-03",
@@ -1238,7 +1170,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.036
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S03-C3",
@@ -1260,8 +1193,9 @@
             "E-S1-P2-13"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.045
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S03-C4",
@@ -1287,16 +1221,12 @@
             "E-S1-P1-17",
             "E-S1-P1-18",
             "E-S1-P1-19",
-            "E-S1-P1-20",
-            "E-S1-P1-21",
-            "E-S1-P1-22",
-            "E-S1-P1-23",
-            "E-S1-P1-24",
-            "E-S1-P1-25"
+            "E-S1-P1-20"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.278
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S03-C5",
@@ -1326,8 +1256,9 @@
             "E-S1-P10-21"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.048
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         }
       ],
       "evidence": [
@@ -1505,77 +1436,59 @@
         {
           "id": "E-S1-P1-07",
           "source_id": "S1",
-          "locator": "p.1, Niki Parmar∗",
+          "locator": "p.1, Niki Parmar∗ Google Research nikip@google.com",
           "page": 1,
-          "section": "Niki Parmar∗",
+          "section": "Niki Parmar∗ Google Research nikip@google.com",
           "kind": "heading",
-          "quote": "Niki Parmar∗"
+          "quote": "Niki Parmar∗ Google Research nikip@google.com"
         },
         {
           "id": "E-S1-P1-08",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Jakob Uszkoreit∗ Google Research usz@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
+          "section": "Jakob Uszkoreit∗ Google Research usz@google.com",
           "kind": "heading",
-          "quote": "Jakob Uszkoreit∗"
+          "quote": "Jakob Uszkoreit∗ Google Research usz@google.com"
         },
         {
           "id": "E-S1-P1-09",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Jakob Uszkoreit∗ Google Research usz@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
+          "section": "Jakob Uszkoreit∗ Google Research usz@google.com",
           "kind": "paragraph",
           "quote": "Google Brain avaswani@google.com"
         },
         {
           "id": "E-S1-P1-10",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Jakob Uszkoreit∗ Google Research usz@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
+          "section": "Jakob Uszkoreit∗ Google Research usz@google.com",
           "kind": "paragraph",
           "quote": "Google Brain noam@google.com"
         },
         {
           "id": "E-S1-P1-11",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Llion Jones∗ Google Research llion@google.com",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
-          "kind": "paragraph",
-          "quote": "Google Research nikip@google.com"
+          "section": "Llion Jones∗ Google Research llion@google.com",
+          "kind": "heading",
+          "quote": "Llion Jones∗ Google Research llion@google.com"
         },
         {
           "id": "E-S1-P1-12",
           "source_id": "S1",
-          "locator": "p.1, Jakob Uszkoreit∗",
+          "locator": "p.1, Aidan N. Gomez∗† University of Toronto aidan@cs.toronto.edu",
           "page": 1,
-          "section": "Jakob Uszkoreit∗",
-          "kind": "paragraph",
-          "quote": "Google Research usz@google.com"
+          "section": "Aidan N. Gomez∗† University of Toronto aidan@cs.toronto.edu",
+          "kind": "heading",
+          "quote": "Aidan N. Gomez∗† University of Toronto aidan@cs.toronto.edu"
         },
         {
           "id": "E-S1-P1-13",
-          "source_id": "S1",
-          "locator": "p.1, Llion Jones∗",
-          "page": 1,
-          "section": "Llion Jones∗",
-          "kind": "heading",
-          "quote": "Llion Jones∗"
-        },
-        {
-          "id": "E-S1-P1-14",
-          "source_id": "S1",
-          "locator": "p.1, Aidan N. Gomez∗†",
-          "page": 1,
-          "section": "Aidan N. Gomez∗†",
-          "kind": "heading",
-          "quote": "Aidan N. Gomez∗†"
-        },
-        {
-          "id": "E-S1-P1-15",
           "source_id": "S1",
           "locator": "p.1, Łukasz Kaiser∗",
           "page": 1,
@@ -1584,25 +1497,7 @@
           "quote": "Łukasz Kaiser∗"
         },
         {
-          "id": "E-S1-P1-16",
-          "source_id": "S1",
-          "locator": "p.1, Łukasz Kaiser∗",
-          "page": 1,
-          "section": "Łukasz Kaiser∗",
-          "kind": "paragraph",
-          "quote": "Google Research llion@google.com"
-        },
-        {
-          "id": "E-S1-P1-17",
-          "source_id": "S1",
-          "locator": "p.1, Łukasz Kaiser∗",
-          "page": 1,
-          "section": "Łukasz Kaiser∗",
-          "kind": "paragraph",
-          "quote": "University of Toronto aidan@cs.toronto.edu"
-        },
-        {
-          "id": "E-S1-P1-18",
+          "id": "E-S1-P1-14",
           "source_id": "S1",
           "locator": "p.1, Łukasz Kaiser∗",
           "page": 1,
@@ -1611,25 +1506,16 @@
           "quote": "Google Brain lukaszkaiser@google.com"
         },
         {
-          "id": "E-S1-P1-19",
+          "id": "E-S1-P1-15",
           "source_id": "S1",
-          "locator": "p.1, Illia Polosukhin∗‡",
+          "locator": "p.1, Illia Polosukhin∗‡ illia.polosukhin@gmail.com",
           "page": 1,
-          "section": "Illia Polosukhin∗‡",
+          "section": "Illia Polosukhin∗‡ illia.polosukhin@gmail.com",
           "kind": "heading",
-          "quote": "Illia Polosukhin∗‡"
+          "quote": "Illia Polosukhin∗‡ illia.polosukhin@gmail.com"
         },
         {
-          "id": "E-S1-P1-20",
-          "source_id": "S1",
-          "locator": "p.1, Illia Polosukhin∗‡",
-          "page": 1,
-          "section": "Illia Polosukhin∗‡",
-          "kind": "paragraph",
-          "quote": "illia.polosukhin@gmail.com"
-        },
-        {
-          "id": "E-S1-P1-21",
+          "id": "E-S1-P1-16",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -1638,7 +1524,7 @@
           "quote": "Abstract"
         },
         {
-          "id": "E-S1-P1-22",
+          "id": "E-S1-P1-17",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -1647,7 +1533,7 @@
           "quote": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new si…"
         },
         {
-          "id": "E-S1-P1-23",
+          "id": "E-S1-P1-18",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -1656,7 +1542,7 @@
           "quote": "∗Equal contribution.Listing order is random.Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspec…"
         },
         {
-          "id": "E-S1-P1-24",
+          "id": "E-S1-P1-19",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -1665,7 +1551,7 @@
           "quote": "†Work performed while at Google Brain. ‡Work performed while at Google Research."
         },
         {
-          "id": "E-S1-P1-25",
+          "id": "E-S1-P1-20",
           "source_id": "S1",
           "locator": "p.1, Abstract",
           "page": 1,
@@ -1865,7 +1751,7 @@
       ],
       "figures": [],
       "tables": [],
-      "speaker_notes": "明确本文要回答的问题和三条贡献。重点强调第三条：这个架构不是只对翻译有效。下一页进入架构总览。 —— 证据与定位 —— - E-S1-P2-01 | p.2, 1 Introduction | “1 Introduction” - E-S1-P2-02 | p.2, 1 Introduction | “Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequen…” - E-S1-P2-03 | p.2, 1 Introduction | “Recurrent models typically factor computation along the symbol positions of the input and output sequences.Aligning the positions to steps in computation time, they generate a seq…” - E-S1-P2-04 | p.2, 1 Introduction | “Attention mechanisms have become an integral part of compelling sequence modeling and transduc- tion models in various tasks, allowing modeling of dependencies without regard to t…” - E-S1-P2-05 | p.2, 1 Introduction | “In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input…” - E-S1-P2-06 | p.2, 2 Background | “2 Background” - E-S1-P2-07 | p.2, 2 Background | “The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks…” - E-S1-P2-08 | p.2, 2 Background | “Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence.S…” - E-S1-P2-09 | p.2, 2 Background | “End-to-end memory networks are based on a recurrent attention mechanism instead of sequence- aligned recurrence and have been shown to perform well on simple-language question ans…” - E-S1-P2-10 | p.2, 2 Background | “To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output withou…” - E-S1-P2-11 | p.2, 3 Model Architecture | “3 Model Architecture” - E-S1-P2-12 | p.2, 3 Model Architecture | “Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations ( x 1 , ...,…” - E-S1-P2-13 | p.2, 3 Model Architecture | “2” - E-S1-P1-01 | p.1 | “Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or” - E-S1-P1-02 | p.1, scholarly works. | “scholarly works.” - E-S1-P1-03 | p.1, Attention Is All You Need | “Attention Is All You Need” - E-S1-P1-04 | p.1, arXiv:1706.03762v7 [cs.CL] 2 Aug 2023 | “arXiv:1706.03762v7 [cs.CL] 2 Aug 2023” - E-S1-P1-05 | p.1, Ashish Vaswani∗ | “Ashish Vaswani∗” - E-S1-P1-06 | p.1, Noam Shazeer∗ | “Noam Shazeer∗” - E-S1-P1-07 | p.1, Niki Parmar∗ | “Niki Parmar∗” - E-S1-P1-08 | p.1, Jakob Uszkoreit∗ | “Jakob Uszkoreit∗” - E-S1-P1-09 | p.1, Jakob Uszkoreit∗ | “Google Brain avaswani@google.com” - E-S1-P1-10 | p.1, Jakob Uszkoreit∗ | “Google Brain noam@google.com” - E-S1-P1-11 | p.1, Jakob Uszkoreit∗ | “Google Research nikip@google.com” - E-S1-P1-12 | p.1, Jakob Uszkoreit∗ | “Google Research usz@google.com” - E-S1-P1-13 | p.1, Llion Jones∗ | “Llion Jones∗” - E-S1-P1-14 | p.1, Aidan N. Gomez∗† | “Aidan N. Gomez∗†” - E-S1-P1-15 | p.1, Łukasz Kaiser∗ | “Łukasz Kaiser∗” - E-S1-P1-16 | p.1, Łukasz Kaiser∗ | “Google Research llion@google.com” - E-S1-P1-17 | p.1, Łukasz Kaiser∗ | “University of Toronto aidan@cs.toronto.edu” - E-S1-P1-18 | p.1, Łukasz Kaiser∗ | “Google Brain lukaszkaiser@google.com” - E-S1-P1-19 | p.1, Illia Polosukhin∗‡ | “Illia Polosukhin∗‡” - E-S1-P1-20 | p.1, Illia Polosukhin∗‡ | “illia.polosukhin@gmail.com” - E-S1-P1-21 | p.1, Abstract | “Abstract” - E-S1-P1-22 | p.1, Abstract | “The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.The best performing models also con…” - E-S1-P1-23 | p.1, Abstract | “∗Equal contribution.Listing order is random.Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.Ashish, with Illia, designed and impleme…” - E-S1-P1-24 | p.1, Abstract | “†Work performed while at Google Brain. ‡Work performed while at Google Research.” - E-S1-P1-25 | p.1, Abstract | “31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.” - E-S1-P10-01 | p.10 | “Table 4:The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)” - E-S1-P10-02 | p.10 | “Parser Training WSJ 23 F1 Vinyals & Kaiser el al.(2014) [37] WSJ only, discriminative 88.3 Petrov et al.(2006) [29] WSJ only, discriminative 90.4 Zhu et al.(2013) [40] WSJ only, d…” - E-S1-P10-03 | p.10 | “increased the maximum output length to input length + 300.We used a beam size of 21 and α = 0.3 for both WSJ only and the semi-supervised setting.” - E-S1-P10-04 | p.10 | “Our results in Table 4 show that despite the lack of task-specific tuning our model performs sur- prisingly well, yielding better results than all previously reported models with…” - E-S1-P10-05 | p.10 | “In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley- Parser [29] even when training only on the WSJ training set of 40K sentences.” - E-S1-P10-06 | p.10, 7 Conclusion | “7 Conclusion” - E-S1-P10-07 | p.10, 7 Conclusion | “In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder…” - E-S1-P10-08 | p.10, 7 Conclusion | “For translation tasks,the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT…” - E-S1-P10-09 | p.10, 7 Conclusion | “We are excited about the future of attention-based models and plan to apply them to other tasks.We plan to extend the Transformer to problems involving input and output modalities…” - E-S1-P10-10 | p.10, 7 Conclusion | “The code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.” - E-S1-P10-11 | p.10, 7 Conclusion | “Acknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.” - E-S1-P10-12 | p.10, References | “References” - E-S1-P10-13 | p.10, References | “[1]Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton.Layer normalization.arXiv preprint” - E-S1-P10-14 | p.10, References | “arXiv:1607.06450, 2016.” - E-S1-P10-15 | p.10, References | “[2]Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio.Neural machine translation by jointly” - E-S1-P10-16 | p.10, References | “learning to align and translate.CoRR, abs/1409.0473, 2014.” - E-S1-P10-17 | p.10, References | “[3]Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le.Massive exploration of neural” - E-S1-P10-18 | p.10, References | “machine translation architectures.CoRR, abs/1703.03906, 2017.” - E-S1-P10-19 | p.10, References | “[4]Jianpeng Cheng, Li Dong, and Mirella Lapata.Long short-term memory-networks for machine” - E-S1-P10-20 | p.10, References | “reading.arXiv preprint arXiv:1601.06733, 2016.” - E-S1-P10-21 | p.10, References | “10”",
+      "speaker_notes": "明确本文要回答的问题和三条贡献。重点强调第三条：这个架构不是只对翻译有效。下一页进入架构总览。",
       "notes_talk": "明确本文要回答的问题和三条贡献。重点强调第三条：这个架构不是只对翻译有效。下一页进入架构总览。",
       "notes_present": true,
       "source_anchor": "p.2",
@@ -1900,20 +1786,20 @@
             "E-S1-P2-11",
             "E-S1-P2-12",
             "E-S1-P2-13",
+            "E-S1-P5-18",
             "E-S1-P5-19",
             "E-S1-P5-20",
             "E-S1-P5-21",
-            "E-S1-P5-22",
             "E-S1-P7-10",
             "E-S1-P7-11",
             "E-S1-P7-12",
             "E-S1-P7-13",
             "E-S1-P7-14",
+            "E-S1-P9-14",
             "E-S1-P9-15",
             "E-S1-P9-16",
             "E-S1-P9-17",
             "E-S1-P9-18",
-            "E-S1-P9-19",
             "E-S1-P5-01",
             "E-S1-P5-02",
             "E-S1-P5-03",
@@ -1931,14 +1817,14 @@
             "E-S1-P5-15",
             "E-S1-P5-16",
             "E-S1-P5-17",
-            "E-S1-P5-18",
+            "E-S1-P5-22",
             "E-S1-P5-23",
-            "E-S1-P5-24",
-            "E-S1-P5-25"
+            "E-S1-P5-24"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.056
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S04-C2",
@@ -1956,20 +1842,20 @@
             "E-S1-P2-11",
             "E-S1-P2-12",
             "E-S1-P2-13",
+            "E-S1-P5-18",
             "E-S1-P5-19",
             "E-S1-P5-20",
             "E-S1-P5-21",
-            "E-S1-P5-22",
             "E-S1-P7-10",
             "E-S1-P7-11",
             "E-S1-P7-12",
             "E-S1-P7-13",
             "E-S1-P7-14",
+            "E-S1-P9-14",
             "E-S1-P9-15",
             "E-S1-P9-16",
             "E-S1-P9-17",
             "E-S1-P9-18",
-            "E-S1-P9-19",
             "E-S1-P5-01",
             "E-S1-P5-02",
             "E-S1-P5-03",
@@ -1987,14 +1873,14 @@
             "E-S1-P5-15",
             "E-S1-P5-16",
             "E-S1-P5-17",
-            "E-S1-P5-18",
+            "E-S1-P5-22",
             "E-S1-P5-23",
-            "E-S1-P5-24",
-            "E-S1-P5-25"
+            "E-S1-P5-24"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S04-C3",
@@ -2011,8 +1897,9 @@
             "E-S1-P3-08"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.062
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S04-C4",
@@ -2042,12 +1929,12 @@
             "E-S1-P5-21",
             "E-S1-P5-22",
             "E-S1-P5-23",
-            "E-S1-P5-24",
-            "E-S1-P5-25"
+            "E-S1-P5-24"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.1
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S04-C5",
@@ -2065,20 +1952,20 @@
             "E-S1-P2-11",
             "E-S1-P2-12",
             "E-S1-P2-13",
+            "E-S1-P5-18",
             "E-S1-P5-19",
             "E-S1-P5-20",
             "E-S1-P5-21",
-            "E-S1-P5-22",
             "E-S1-P7-10",
             "E-S1-P7-11",
             "E-S1-P7-12",
             "E-S1-P7-13",
             "E-S1-P7-14",
+            "E-S1-P9-14",
             "E-S1-P9-15",
             "E-S1-P9-16",
             "E-S1-P9-17",
             "E-S1-P9-18",
-            "E-S1-P9-19",
             "E-S1-P5-01",
             "E-S1-P5-02",
             "E-S1-P5-03",
@@ -2096,14 +1983,14 @@
             "E-S1-P5-15",
             "E-S1-P5-16",
             "E-S1-P5-17",
-            "E-S1-P5-18",
+            "E-S1-P5-22",
             "E-S1-P5-23",
-            "E-S1-P5-24",
-            "E-S1-P5-25"
+            "E-S1-P5-24"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.077
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S04-C6",
@@ -2121,20 +2008,20 @@
             "E-S1-P2-11",
             "E-S1-P2-12",
             "E-S1-P2-13",
+            "E-S1-P5-18",
             "E-S1-P5-19",
             "E-S1-P5-20",
             "E-S1-P5-21",
-            "E-S1-P5-22",
             "E-S1-P7-10",
             "E-S1-P7-11",
             "E-S1-P7-12",
             "E-S1-P7-13",
             "E-S1-P7-14",
+            "E-S1-P9-14",
             "E-S1-P9-15",
             "E-S1-P9-16",
             "E-S1-P9-17",
             "E-S1-P9-18",
-            "E-S1-P9-19",
             "E-S1-P5-01",
             "E-S1-P5-02",
             "E-S1-P5-03",
@@ -2152,14 +2039,14 @@
             "E-S1-P5-15",
             "E-S1-P5-16",
             "E-S1-P5-17",
-            "E-S1-P5-18",
+            "E-S1-P5-22",
             "E-S1-P5-23",
-            "E-S1-P5-24",
-            "E-S1-P5-25"
+            "E-S1-P5-24"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": 0.0,
+          "language_check": "same_language_lexical_overlap"
         }
       ],
       "evidence": [
@@ -2263,7 +2150,7 @@
           "quote": "2"
         },
         {
-          "id": "E-S1-P5-19",
+          "id": "E-S1-P5-18",
           "source_id": "S1",
           "locator": "p.5, 3.3 Position-wise Feed-Forward Networks",
           "page": 5,
@@ -2272,7 +2159,7 @@
           "quote": "3.3 Position-wise Feed-Forward Networks"
         },
         {
-          "id": "E-S1-P5-20",
+          "id": "E-S1-P5-19",
           "source_id": "S1",
           "locator": "p.5, 3.3 Position-wise Feed-Forward Networks",
           "page": 5,
@@ -2281,7 +2168,7 @@
           "quote": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically.This consists of two linear transformations with a ReLU activation…"
         },
         {
-          "id": "E-S1-P5-21",
+          "id": "E-S1-P5-20",
           "source_id": "S1",
           "locator": "p.5, 3.3 Position-wise Feed-Forward Networks",
           "page": 5,
@@ -2290,7 +2177,7 @@
           "quote": "FFN( x ) = max(0 , xW 1 + b 1 ) W 2 + b 2 (2)"
         },
         {
-          "id": "E-S1-P5-22",
+          "id": "E-S1-P5-21",
           "source_id": "S1",
           "locator": "p.5, 3.3 Position-wise Feed-Forward Networks",
           "page": 5,
@@ -2344,7 +2231,7 @@
           "quote": "This corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number.We used warmup_steps = 4000."
         },
         {
-          "id": "E-S1-P9-15",
+          "id": "E-S1-P9-14",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -2353,7 +2240,7 @@
           "quote": "6.3 English Constituency Parsing"
         },
         {
-          "id": "E-S1-P9-16",
+          "id": "E-S1-P9-15",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -2362,7 +2249,7 @@
           "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing.This task presents specific challenges:the output is subject to strong structural constraints and is significantly longer than the input. Fur…"
         },
         {
-          "id": "E-S1-P9-17",
+          "id": "E-S1-P9-16",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -2371,7 +2258,7 @@
           "quote": "We trained a 4-layer transformer with d model = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences.We also trained it in a semi-supervised setting, using the larger high-confidence and BerkleyParser corpora f…"
         },
         {
-          "id": "E-S1-P9-18",
+          "id": "E-S1-P9-17",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -2380,7 +2267,7 @@
           "quote": "We performed only a small number of experiments to select the dropout, both attention and residual (section 5.4), learning rates and beam size on the Section 22 development set, all other parameters remained unchanged from the English-to-German base translati…"
         },
         {
-          "id": "E-S1-P9-19",
+          "id": "E-S1-P9-18",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -2467,7 +2354,7 @@
           "page": 5,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "i ∈ R d model × d k , W K"
+          "quote": "i ∈ R d model × d v and W O ∈ R hd v × d model ."
         },
         {
           "id": "E-S1-P5-10",
@@ -2476,7 +2363,7 @@
           "page": 5,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "i ∈ R d model × d k , W V"
+          "quote": "i ∈ R d model × d k , W K"
         },
         {
           "id": "E-S1-P5-11",
@@ -2485,7 +2372,7 @@
           "page": 5,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "i ∈ R d model × d v"
+          "quote": "i ∈ R d model × d k , W V"
         },
         {
           "id": "E-S1-P5-12",
@@ -2494,19 +2381,10 @@
           "page": 5,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "and W O ∈ R hd v × d model ."
-        },
-        {
-          "id": "E-S1-P5-13",
-          "source_id": "S1",
-          "locator": "p.5",
-          "page": 5,
-          "section": "Front matter",
-          "kind": "paragraph",
           "quote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use d k = d v = d model /h = 64 . Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionali…"
         },
         {
-          "id": "E-S1-P5-14",
+          "id": "E-S1-P5-13",
           "source_id": "S1",
           "locator": "p.5, 3.2.3 Applications of Attention in our Model",
           "page": 5,
@@ -2515,7 +2393,7 @@
           "quote": "3.2.3 Applications of Attention in our Model"
         },
         {
-          "id": "E-S1-P5-15",
+          "id": "E-S1-P5-14",
           "source_id": "S1",
           "locator": "p.5, 3.2.3 Applications of Attention in our Model",
           "page": 5,
@@ -2524,7 +2402,7 @@
           "quote": "The Transformer uses multi-head attention in three different ways:"
         },
         {
-          "id": "E-S1-P5-16",
+          "id": "E-S1-P5-15",
           "source_id": "S1",
           "locator": "p.5, 3.2.3 Applications of Attention in our Model",
           "page": 5,
@@ -2533,7 +2411,7 @@
           "quote": "•In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder.This allows every position in the decoder to attend over all positions in the input sequence.This mimi…"
         },
         {
-          "id": "E-S1-P5-17",
+          "id": "E-S1-P5-16",
           "source_id": "S1",
           "locator": "p.5, 3.2.3 Applications of Attention in our Model",
           "page": 5,
@@ -2542,7 +2420,7 @@
           "quote": "•The encoder contains self-attention layers.In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder.Each position in the encoder can attend to all positions in the p…"
         },
         {
-          "id": "E-S1-P5-18",
+          "id": "E-S1-P5-17",
           "source_id": "S1",
           "locator": "p.5, 3.2.3 Applications of Attention in our Model",
           "page": 5,
@@ -2551,7 +2429,7 @@
           "quote": "•Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position.We need to prevent leftward information flow in the decoder to preserve the auto-regressive propert…"
         },
         {
-          "id": "E-S1-P5-23",
+          "id": "E-S1-P5-22",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -2560,7 +2438,7 @@
           "quote": "3.4 Embeddings and Softmax"
         },
         {
-          "id": "E-S1-P5-24",
+          "id": "E-S1-P5-23",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -2569,7 +2447,7 @@
           "quote": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension d model . We also use the usual learned linear transfor- mation and softmax function to convert the decoder output…"
         },
         {
-          "id": "E-S1-P5-25",
+          "id": "E-S1-P5-24",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -2585,11 +2463,13 @@
           "page": 3,
           "method": "embedded_image",
           "redrawable": false,
-          "caption": "图 1 | Transformer 模型架构：左侧编码器，右侧解码器。"
+          "caption": "图 1 | Transformer 模型架构：左侧编码器，右侧解码器。",
+          "rendered": true,
+          "issue": null
         }
       ],
       "tables": [],
-      "speaker_notes": "指着图 1 讲：左边编码器、右边解码器，各 6 层。每个子层都套残差和层归一化。解码器比编码器多了中间那一层，用来读编码器的输出。 —— 证据与定位 —— - E-S1-P3-01 | p.3 | “Figure 1:The Transformer - model architecture.” - E-S1-P3-02 | p.3 | “The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right…” - E-S1-P3-03 | p.3, 3.1 Encoder and Decoder Stacks | “3.1 Encoder and Decoder Stacks” - E-S1-P3-04 | p.3, 3.1 Encoder and Decoder Stacks | “Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers.The first is a multi-head self-attention mechanism, and the second is a simple…” - E-S1-P3-05 | p.3, 3.1 Encoder and Decoder Stacks | “Decoder: The decoder is also composed of a stack of N= 6 identical layers.In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which per…” - E-S1-P3-06 | p.3, 3.2 Attention | “3.2 Attention” - E-S1-P3-07 | p.3, 3.2 Attention | “An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.The output is comput…” - E-S1-P3-08 | p.3, 3.2 Attention | “3” - E-S1-P2-11 | p.2, 3 Model Architecture | “3 Model Architecture” - E-S1-P2-12 | p.2, 3 Model Architecture | “Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations ( x 1 , ...,…” - E-S1-P2-13 | p.2, 3 Model Architecture | “2” - E-S1-P5-19 | p.5, 3.3 Position-wise Feed-Forward Networks | “3.3 Position-wise Feed-Forward Networks” - E-S1-P5-20 | p.5, 3.3 Position-wise Feed-Forward Networks | “In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately an…” - E-S1-P5-21 | p.5, 3.3 Position-wise Feed-Forward Networks | “FFN( x ) = max(0 , xW 1 + b 1 ) W 2 + b 2 (2)” - E-S1-P5-22 | p.5, 3.3 Position-wise Feed-Forward Networks | “While the linear transformations are the same across different positions, they use different parameters from layer to layer. Another way of describing this is as two convolutions…” - E-S1-P7-10 | p.7, 5.3 Optimizer | “5.3 Optimizer” - E-S1-P7-11 | p.7, 5.3 Optimizer | “We used the Adam optimizer [20] with β1= 0.9, β2= 0.98 and ϵ = 10−9.We varied the learning rate over the course of training, according to the formula:” - E-S1-P7-12 | p.7, 5.3 Optimizer | “lrate = d−0.5” - E-S1-P7-13 | p.7, 5.3 Optimizer | “model· min(step_num−0.5, step_num · warmup_steps−1.5) (3)” - E-S1-P7-14 | p.7, 5.3 Optimizer | “This corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the…” - E-S1-P9-15 | p.9, 6.3 English Constituency Parsing | “6.3 English Constituency Parsing” - E-S1-P9-16 | p.9, 6.3 English Constituency Parsing | “To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing.This task presents specific challenges:the output is subject…” - E-S1-P9-17 | p.9, 6.3 English Constituency Parsing | “We trained a 4-layer transformer with d model = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences.We also trained it in a semi-…” - E-S1-P9-18 | p.9, 6.3 English Constituency Parsing | “We performed only a small number of experiments to select the dropout, both attention and residual (section 5.4), learning rates and beam size on the Section 22 development set, a…” - E-S1-P9-19 | p.9, 6.3 English Constituency Parsing | “9” - E-S1-P5-01 | p.5 | “output values. These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2.” - E-S1-P5-02 | p.5 | “Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.With a single attention head, averaging inhib…” - E-S1-P5-03 | p.5 | “MultiHead( Q, K, V ) = Concat(head 1 , ..., head h ) W O” - E-S1-P5-04 | p.5 | “where head i = Attention( QW Q” - E-S1-P5-05 | p.5 | “i, KW K” - E-S1-P5-06 | p.5 | “i, V W V” - E-S1-P5-07 | p.5 | “i)” - E-S1-P5-08 | p.5 | “Where the projections are parameter matrices W Q” - E-S1-P5-09 | p.5 | “i ∈ R d model × d k , W K” - E-S1-P5-10 | p.5 | “i ∈ R d model × d k , W V” - E-S1-P5-11 | p.5 | “i ∈ R d model × d v” - E-S1-P5-12 | p.5 | “and W O ∈ R hd v × d model .” - E-S1-P5-13 | p.5 | “In this work we employ h = 8 parallel attention layers, or heads. For each of these we use d k = d v = d model /h = 64 . Due to the reduced dimension of each head, the total compu…” - E-S1-P5-14 | p.5, 3.2.3 Applications of Attention in our Model | “3.2.3 Applications of Attention in our Model” - E-S1-P5-15 | p.5, 3.2.3 Applications of Attention in our Model | “The Transformer uses multi-head attention in three different ways:” - E-S1-P5-16 | p.5, 3.2.3 Applications of Attention in our Model | “•In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder.This allows every posi…” - E-S1-P5-17 | p.5, 3.2.3 Applications of Attention in our Model | “•The encoder contains self-attention layers.In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer…” - E-S1-P5-18 | p.5, 3.2.3 Applications of Attention in our Model | “•Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position.We need to prevent…” - E-S1-P5-23 | p.5, 3.4 Embeddings and Softmax | “3.4 Embeddings and Softmax” - E-S1-P5-24 | p.5, 3.4 Embeddings and Softmax | “Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension d model . We also use the usual le…” - E-S1-P5-25 | p.5, 3.4 Embeddings and Softmax | “5”",
+      "speaker_notes": "指着图 1 讲：左边编码器、右边解码器，各 6 层。每个子层都套残差和层归一化。解码器比编码器多了中间那一层，用来读编码器的输出。",
       "notes_talk": "指着图 1 讲：左边编码器、右边解码器，各 6 层。每个子层都套残差和层归一化。解码器比编码器多了中间那一层，用来读编码器的输出。",
       "notes_present": true,
       "source_anchor": "§3, p.3",
@@ -2631,16 +2511,15 @@
             "E-S1-P4-15",
             "E-S1-P4-16",
             "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19",
             "E-S1-P3-06",
             "E-S1-P3-07",
             "E-S1-P3-08",
-            "E-S1-P5-13"
+            "E-S1-P5-12"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.105
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S05-C2",
@@ -2664,16 +2543,15 @@
             "E-S1-P4-15",
             "E-S1-P4-16",
             "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19",
             "E-S1-P3-06",
             "E-S1-P3-07",
             "E-S1-P3-08",
-            "E-S1-P5-13"
+            "E-S1-P5-12"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.2
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S05-C3",
@@ -2696,13 +2574,12 @@
             "E-S1-P4-14",
             "E-S1-P4-15",
             "E-S1-P4-16",
-            "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19"
+            "E-S1-P4-17"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.1
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S05-C4",
@@ -2725,13 +2602,12 @@
             "E-S1-P4-14",
             "E-S1-P4-15",
             "E-S1-P4-16",
-            "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19"
+            "E-S1-P4-17"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.182
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S05-C5",
@@ -2755,13 +2631,12 @@
             "E-S1-P4-15",
             "E-S1-P4-16",
             "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19",
-            "E-S1-P5-13"
+            "E-S1-P5-12"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.059
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         }
       ],
       "evidence": [
@@ -2862,7 +2737,7 @@
           "page": 4,
           "section": "3.2.1 Scaled Dot-Product Attention",
           "kind": "paragraph",
-          "quote": "The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention.Dot-product attention is identical to our algorithm, except for the scaling factor of 1 √ d k"
+          "quote": "The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention.Dot-product attention is identical to our algorithm, except for the scaling factor of 1 √ d k . Additive attention computes the compatibili…"
         },
         {
           "id": "E-S1-P4-12",
@@ -2871,28 +2746,10 @@
           "page": 4,
           "section": "3.2.1 Scaled Dot-Product Attention",
           "kind": "paragraph",
-          "quote": ".Additive attention computes the compatibility function using a feed-forward network with a single hidden layer.While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be imp…"
-        },
-        {
-          "id": "E-S1-P4-13",
-          "source_id": "S1",
-          "locator": "p.4, 3.2.1 Scaled Dot-Product Attention",
-          "page": 4,
-          "section": "3.2.1 Scaled Dot-Product Attention",
-          "kind": "paragraph",
           "quote": "While for small values of d k the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of d k [ 3 ]. We suspect that for large values of d k , the dot products grow large in magnitude, pushin…"
         },
         {
-          "id": "E-S1-P4-14",
-          "source_id": "S1",
-          "locator": "p.4, 3.2.1 Scaled Dot-Product Attention",
-          "page": 4,
-          "section": "3.2.1 Scaled Dot-Product Attention",
-          "kind": "paragraph",
-          "quote": "."
-        },
-        {
-          "id": "E-S1-P4-15",
+          "id": "E-S1-P4-13",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -2901,7 +2758,7 @@
           "quote": "3.2.2 Multi-Head Attention"
         },
         {
-          "id": "E-S1-P4-16",
+          "id": "E-S1-P4-14",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -2910,7 +2767,7 @@
           "quote": "Instead of performing a single attention function with d model -dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to d k , d k and d v dimensions, r…"
         },
         {
-          "id": "E-S1-P4-17",
+          "id": "E-S1-P4-15",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -2919,7 +2776,7 @@
           "quote": "4 To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1 . Then their dot product, q · k = P d k"
         },
         {
-          "id": "E-S1-P4-18",
+          "id": "E-S1-P4-16",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -2928,7 +2785,7 @@
           "quote": "i =1 q i k i , has mean 0 and variance d k ."
         },
         {
-          "id": "E-S1-P4-19",
+          "id": "E-S1-P4-17",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -2964,7 +2821,7 @@
           "quote": "3"
         },
         {
-          "id": "E-S1-P5-13",
+          "id": "E-S1-P5-12",
           "source_id": "S1",
           "locator": "p.5",
           "page": 5,
@@ -2975,7 +2832,7 @@
       ],
       "figures": [],
       "tables": [],
-      "speaker_notes": "这是方法的核心。Q、K、V 三个矩阵：Q 问我在找什么，K 是每个位置的标签，V 是内容。点积算相似度，除以根号 d_k 是为了数值稳定。多头就是把这个过程做 8 遍，每个头看 64 维，最后拼起来。 —— 证据与定位 —— - E-S1-P4-01 | p.4 | “Scaled Dot-Product Attention” - E-S1-P4-02 | p.4 | “Multi-Head Attention” - E-S1-P4-03 | p.4 | “Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.” - E-S1-P4-04 | p.4 | “of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.” - E-S1-P4-05 | p.4, 3.2.1 Scaled Dot-Product Attention | “3.2.1 Scaled Dot-Product Attention” - E-S1-P4-06 | p.4, 3.2.1 Scaled Dot-Product Attention | “We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2).The input consists of queries and keys of dimension d k , and values of dimension d v . We compute the d…” - E-S1-P4-07 | p.4, 3.2.1 Scaled Dot-Product Attention | “In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q . The keys and values are also packed together into matrices K a…” - E-S1-P4-08 | p.4, 3.2.1 Scaled Dot-Product Attention | “Attention( Q, K, V ) = softmax( QK T” - E-S1-P4-09 | p.4, 3.2.1 Scaled Dot-Product Attention | “√ d k” - E-S1-P4-10 | p.4, 3.2.1 Scaled Dot-Product Attention | “)V (1)” - E-S1-P4-11 | p.4, 3.2.1 Scaled Dot-Product Attention | “The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention.Dot-product attention is identical to our algorithm, except…” - E-S1-P4-12 | p.4, 3.2.1 Scaled Dot-Product Attention | “.Additive attention computes the compatibility function using a feed-forward network with a single hidden layer.While the two are similar in theoretical complexity, dot-product at…” - E-S1-P4-13 | p.4, 3.2.1 Scaled Dot-Product Attention | “While for small values of d k the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of d k [ 3 ]. We suspect…” - E-S1-P4-14 | p.4, 3.2.1 Scaled Dot-Product Attention | “.” - E-S1-P4-15 | p.4, 3.2.2 Multi-Head Attention | “3.2.2 Multi-Head Attention” - E-S1-P4-16 | p.4, 3.2.2 Multi-Head Attention | “Instead of performing a single attention function with d model -dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h tim…” - E-S1-P4-17 | p.4, 3.2.2 Multi-Head Attention | “4 To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1 . Then their dot product, q · k =…” - E-S1-P4-18 | p.4, 3.2.2 Multi-Head Attention | “i =1 q i k i , has mean 0 and variance d k .” - E-S1-P4-19 | p.4, 3.2.2 Multi-Head Attention | “4” - E-S1-P3-06 | p.3, 3.2 Attention | “3.2 Attention” - E-S1-P3-07 | p.3, 3.2 Attention | “An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.The output is comput…” - E-S1-P3-08 | p.3, 3.2 Attention | “3” - E-S1-P5-13 | p.5 | “In this work we employ h = 8 parallel attention layers, or heads. For each of these we use d k = d v = d model /h = 64 . Due to the reduced dimension of each head, the total compu…”",
+      "speaker_notes": "这是方法的核心。Q、K、V 三个矩阵：Q 问我在找什么，K 是每个位置的标签，V 是内容。点积算相似度，除以根号 d_k 是为了数值稳定。多头就是把这个过程做 8 遍，每个头看 64 维，最后拼起来。",
       "notes_talk": "这是方法的核心。Q、K、V 三个矩阵：Q 问我在找什么，K 是每个位置的标签，V 是内容。点积算相似度，除以根号 d_k 是为了数值稳定。多头就是把这个过程做 8 遍，每个头看 64 维，最后拼起来。",
       "notes_present": true,
       "source_anchor": "§3.2, p.4",
@@ -3022,11 +2879,12 @@
             "E-S1-P8-22",
             "E-S1-P8-23",
             "E-S1-P8-24",
-            "E-S1-P5-19"
+            "E-S1-P5-18"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.111
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S06-C2",
@@ -3057,11 +2915,12 @@
             "E-S1-P8-22",
             "E-S1-P8-23",
             "E-S1-P8-24",
-            "E-S1-P5-19"
+            "E-S1-P5-18"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.154
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S06-C3",
@@ -3094,8 +2953,9 @@
             "E-S1-P8-24"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.111
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S06-C4",
@@ -3126,11 +2986,12 @@
             "E-S1-P8-22",
             "E-S1-P8-23",
             "E-S1-P8-24",
-            "E-S1-P5-19"
+            "E-S1-P5-18"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.5
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S06-C5",
@@ -3163,8 +3024,9 @@
             "E-S1-P8-24"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.111
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S06-C6",
@@ -3198,7 +3060,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.5
+          "lexical_overlap": 0.5,
+          "language_check": "same_language_lexical_overlap"
         }
       ],
       "evidence": [
@@ -3419,7 +3282,7 @@
           "quote": "8"
         },
         {
-          "id": "E-S1-P5-19",
+          "id": "E-S1-P5-18",
           "source_id": "S1",
           "locator": "p.5, 3.3 Position-wise Feed-Forward Networks",
           "page": 5,
@@ -3436,7 +3299,7 @@
           "rows": null
         }
       ],
-      "speaker_notes": "主结果。看表格最后一行：28.4 BLEU，比 ConvS2S 的集成模型高 2 个 BLEU 以上，但训练代价只有它的三分之一。基础模型 27.3 也已经超过所有已发表模型。注意英法方向表中是 41.8。 —— 证据与定位 —— - E-S1-P8-01 | p.8 | “Table 2:The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the tr…” - E-S1-P8-02 | p.8 | “BLEU Training Cost (FLOPs)” - E-S1-P8-03 | p.8 | “Model” - E-S1-P8-04 | p.8 | “EN-DE EN-FR EN-DE EN-FR ByteNet [18] 23.75 Deep-Att + PosUnk [39] 39.2 1 . 0 · 10 20” - E-S1-P8-05 | p.8 | “GNMT + RL [38] 24.6 39.92 2 . 3 · 10 19 1 . 4 · 10 20” - E-S1-P8-06 | p.8 | “ConvS2S [9] 25.16 40.46 9 . 6 · 10 18 1 . 5 · 10 20” - E-S1-P8-07 | p.8 | “MoE [32] 26.03 40.56 2 . 0 · 10 19 1 . 2 · 10 20” - E-S1-P8-08 | p.8 | “Deep-Att + PosUnk Ensemble [39] 40.4 8 . 0 · 10 20” - E-S1-P8-09 | p.8 | “GNMT + RL Ensemble [38] 26.30 41.16 1 . 8 · 10 20 1 . 1 · 10 21” - E-S1-P8-10 | p.8, ConvS2S Ensemble [9] 26.36 41.29 7 . 7 · 10 19 1 . 2 · 10 21 | “ConvS2S Ensemble [9] 26.36 41.29 7 . 7 · 10 19 1 . 2 · 10 21” - E-S1-P8-11 | p.8, Transformer (base model) 27.3 38.1 3 . 3 · 10 18 | “Transformer (base model) 27.3 38.1 3 . 3 · 10 18” - E-S1-P8-12 | p.8, Transformer (big) 28.4 41.8 2 . 3 · 10 19 | “Transformer (big) 28.4 41.8 2 . 3 · 10 19” - E-S1-P8-13 | p.8, Transformer (big) 28.4 41.8 2 . 3 · 10 19 | “Residual Dropout We apply dropout [33] to the output of each sub-layer, before it is added to the sub-layer input and normalized.In addition, we apply dropout to the sums of the e…” - E-S1-P8-14 | p.8, Transformer (big) 28.4 41.8 2 . 3 · 10 19 | “Label Smoothing During training, we employed label smoothing of value ϵls=0.1 [36].This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU sco…” - E-S1-P8-15 | p.8, 6 Results | “6 Results” - E-S1-P8-16 | p.8, 6.1 Machine Translation | “6.1 Machine Translation” - E-S1-P8-17 | p.8, 6.1 Machine Translation | “On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles)…” - E-S1-P8-18 | p.8, 6.1 Machine Translation | “On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the…” - E-S1-P8-19 | p.8, 6.1 Machine Translation | “For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals.For the big models, we averaged the last 20 che…” - E-S1-P8-20 | p.8, 6.1 Machine Translation | “Table 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature.We estimate the number of floating point op…” - E-S1-P8-21 | p.8, 6.2 Model Variations | “6.2 Model Variations” - E-S1-P8-22 | p.8, 6.2 Model Variations | “To evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German transla…” - E-S1-P8-23 | p.8, 6.2 Model Variations | “5 We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.” - E-S1-P8-24 | p.8, 6.2 Model Variations | “8” - E-S1-P5-19 | p.5, 3.3 Position-wise Feed-Forward Networks | “3.3 Position-wise Feed-Forward Networks”",
+      "speaker_notes": "主结果。看表格最后一行：28.4 BLEU，比 ConvS2S 的集成模型高 2 个 BLEU 以上，但训练代价只有它的三分之一。基础模型 27.3 也已经超过所有已发表模型。注意英法方向表中是 41.8。",
       "notes_talk": "主结果。看表格最后一行：28.4 BLEU，比 ConvS2S 的集成模型高 2 个 BLEU 以上，但训练代价只有它的三分之一。基础模型 27.3 也已经超过所有已发表模型。注意英法方向表中是 41.8。",
       "notes_present": true,
       "source_anchor": "§6.1, p.8",
@@ -3475,7 +3338,6 @@
             "E-S1-P9-16",
             "E-S1-P9-17",
             "E-S1-P9-18",
-            "E-S1-P9-19",
             "E-S1-P8-21",
             "E-S1-P8-22",
             "E-S1-P8-23",
@@ -3483,7 +3345,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.062
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S07-C2",
@@ -3508,7 +3371,6 @@
             "E-S1-P9-16",
             "E-S1-P9-17",
             "E-S1-P9-18",
-            "E-S1-P9-19",
             "E-S1-P8-21",
             "E-S1-P8-22",
             "E-S1-P8-23",
@@ -3516,7 +3378,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S07-C3",
@@ -3540,12 +3403,12 @@
             "E-S1-P9-15",
             "E-S1-P9-16",
             "E-S1-P9-17",
-            "E-S1-P9-18",
-            "E-S1-P9-19"
+            "E-S1-P9-18"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S07-C4",
@@ -3569,12 +3432,12 @@
             "E-S1-P9-15",
             "E-S1-P9-16",
             "E-S1-P9-17",
-            "E-S1-P9-18",
-            "E-S1-P9-19"
+            "E-S1-P9-18"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.5
+          "lexical_overlap": 0.5,
+          "language_check": "same_language_lexical_overlap"
         }
       ],
       "evidence": [
@@ -3594,7 +3457,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "train PPL BLEU params steps (dev) (dev) × 10 6"
+          "quote": "N d model d ff h d k d v P drop ϵls train PPL BLEU params steps (dev) (dev) × 10 6"
         },
         {
           "id": "E-S1-P9-03",
@@ -3603,7 +3466,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "N d model d ff h d k d v P drop ϵls"
+          "quote": "base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65"
         },
         {
           "id": "E-S1-P9-04",
@@ -3612,7 +3475,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65"
+          "quote": "1 512 512 5.29 24.9 4 128 128 5.00 25.5 16 32 32 4.91 25.8 32 16 16 5.01 25.4"
         },
         {
           "id": "E-S1-P9-05",
@@ -3621,7 +3484,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "1 512 512 5.29 24.9 4 128 128 5.00 25.5 16 32 32 4.91 25.8 32 16 16 5.01 25.4"
+          "quote": "(A)"
         },
         {
           "id": "E-S1-P9-06",
@@ -3630,7 +3493,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "(A)"
+          "quote": "(B) 16 5.16 25.1 58 32 5.01 25.4 60"
         },
         {
           "id": "E-S1-P9-07",
@@ -3639,7 +3502,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "(B) 16 5.16 25.1 58 32 5.01 25.4 60"
+          "quote": "2 6.11 23.7 36 4 5.19 25.3 50 8 4.88 25.5 80 256 32 32 5.75 24.5 28 1024 128 128 4.66 26.0 168 1024 5.12 25.4 53 4096 4.75 26.2 90"
         },
         {
           "id": "E-S1-P9-08",
@@ -3648,7 +3511,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "2 6.11 23.7 36 4 5.19 25.3 50 8 4.88 25.5 80 256 32 32 5.75 24.5 28 1024 128 128 4.66 26.0 168 1024 5.12 25.4 53 4096 4.75 26.2 90"
+          "quote": "(C)"
         },
         {
           "id": "E-S1-P9-09",
@@ -3657,7 +3520,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "(C)"
+          "quote": "0.0 5.77 24.6 0.2 4.95 25.5 0.0 4.67 25.3 0.2 5.47 25.7 (E) positional embedding instead of sinusoids 4.92 25.7 big 6 1024 4096 16 0.3 300K 4.33 26.4 213"
         },
         {
           "id": "E-S1-P9-10",
@@ -3666,7 +3529,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "0.0 5.77 24.6 0.2 4.95 25.5 0.0 4.67 25.3 0.2 5.47 25.7 (E) positional embedding instead of sinusoids 4.92 25.7 big 6 1024 4096 16 0.3 300K 4.33 26.4 213"
+          "quote": "(D)"
         },
         {
           "id": "E-S1-P9-11",
@@ -3675,7 +3538,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "(D)"
+          "quote": "development set, newstest2013.We used beam search as described in the previous section, but no checkpoint averaging.We present these results in Table 3."
         },
         {
           "id": "E-S1-P9-12",
@@ -3684,7 +3547,7 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "development set, newstest2013.We used beam search as described in the previous section, but no checkpoint averaging.We present these results in Table 3."
+          "quote": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. While single-head attention is 0.9 BLEU worse than the best setting, quality also…"
         },
         {
           "id": "E-S1-P9-13",
@@ -3693,19 +3556,10 @@
           "page": 9,
           "section": "Front matter",
           "kind": "paragraph",
-          "quote": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. While single-head attention is 0.9 BLEU worse than the best setting, quality also…"
-        },
-        {
-          "id": "E-S1-P9-14",
-          "source_id": "S1",
-          "locator": "p.9",
-          "page": 9,
-          "section": "Front matter",
-          "kind": "paragraph",
           "quote": "In Table 3 rows (B), we observe that reducing the attention key size d k hurts model quality. This suggests that determining compatibility is not easy and that a more sophisticated compatibility function than dot product may be beneficial.We further observe i…"
         },
         {
-          "id": "E-S1-P9-15",
+          "id": "E-S1-P9-14",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -3714,7 +3568,7 @@
           "quote": "6.3 English Constituency Parsing"
         },
         {
-          "id": "E-S1-P9-16",
+          "id": "E-S1-P9-15",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -3723,7 +3577,7 @@
           "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing.This task presents specific challenges:the output is subject to strong structural constraints and is significantly longer than the input. Fur…"
         },
         {
-          "id": "E-S1-P9-17",
+          "id": "E-S1-P9-16",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -3732,7 +3586,7 @@
           "quote": "We trained a 4-layer transformer with d model = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences.We also trained it in a semi-supervised setting, using the larger high-confidence and BerkleyParser corpora f…"
         },
         {
-          "id": "E-S1-P9-18",
+          "id": "E-S1-P9-17",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -3741,7 +3595,7 @@
           "quote": "We performed only a small number of experiments to select the dropout, both attention and residual (section 5.4), learning rates and beam size on the Section 22 development set, all other parameters remained unchanged from the English-to-German base translati…"
         },
         {
-          "id": "E-S1-P9-19",
+          "id": "E-S1-P9-18",
           "source_id": "S1",
           "locator": "p.9, 6.3 English Constituency Parsing",
           "page": 9,
@@ -3794,7 +3648,7 @@
           "rows": null
         }
       ],
-      "speaker_notes": "消融实验回答两个问题：头数多少合适？键维度能不能缩小？看左半边：头数 1 个掉到 24.9，32 个也掉到 25.4，8 个最好。看右半边：键维度从 64 缩到 16 掉了 0.7 个点，说明容量不够不行。 —— 证据与定位 —— - E-S1-P9-01 | p.9 | “Table 3:Variations on the Transformer architecture.Unlisted values are identical to those of the base model.All metrics are on the English-to-German translation development set, n…” - E-S1-P9-02 | p.9 | “train PPL BLEU params steps (dev) (dev) × 10 6” - E-S1-P9-03 | p.9 | “N d model d ff h d k d v P drop ϵls” - E-S1-P9-04 | p.9 | “base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65” - E-S1-P9-05 | p.9 | “1 512 512 5.29 24.9 4 128 128 5.00 25.5 16 32 32 4.91 25.8 32 16 16 5.01 25.4” - E-S1-P9-06 | p.9 | “(A)” - E-S1-P9-07 | p.9 | “(B) 16 5.16 25.1 58 32 5.01 25.4 60” - E-S1-P9-08 | p.9 | “2 6.11 23.7 36 4 5.19 25.3 50 8 4.88 25.5 80 256 32 32 5.75 24.5 28 1024 128 128 4.66 26.0 168 1024 5.12 25.4 53 4096 4.75 26.2 90” - E-S1-P9-09 | p.9 | “(C)” - E-S1-P9-10 | p.9 | “0.0 5.77 24.6 0.2 4.95 25.5 0.0 4.67 25.3 0.2 5.47 25.7 (E) positional embedding instead of sinusoids 4.92 25.7 big 6 1024 4096 16 0.3 300K 4.33 26.4 213” - E-S1-P9-11 | p.9 | “(D)” - E-S1-P9-12 | p.9 | “development set, newstest2013.We used beam search as described in the previous section, but no checkpoint averaging.We present these results in Table 3.” - E-S1-P9-13 | p.9 | “In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. W…” - E-S1-P9-14 | p.9 | “In Table 3 rows (B), we observe that reducing the attention key size d k hurts model quality. This suggests that determining compatibility is not easy and that a more sophisticate…” - E-S1-P9-15 | p.9, 6.3 English Constituency Parsing | “6.3 English Constituency Parsing” - E-S1-P9-16 | p.9, 6.3 English Constituency Parsing | “To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing.This task presents specific challenges:the output is subject…” - E-S1-P9-17 | p.9, 6.3 English Constituency Parsing | “We trained a 4-layer transformer with d model = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences.We also trained it in a semi-…” - E-S1-P9-18 | p.9, 6.3 English Constituency Parsing | “We performed only a small number of experiments to select the dropout, both attention and residual (section 5.4), learning rates and beam size on the Section 22 development set, a…” - E-S1-P9-19 | p.9, 6.3 English Constituency Parsing | “9” - E-S1-P8-21 | p.8, 6.2 Model Variations | “6.2 Model Variations” - E-S1-P8-22 | p.8, 6.2 Model Variations | “To evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German transla…” - E-S1-P8-23 | p.8, 6.2 Model Variations | “5 We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.” - E-S1-P8-24 | p.8, 6.2 Model Variations | “8”",
+      "speaker_notes": "消融实验回答两个问题：头数多少合适？键维度能不能缩小？看左半边：头数 1 个掉到 24.9，32 个也掉到 25.4，8 个最好。看右半边：键维度从 64 缩到 16 掉了 0.7 个点，说明容量不够不行。",
       "notes_talk": "消融实验回答两个问题：头数多少合适？键维度能不能缩小？看左半边：头数 1 个掉到 24.9，32 个也掉到 25.4，8 个最好。看右半边：键维度从 64 缩到 16 掉了 0.7 个点，说明容量不够不行。",
       "notes_present": true,
       "source_anchor": "§6.2, p.9",
@@ -3831,16 +3685,17 @@
             "E-S1-P6-14",
             "E-S1-P6-15",
             "E-S1-P6-16",
+            "E-S1-P5-22",
             "E-S1-P5-23",
             "E-S1-P5-24",
-            "E-S1-P5-25",
             "E-S1-P7-15",
             "E-S1-P7-16",
             "E-S1-P7-17"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S08-C2",
@@ -3863,16 +3718,17 @@
             "E-S1-P6-14",
             "E-S1-P6-15",
             "E-S1-P6-16",
+            "E-S1-P5-22",
             "E-S1-P5-23",
             "E-S1-P5-24",
-            "E-S1-P5-25",
             "E-S1-P7-15",
             "E-S1-P7-16",
             "E-S1-P7-17"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S08-C3",
@@ -3897,8 +3753,9 @@
             "E-S1-P6-16"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S08-C4",
@@ -3924,7 +3781,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.5
+          "lexical_overlap": 0.5,
+          "language_check": "same_language_lexical_overlap"
         }
       ],
       "evidence": [
@@ -4073,7 +3931,7 @@
           "quote": "6"
         },
         {
-          "id": "E-S1-P5-23",
+          "id": "E-S1-P5-22",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -4082,7 +3940,7 @@
           "quote": "3.4 Embeddings and Softmax"
         },
         {
-          "id": "E-S1-P5-24",
+          "id": "E-S1-P5-23",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -4091,7 +3949,7 @@
           "quote": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension d model . We also use the usual learned linear transfor- mation and softmax function to convert the decoder output…"
         },
         {
-          "id": "E-S1-P5-25",
+          "id": "E-S1-P5-24",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -4135,7 +3993,7 @@
           "rows": null
         }
       ],
-      "speaker_notes": "解释为什么快：自注意力的顺序操作是常数级，所有位置同时算，适合硬件并行。代价是复杂度随序列长度平方增长，所以对超长序列不划算。这也是后续工作研究的方向。 —— 证据与定位 —— - E-S1-P6-01 | p.6 | “Table 1:Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types.n is the sequence length, d is the representation dimensio…” - E-S1-P6-02 | p.6 | “Layer Type Complexity per Layer Sequential Maximum Path Length Operations Self-Attention O ( n 2 · d ) O(1) O(1) Recurrent O ( n · d 2 ) O(n) O(n) Convolutional O ( k · n · d 2 )…” - E-S1-P6-03 | p.6, 3.5 Positional Encoding | “3.5 Positional Encoding” - E-S1-P6-04 | p.6, 3.5 Positional Encoding | “Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or a…” - E-S1-P6-05 | p.6, 3.5 Positional Encoding | “In this work, we use sine and cosine functions of different frequencies:” - E-S1-P6-06 | p.6, 3.5 Positional Encoding | “PE ( pos, 2 i ) = sin ( pos/ 10000 2 i/d model )” - E-S1-P6-07 | p.6, 3.5 Positional Encoding | “PE ( pos, 2 i +1) = cos ( pos/ 10000 2 i/d model )” - E-S1-P6-08 | p.6, 3.5 Positional Encoding | “where pos is the position and i is the dimension.That is, each dimension of the positional encoding corresponds to a sinusoid.The wavelengths form a geometric progression from 2π…” - E-S1-P6-09 | p.6, 3.5 Positional Encoding | “We also experimented with using learned positional embeddings [9] instead, and found that the two versions produced nearly identical results (see Table 3 row (E)). We chose the si…” - E-S1-P6-10 | p.6, 4 Why Self-Attention | “4 Why Self-Attention” - E-S1-P6-11 | p.6, 4 Why Self-Attention | “In this section we compare various aspects of self-attention layers to the recurrent and convolu- tional layers commonly used for mapping one variable-length sequence of symbol re…” - E-S1-P6-12 | p.6, 4 Why Self-Attention | “layer in a typical sequence transduction encoder or decoder.Motivating our use of self-attention we consider three desiderata.” - E-S1-P6-13 | p.6, 4 Why Self-Attention | “One is the total computational complexity per layer.Another is the amount of computation that can be parallelized, as measured by the minimum number of sequential operations requi…” - E-S1-P6-14 | p.6, 4 Why Self-Attention | “The third is the path length between long-range dependencies in the network.Learning long-range dependencies is a key challenge in many sequence transduction tasks.One key factor…” - E-S1-P6-15 | p.6, 4 Why Self-Attention | “As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O ( n ) sequentia…” - E-S1-P6-16 | p.6, 4 Why Self-Attention | “6” - E-S1-P5-23 | p.5, 3.4 Embeddings and Softmax | “3.4 Embeddings and Softmax” - E-S1-P5-24 | p.5, 3.4 Embeddings and Softmax | “Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension d model . We also use the usual le…” - E-S1-P5-25 | p.5, 3.4 Embeddings and Softmax | “5” - E-S1-P7-15 | p.7, 5.4 Regularization | “5.4 Regularization” - E-S1-P7-16 | p.7, 5.4 Regularization | “We employ three types of regularization during training:” - E-S1-P7-17 | p.7, 5.4 Regularization | “7”",
+      "speaker_notes": "解释为什么快：自注意力的顺序操作是常数级，所有位置同时算，适合硬件并行。代价是复杂度随序列长度平方增长，所以对超长序列不划算。这也是后续工作研究的方向。",
       "notes_talk": "解释为什么快：自注意力的顺序操作是常数级，所有位置同时算，适合硬件并行。代价是复杂度随序列长度平方增长，所以对超长序列不划算。这也是后续工作研究的方向。",
       "notes_present": true,
       "source_anchor": "§4, p.6",
@@ -4176,9 +4034,9 @@
             "E-S1-P6-14",
             "E-S1-P6-15",
             "E-S1-P6-16",
+            "E-S1-P5-22",
             "E-S1-P5-23",
             "E-S1-P5-24",
-            "E-S1-P5-25",
             "E-S1-P7-15",
             "E-S1-P7-16",
             "E-S1-P7-17",
@@ -4206,7 +4064,8 @@
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S09-C2",
@@ -4229,16 +4088,17 @@
             "E-S1-P6-14",
             "E-S1-P6-15",
             "E-S1-P6-16",
+            "E-S1-P5-22",
             "E-S1-P5-23",
             "E-S1-P5-24",
-            "E-S1-P5-25",
             "E-S1-P7-15",
             "E-S1-P7-16",
             "E-S1-P7-17"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S09-C3",
@@ -4263,8 +4123,9 @@
             "E-S1-P6-16"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S09-C4",
@@ -4294,8 +4155,9 @@
             "E-S1-P10-21"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         }
       ],
       "evidence": [
@@ -4444,7 +4306,7 @@
           "quote": "6"
         },
         {
-          "id": "E-S1-P5-23",
+          "id": "E-S1-P5-22",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -4453,7 +4315,7 @@
           "quote": "3.4 Embeddings and Softmax"
         },
         {
-          "id": "E-S1-P5-24",
+          "id": "E-S1-P5-23",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -4462,7 +4324,7 @@
           "quote": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension d model . We also use the usual learned linear transfor- mation and softmax function to convert the decoder output…"
         },
         {
-          "id": "E-S1-P5-25",
+          "id": "E-S1-P5-24",
           "source_id": "S1",
           "locator": "p.5, 3.4 Embeddings and Softmax",
           "page": 5,
@@ -4689,7 +4551,7 @@
       ],
       "figures": [],
       "tables": [],
-      "speaker_notes": "诚实地讲局限：第一，平方复杂度；第二，位置编码是手工设计的，当时没有对比学习式编码的结论；第三，只在两个任务上验证过。 —— 证据与定位 —— - E-S1-P6-01 | p.6 | “Table 1:Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types.n is the sequence length, d is the representation dimensio…” - E-S1-P6-02 | p.6 | “Layer Type Complexity per Layer Sequential Maximum Path Length Operations Self-Attention O ( n 2 · d ) O(1) O(1) Recurrent O ( n · d 2 ) O(n) O(n) Convolutional O ( k · n · d 2 )…” - E-S1-P6-03 | p.6, 3.5 Positional Encoding | “3.5 Positional Encoding” - E-S1-P6-04 | p.6, 3.5 Positional Encoding | “Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or a…” - E-S1-P6-05 | p.6, 3.5 Positional Encoding | “In this work, we use sine and cosine functions of different frequencies:” - E-S1-P6-06 | p.6, 3.5 Positional Encoding | “PE ( pos, 2 i ) = sin ( pos/ 10000 2 i/d model )” - E-S1-P6-07 | p.6, 3.5 Positional Encoding | “PE ( pos, 2 i +1) = cos ( pos/ 10000 2 i/d model )” - E-S1-P6-08 | p.6, 3.5 Positional Encoding | “where pos is the position and i is the dimension.That is, each dimension of the positional encoding corresponds to a sinusoid.The wavelengths form a geometric progression from 2π…” - E-S1-P6-09 | p.6, 3.5 Positional Encoding | “We also experimented with using learned positional embeddings [9] instead, and found that the two versions produced nearly identical results (see Table 3 row (E)). We chose the si…” - E-S1-P6-10 | p.6, 4 Why Self-Attention | “4 Why Self-Attention” - E-S1-P6-11 | p.6, 4 Why Self-Attention | “In this section we compare various aspects of self-attention layers to the recurrent and convolu- tional layers commonly used for mapping one variable-length sequence of symbol re…” - E-S1-P6-12 | p.6, 4 Why Self-Attention | “layer in a typical sequence transduction encoder or decoder.Motivating our use of self-attention we consider three desiderata.” - E-S1-P6-13 | p.6, 4 Why Self-Attention | “One is the total computational complexity per layer.Another is the amount of computation that can be parallelized, as measured by the minimum number of sequential operations requi…” - E-S1-P6-14 | p.6, 4 Why Self-Attention | “The third is the path length between long-range dependencies in the network.Learning long-range dependencies is a key challenge in many sequence transduction tasks.One key factor…” - E-S1-P6-15 | p.6, 4 Why Self-Attention | “As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O ( n ) sequentia…” - E-S1-P6-16 | p.6, 4 Why Self-Attention | “6” - E-S1-P5-23 | p.5, 3.4 Embeddings and Softmax | “3.4 Embeddings and Softmax” - E-S1-P5-24 | p.5, 3.4 Embeddings and Softmax | “Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension d model . We also use the usual le…” - E-S1-P5-25 | p.5, 3.4 Embeddings and Softmax | “5” - E-S1-P7-15 | p.7, 5.4 Regularization | “5.4 Regularization” - E-S1-P7-16 | p.7, 5.4 Regularization | “We employ three types of regularization during training:” - E-S1-P7-17 | p.7, 5.4 Regularization | “7” - E-S1-P10-01 | p.10 | “Table 4:The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)” - E-S1-P10-02 | p.10 | “Parser Training WSJ 23 F1 Vinyals & Kaiser el al.(2014) [37] WSJ only, discriminative 88.3 Petrov et al.(2006) [29] WSJ only, discriminative 90.4 Zhu et al.(2013) [40] WSJ only, d…” - E-S1-P10-03 | p.10 | “increased the maximum output length to input length + 300.We used a beam size of 21 and α = 0.3 for both WSJ only and the semi-supervised setting.” - E-S1-P10-04 | p.10 | “Our results in Table 4 show that despite the lack of task-specific tuning our model performs sur- prisingly well, yielding better results than all previously reported models with…” - E-S1-P10-05 | p.10 | “In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley- Parser [29] even when training only on the WSJ training set of 40K sentences.” - E-S1-P10-06 | p.10, 7 Conclusion | “7 Conclusion” - E-S1-P10-07 | p.10, 7 Conclusion | “In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder…” - E-S1-P10-08 | p.10, 7 Conclusion | “For translation tasks,the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT…” - E-S1-P10-09 | p.10, 7 Conclusion | “We are excited about the future of attention-based models and plan to apply them to other tasks.We plan to extend the Transformer to problems involving input and output modalities…” - E-S1-P10-10 | p.10, 7 Conclusion | “The code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.” - E-S1-P10-11 | p.10, 7 Conclusion | “Acknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.” - E-S1-P10-12 | p.10, References | “References” - E-S1-P10-13 | p.10, References | “[1]Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton.Layer normalization.arXiv preprint” - E-S1-P10-14 | p.10, References | “arXiv:1607.06450, 2016.” - E-S1-P10-15 | p.10, References | “[2]Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio.Neural machine translation by jointly” - E-S1-P10-16 | p.10, References | “learning to align and translate.CoRR, abs/1409.0473, 2014.” - E-S1-P10-17 | p.10, References | “[3]Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le.Massive exploration of neural” - E-S1-P10-18 | p.10, References | “machine translation architectures.CoRR, abs/1703.03906, 2017.” - E-S1-P10-19 | p.10, References | “[4]Jianpeng Cheng, Li Dong, and Mirella Lapata.Long short-term memory-networks for machine” - E-S1-P10-20 | p.10, References | “reading.arXiv preprint arXiv:1601.06733, 2016.” - E-S1-P10-21 | p.10, References | “10”",
+      "speaker_notes": "诚实地讲局限：第一，平方复杂度；第二，位置编码是手工设计的，当时没有对比学习式编码的结论；第三，只在两个任务上验证过。",
       "notes_talk": "诚实地讲局限：第一，平方复杂度；第二，位置编码是手工设计的，当时没有对比学习式编码的结论；第三，只在两个任务上验证过。",
       "notes_present": true,
       "source_anchor": "p.6",
@@ -4775,13 +4637,12 @@
             "E-S1-P4-14",
             "E-S1-P4-15",
             "E-S1-P4-16",
-            "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19"
+            "E-S1-P4-17"
           ],
           "cited": true,
           "verification": "evidence_cited",
-          "lexical_overlap": 0.0
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S10-C2",
@@ -4814,8 +4675,9 @@
             "E-S1-P8-24"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.083
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S10-C3",
@@ -4845,8 +4707,9 @@
             "E-S1-P10-21"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.04
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S10-C4",
@@ -4869,13 +4732,12 @@
             "E-S1-P4-14",
             "E-S1-P4-15",
             "E-S1-P4-16",
-            "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19"
+            "E-S1-P4-17"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         },
         {
           "claim_id": "S10-C5",
@@ -4943,13 +4805,12 @@
             "E-S1-P4-14",
             "E-S1-P4-15",
             "E-S1-P4-16",
-            "E-S1-P4-17",
-            "E-S1-P4-18",
-            "E-S1-P4-19"
+            "E-S1-P4-17"
           ],
           "cited": true,
-          "verification": "cited_low_overlap",
-          "lexical_overlap": 0.0
+          "verification": "evidence_cited",
+          "lexical_overlap": null,
+          "language_check": "cross_language_not_scored"
         }
       ],
       "evidence": [
@@ -5455,7 +5316,7 @@
           "page": 4,
           "section": "3.2.1 Scaled Dot-Product Attention",
           "kind": "paragraph",
-          "quote": "The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention.Dot-product attention is identical to our algorithm, except for the scaling factor of 1 √ d k"
+          "quote": "The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention.Dot-product attention is identical to our algorithm, except for the scaling factor of 1 √ d k . Additive attention computes the compatibili…"
         },
         {
           "id": "E-S1-P4-12",
@@ -5464,28 +5325,10 @@
           "page": 4,
           "section": "3.2.1 Scaled Dot-Product Attention",
           "kind": "paragraph",
-          "quote": ".Additive attention computes the compatibility function using a feed-forward network with a single hidden layer.While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be imp…"
-        },
-        {
-          "id": "E-S1-P4-13",
-          "source_id": "S1",
-          "locator": "p.4, 3.2.1 Scaled Dot-Product Attention",
-          "page": 4,
-          "section": "3.2.1 Scaled Dot-Product Attention",
-          "kind": "paragraph",
           "quote": "While for small values of d k the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of d k [ 3 ]. We suspect that for large values of d k , the dot products grow large in magnitude, pushin…"
         },
         {
-          "id": "E-S1-P4-14",
-          "source_id": "S1",
-          "locator": "p.4, 3.2.1 Scaled Dot-Product Attention",
-          "page": 4,
-          "section": "3.2.1 Scaled Dot-Product Attention",
-          "kind": "paragraph",
-          "quote": "."
-        },
-        {
-          "id": "E-S1-P4-15",
+          "id": "E-S1-P4-13",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -5494,7 +5337,7 @@
           "quote": "3.2.2 Multi-Head Attention"
         },
         {
-          "id": "E-S1-P4-16",
+          "id": "E-S1-P4-14",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -5503,7 +5346,7 @@
           "quote": "Instead of performing a single attention function with d model -dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to d k , d k and d v dimensions, r…"
         },
         {
-          "id": "E-S1-P4-17",
+          "id": "E-S1-P4-15",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -5512,7 +5355,7 @@
           "quote": "4 To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1 . Then their dot product, q · k = P d k"
         },
         {
-          "id": "E-S1-P4-18",
+          "id": "E-S1-P4-16",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -5521,7 +5364,7 @@
           "quote": "i =1 q i k i , has mean 0 and variance d k ."
         },
         {
-          "id": "E-S1-P4-19",
+          "id": "E-S1-P4-17",
           "source_id": "S1",
           "locator": "p.4, 3.2.2 Multi-Head Attention",
           "page": 4,
@@ -5532,7 +5375,7 @@
       ],
       "figures": [],
       "tables": [],
-      "speaker_notes": "回到开头的问题：不用循环行不行？行。三个要点：效果更好、更便宜、可迁移。最后指出论文自己提的方向——多模态和长序列，这正是后来几年的研究主线。谢谢大家。 —— 证据与定位 —— - E-S1-P10-01 | p.10 | “Table 4:The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)” - E-S1-P10-02 | p.10 | “Parser Training WSJ 23 F1 Vinyals & Kaiser el al.(2014) [37] WSJ only, discriminative 88.3 Petrov et al.(2006) [29] WSJ only, discriminative 90.4 Zhu et al.(2013) [40] WSJ only, d…” - E-S1-P10-03 | p.10 | “increased the maximum output length to input length + 300.We used a beam size of 21 and α = 0.3 for both WSJ only and the semi-supervised setting.” - E-S1-P10-04 | p.10 | “Our results in Table 4 show that despite the lack of task-specific tuning our model performs sur- prisingly well, yielding better results than all previously reported models with…” - E-S1-P10-05 | p.10 | “In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley- Parser [29] even when training only on the WSJ training set of 40K sentences.” - E-S1-P10-06 | p.10, 7 Conclusion | “7 Conclusion” - E-S1-P10-07 | p.10, 7 Conclusion | “In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder…” - E-S1-P10-08 | p.10, 7 Conclusion | “For translation tasks,the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT…” - E-S1-P10-09 | p.10, 7 Conclusion | “We are excited about the future of attention-based models and plan to apply them to other tasks.We plan to extend the Transformer to problems involving input and output modalities…” - E-S1-P10-10 | p.10, 7 Conclusion | “The code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.” - E-S1-P10-11 | p.10, 7 Conclusion | “Acknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.” - E-S1-P10-12 | p.10, References | “References” - E-S1-P10-13 | p.10, References | “[1]Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton.Layer normalization.arXiv preprint” - E-S1-P10-14 | p.10, References | “arXiv:1607.06450, 2016.” - E-S1-P10-15 | p.10, References | “[2]Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio.Neural machine translation by jointly” - E-S1-P10-16 | p.10, References | “learning to align and translate.CoRR, abs/1409.0473, 2014.” - E-S1-P10-17 | p.10, References | “[3]Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le.Massive exploration of neural” - E-S1-P10-18 | p.10, References | “machine translation architectures.CoRR, abs/1703.03906, 2017.” - E-S1-P10-19 | p.10, References | “[4]Jianpeng Cheng, Li Dong, and Mirella Lapata.Long short-term memory-networks for machine” - E-S1-P10-20 | p.10, References | “reading.arXiv preprint arXiv:1601.06733, 2016.” - E-S1-P10-21 | p.10, References | “10” - E-S1-P8-01 | p.8 | “Table 2:The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the tr…” - E-S1-P8-02 | p.8 | “BLEU Training Cost (FLOPs)” - E-S1-P8-03 | p.8 | “Model” - E-S1-P8-04 | p.8 | “EN-DE EN-FR EN-DE EN-FR ByteNet [18] 23.75 Deep-Att + PosUnk [39] 39.2 1 . 0 · 10 20” - E-S1-P8-05 | p.8 | “GNMT + RL [38] 24.6 39.92 2 . 3 · 10 19 1 . 4 · 10 20” - E-S1-P8-06 | p.8 | “ConvS2S [9] 25.16 40.46 9 . 6 · 10 18 1 . 5 · 10 20” - E-S1-P8-07 | p.8 | “MoE [32] 26.03 40.56 2 . 0 · 10 19 1 . 2 · 10 20” - E-S1-P8-08 | p.8 | “Deep-Att + PosUnk Ensemble [39] 40.4 8 . 0 · 10 20” - E-S1-P8-09 | p.8 | “GNMT + RL Ensemble [38] 26.30 41.16 1 . 8 · 10 20 1 . 1 · 10 21” - E-S1-P8-10 | p.8, ConvS2S Ensemble [9] 26.36 41.29 7 . 7 · 10 19 1 . 2 · 10 21 | “ConvS2S Ensemble [9] 26.36 41.29 7 . 7 · 10 19 1 . 2 · 10 21” - E-S1-P8-11 | p.8, Transformer (base model) 27.3 38.1 3 . 3 · 10 18 | “Transformer (base model) 27.3 38.1 3 . 3 · 10 18” - E-S1-P8-12 | p.8, Transformer (big) 28.4 41.8 2 . 3 · 10 19 | “Transformer (big) 28.4 41.8 2 . 3 · 10 19” - E-S1-P8-13 | p.8, Transformer (big) 28.4 41.8 2 . 3 · 10 19 | “Residual Dropout We apply dropout [33] to the output of each sub-layer, before it is added to the sub-layer input and normalized.In addition, we apply dropout to the sums of the e…” - E-S1-P8-14 | p.8, Transformer (big) 28.4 41.8 2 . 3 · 10 19 | “Label Smoothing During training, we employed label smoothing of value ϵls=0.1 [36].This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU sco…” - E-S1-P8-15 | p.8, 6 Results | “6 Results” - E-S1-P8-16 | p.8, 6.1 Machine Translation | “6.1 Machine Translation” - E-S1-P8-17 | p.8, 6.1 Machine Translation | “On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles)…” - E-S1-P8-18 | p.8, 6.1 Machine Translation | “On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the…” - E-S1-P8-19 | p.8, 6.1 Machine Translation | “For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals.For the big models, we averaged the last 20 che…” - E-S1-P8-20 | p.8, 6.1 Machine Translation | “Table 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature.We estimate the number of floating point op…” - E-S1-P8-21 | p.8, 6.2 Model Variations | “6.2 Model Variations” - E-S1-P8-22 | p.8, 6.2 Model Variations | “To evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German transla…” - E-S1-P8-23 | p.8, 6.2 Model Variations | “5 We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.” - E-S1-P8-24 | p.8, 6.2 Model Variations | “8” - E-S1-P4-01 | p.4 | “Scaled Dot-Product Attention” - E-S1-P4-02 | p.4 | “Multi-Head Attention” - E-S1-P4-03 | p.4 | “Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.” - E-S1-P4-04 | p.4 | “of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.” - E-S1-P4-05 | p.4, 3.2.1 Scaled Dot-Product Attention | “3.2.1 Scaled Dot-Product Attention” - E-S1-P4-06 | p.4, 3.2.1 Scaled Dot-Product Attention | “We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2).The input consists of queries and keys of dimension d k , and values of dimension d v . We compute the d…” - E-S1-P4-07 | p.4, 3.2.1 Scaled Dot-Product Attention | “In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q . The keys and values are also packed together into matrices K a…” - E-S1-P4-08 | p.4, 3.2.1 Scaled Dot-Product Attention | “Attention( Q, K, V ) = softmax( QK T” - E-S1-P4-09 | p.4, 3.2.1 Scaled Dot-Product Attention | “√ d k” - E-S1-P4-10 | p.4, 3.2.1 Scaled Dot-Product Attention | “)V (1)” - E-S1-P4-11 | p.4, 3.2.1 Scaled Dot-Product Attention | “The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention.Dot-product attention is identical to our algorithm, except…” - E-S1-P4-12 | p.4, 3.2.1 Scaled Dot-Product Attention | “.Additive attention computes the compatibility function using a feed-forward network with a single hidden layer.While the two are similar in theoretical complexity, dot-product at…” - E-S1-P4-13 | p.4, 3.2.1 Scaled Dot-Product Attention | “While for small values of d k the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of d k [ 3 ]. We suspect…” - E-S1-P4-14 | p.4, 3.2.1 Scaled Dot-Product Attention | “.” - E-S1-P4-15 | p.4, 3.2.2 Multi-Head Attention | “3.2.2 Multi-Head Attention” - E-S1-P4-16 | p.4, 3.2.2 Multi-Head Attention | “Instead of performing a single attention function with d model -dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h tim…” - E-S1-P4-17 | p.4, 3.2.2 Multi-Head Attention | “4 To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1 . Then their dot product, q · k =…” - E-S1-P4-18 | p.4, 3.2.2 Multi-Head Attention | “i =1 q i k i , has mean 0 and variance d k .” - E-S1-P4-19 | p.4, 3.2.2 Multi-Head Attention | “4”",
+      "speaker_notes": "回到开头的问题：不用循环行不行？行。三个要点：效果更好、更便宜、可迁移。最后指出论文自己提的方向——多模态和长序列，这正是后来几年的研究主线。谢谢大家。",
       "notes_talk": "回到开头的问题：不用循环行不行？行。三个要点：效果更好、更便宜、可迁移。最后指出论文自己提的方向——多模态和长序列，这正是后来几年的研究主线。谢谢大家。",
       "notes_present": true,
       "source_anchor": "§7, p.10",
@@ -5544,20 +5387,20 @@
   ],
   "compliance_checks": {
     "schema": "compliance/v1",
-    "generated_at": "2026-12-27T16:25:14+08:00",
+    "generated_at": "2026-12-27T23:45:36+08:00",
     "overall": "pass",
     "summary": {
       "pass": 22,
       "warn": 0,
       "fail": 0,
-      "skipped": 1
+      "skipped": 3
     },
     "checks": [
       {
         "id": "inputs_and_contract",
         "title": "Input contract interpreted from actual files",
         "status": "pass",
-        "detail": "mode=build (C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:mode); requested_slide_count=10 (C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:desired_slide_count); template=C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx; starting_deck=None",
+        "detail": "mode=build (D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:mode); requested_slide_count=10 (D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:desired_slide_count); template=D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\target-template.pptx; starting_deck=None",
         "open_questions": []
       },
       {
@@ -5567,6 +5410,15 @@
         "detail": "policy=exact; effective_plan_count=10; deck_slides=10",
         "expected": 10,
         "actual": 10
+      },
+      {
+        "id": "time_budget",
+        "title": "Per-slide speaking times fit the supplied presentation duration",
+        "status": "skipped",
+        "detail": "No total presentation duration was supplied; per-slide time is optional.",
+        "untimed_slides": [
+          1
+        ]
       },
       {
         "id": "narrative_roles",
@@ -5587,13 +5439,61 @@
         ]
       },
       {
+        "id": "story_contract",
+        "title": "Optional story contract is complete and its key exhibits are on slides",
+        "status": "skipped",
+        "detail": "No story object supplied; existing decks remain valid.",
+        "actual": {
+          "provided": false,
+          "missing_fields": [],
+          "key_evidence_missing": [],
+          "role_issues": []
+        }
+      },
+      {
         "id": "plan_validation",
         "title": "Slide plan passes structural validation",
         "status": "pass",
         "detail": "",
-        "actual": "0 errors / 0 warnings",
+        "actual": "0 errors / 7 warnings",
         "errors": [],
-        "warnings": []
+        "warnings": [
+          {
+            "code": "plan.claim_cjk_concision",
+            "message": "Chinese-dominant key/claim is 47 characters (target ≤ 40); move supporting detail into speaker notes.",
+            "slide": 3
+          },
+          {
+            "code": "plan.title_cjk_concision",
+            "message": "Chinese-dominant title is 38 characters (target ≤ 28); shorten at a clause boundary to avoid one-character orphan lines.",
+            "slide": 4
+          },
+          {
+            "code": "plan.title_cjk_concision",
+            "message": "Chinese-dominant title is 36 characters (target ≤ 28); shorten at a clause boundary to avoid one-character orphan lines.",
+            "slide": 5
+          },
+          {
+            "code": "plan.claim_cjk_concision",
+            "message": "Chinese-dominant key/claim is 55 characters (target ≤ 40); move supporting detail into speaker notes.",
+            "slide": 5
+          },
+          {
+            "code": "plan.title_cjk_concision",
+            "message": "Chinese-dominant title is 35 characters (target ≤ 28); shorten at a clause boundary to avoid one-character orphan lines.",
+            "slide": 6
+          },
+          {
+            "code": "plan.claim_cjk_concision",
+            "message": "Chinese-dominant key/claim is 51 characters (target ≤ 40); move supporting detail into speaker notes.",
+            "slide": 6
+          },
+          {
+            "code": "plan.title_cjk_concision",
+            "message": "Chinese-dominant title is 30 characters (target ≤ 28); shorten at a clause boundary to avoid one-character orphan lines.",
+            "slide": 8
+          }
+        ]
       },
       {
         "id": "content_map_completeness",
@@ -5608,11 +5508,11 @@
         "id": "evidence_integrity",
         "title": "All cited evidence ids exist; every new content slide cites evidence",
         "status": "pass",
-        "detail": "362 evidence refs across 182 unique units",
+        "detail": "346 evidence refs across 173 unique units",
         "actual": {
           "unknown": 0,
           "slides_without_evidence": [],
-          "unique_evidence": 182
+          "unique_evidence": 173
         }
       },
       {
@@ -5628,10 +5528,10 @@
         "id": "template_inheritance",
         "title": "Deck keeps the template/starting-deck master, layouts, theme and slide size",
         "status": "pass",
-        "detail": "inherited from C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx (template); fingerprint_equal=True",
+        "detail": "inherited from D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\target-template.pptx (template); fingerprint_equal=True",
         "inheritance": {
           "reference": "template",
-          "reference_path": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx",
+          "reference_path": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\target-template.pptx",
           "reference_fingerprint": "05e738ff24e9a1db7b392860cad156222d2895f4cfdb7b66429fd415628f18b4",
           "final_fingerprint": "05e738ff24e9a1db7b392860cad156222d2895f4cfdb7b66429fd415628f18b4",
           "fingerprint_equal": true,
@@ -5674,15 +5574,15 @@
       },
       {
         "id": "speaker_notes",
-        "title": "Every slide has a talk track (≥10 chars before the evidence block) plus an evidence block on new slides",
+        "title": "Every slide has a non-empty talk track (≥10 chars); source extracts stay in claim_source_map",
         "status": "pass",
-        "detail": "missing/too short talk track: []; evidence blocks present on 10 slides (evidence text does not count towards the talk track)",
+        "detail": "missing/too short talk track: []; legacy evidence blocks remaining on 0 slides (evidence text does not count towards the talk track)",
         "expected": 10,
         "actual": 10
       },
       {
         "id": "figure_policy",
-        "title": "Figures come from real sources, keep aspect ratio (no crop) and carry captions",
+        "title": "Figures come from real sources, keep aspect ratio (no crop) and carry captions; blank rasters are rejected",
         "status": "pass",
         "detail": "all pictures uncropped with captions",
         "actual": {
@@ -5690,7 +5590,8 @@
             4
           ],
           "low_ppi": [],
-          "missing_captions": []
+          "missing_captions": [],
+          "blank_not_placed": []
         }
       },
       {
@@ -5798,11 +5699,11 @@
         "id": "version_and_change_records",
         "title": "Versions, page-level diff and change records exist and match the delivered PPTX",
         "status": "pass",
-        "detail": "current=v4; delivered_sha=8b1705307a06…; snapshot_sha=8b1705307a06…",
+        "detail": "current=v1; delivered_sha=43b4ed7fa375…; snapshot_sha=43b4ed7fa375…",
         "actual": {
-          "versions": 4,
-          "current": "v4",
-          "change_rounds": 4,
+          "versions": 1,
+          "current": "v1",
+          "change_rounds": 1,
           "current_hash_matches": true
         }
       },
@@ -5828,50 +5729,50 @@
       "code": "LAYOUT_WARNING",
       "severity": "warning",
       "message": "Figure FIG-S1-1 is rendered small (2.58x3.80 in); consider a dedicated slide.",
-      "effect": "Layout may be crowded on this slide.",
-      "mitigation": "Shorten text or split the slide, then rebuild.",
+      "effect": "Layout may be crowded or an exhibit unusable on this slide.",
+      "mitigation": "Shorten text, rebalance the exhibit and text, or split the slide, then rebuild.",
       "where": "slide 4"
     }
   ],
   "provenance": {
     "skill": {
       "name": "weekly-skill",
-      "version": "3.0.0",
-      "dir": "C:\\Users\\14277\\.zcode\\workspace\\default\\weekly-skill-v3\\weekly-skill"
+      "version": "3.3.1",
+      "dir": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\02-submission-package\\weekly-skill"
     },
-    "generated_by": "academic-slides skill pipeline (slideskill.py)",
+    "generated_by": "academic-slides skill pipeline (scripts/ppt.py)",
     "mode": "build",
-    "mode_source": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:mode",
+    "mode_source": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:mode",
     "language": "zh",
     "audience": "组会",
     "inputs": {
-      "input_dir": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real",
+      "input_dir": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real",
       "case_json": {
-        "path": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\case.json",
+        "path": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\case.json",
         "exists": true,
         "bytes": 247,
         "sha256": "fd4704fcf0e1c428dbd709542bc8daa4a1f122ddc17b2de1e635eef2b3f879f4"
       },
       "material_json": {
-        "path": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\material.json",
+        "path": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\material.json",
         "exists": true,
         "bytes": 307,
         "sha256": "6c405e4a72e7f09aa8ef40fe4161f1c944473caa61426536e0e040a5a888d705"
       },
       "workorder_json": {
-        "path": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json",
+        "path": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json",
         "exists": true,
         "bytes": 619,
         "sha256": "4cef5f7f6319fb6b2f87f3e7c90c1aaf7aefba2294d59a2b3d97324db348ff3f"
       },
       "task_md": {
-        "path": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\task.md",
+        "path": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\task.md",
         "exists": true,
         "bytes": 206,
         "sha256": "44860ee998ad254c484ff4f283ae670954b9acf569807fcde04dd91d46d29e53"
       },
       "resources_yaml": null,
-      "template": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx",
+      "template": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\target-template.pptx",
       "starting_deck": null,
       "sources": [
         {
@@ -5891,7 +5792,7 @@
     }
   },
   "plan": {
-    "path": "out_real\\plan.json",
+    "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\plan.json",
     "slide_roles": [
       "cover",
       "background",
@@ -5908,6 +5809,11 @@
     "delivered_slide_count": 10,
     "slide_count_policy": "exact",
     "slide_count_matches_workorder": true,
+    "time_budget_sec": null,
+    "allocated_time_sec": 520,
+    "untimed_slides": [
+      1
+    ],
     "change_requests": [
       {
         "instruction_id": 1,
@@ -5930,151 +5836,61 @@
     ]
   },
   "claim_source_map": {
-    "path": "out_real\\claim_source_map.json",
+    "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\claim_source_map.json",
     "entries": 48,
     "with_evidence": 48,
     "cited": 48,
-    "cited_low_overlap": 23,
+    "cited_low_overlap": 0,
+    "cross_language_not_scored": 42,
     "untouched_not_reverified": 0,
     "note": "cited = evidence id attached + supporting quote sentence; semantic entailment is not checked, see lexical_overlap and human_review.low_overlap_claims."
   },
   "time_record": {
-    "path": "out_real\\time_record.json",
-    "started_at": "2026-12-27T16:16:12+08:00",
-    "finished_at": "2026-12-27T16:25:14+08:00",
-    "total_stage_duration_s": 22.5,
+    "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\time_record.json",
+    "started_at": "2026-12-27T23:45:19+08:00",
+    "finished_at": "2026-12-27T23:45:36+08:00",
+    "total_stage_duration_s": 15.37,
     "stages": [
       {
         "stage": "inspect",
-        "started_at": "2026-12-27T16:16:12+08:00",
-        "ended_at": "2026-12-27T16:16:12+08:00",
-        "duration_s": 0.146,
+        "started_at": "2026-12-27T23:45:19+08:00",
+        "ended_at": "2026-12-27T23:45:19+08:00",
+        "duration_s": 0.262,
         "ok": true
       },
       {
         "stage": "prepare",
-        "started_at": "2026-12-27T16:16:12+08:00",
-        "ended_at": "2026-12-27T16:16:14+08:00",
-        "duration_s": 1.255,
-        "ok": true
-      },
-      {
-        "stage": "inspect",
-        "started_at": "2026-12-27T16:17:34+08:00",
-        "ended_at": "2026-12-27T16:17:34+08:00",
-        "duration_s": 0.123,
-        "ok": true
-      },
-      {
-        "stage": "prepare",
-        "started_at": "2026-12-27T16:17:34+08:00",
-        "ended_at": "2026-12-27T16:17:35+08:00",
-        "duration_s": 1.244,
+        "started_at": "2026-12-27T23:45:19+08:00",
+        "ended_at": "2026-12-27T23:45:21+08:00",
+        "duration_s": 1.772,
         "ok": true
       },
       {
         "stage": "build",
-        "started_at": "2026-12-27T16:17:36+08:00",
-        "ended_at": "2026-12-27T16:17:36+08:00",
-        "duration_s": 0.333,
+        "started_at": "2026-12-27T23:45:21+08:00",
+        "ended_at": "2026-12-27T23:45:22+08:00",
+        "duration_s": 0.922,
         "ok": true
       },
       {
         "stage": "export",
-        "started_at": "2026-12-27T16:17:36+08:00",
-        "ended_at": "2026-12-27T16:17:42+08:00",
-        "duration_s": 5.553,
-        "ok": true
-      },
-      {
-        "stage": "finalize",
-        "started_at": "2026-12-27T16:17:42+08:00",
-        "ended_at": "2026-12-27T16:17:42+08:00",
-        "duration_s": 0.388,
-        "ok": true
-      },
-      {
-        "stage": "build",
-        "started_at": "2026-12-27T16:19:37+08:00",
-        "ended_at": "2026-12-27T16:19:37+08:00",
-        "duration_s": 0.364,
-        "ok": true
-      },
-      {
-        "stage": "export",
-        "started_at": "2026-12-27T16:19:37+08:00",
-        "ended_at": "2026-12-27T16:19:41+08:00",
-        "duration_s": 3.465,
-        "ok": true
-      },
-      {
-        "stage": "finalize",
-        "started_at": "2026-12-27T16:19:41+08:00",
-        "ended_at": "2026-12-27T16:19:41+08:00",
-        "duration_s": 0.309,
-        "ok": true
-      },
-      {
-        "stage": "build",
-        "started_at": "2026-12-27T16:19:54+08:00",
-        "ended_at": "2026-12-27T16:19:54+08:00",
-        "duration_s": 0.339,
-        "ok": true
-      },
-      {
-        "stage": "export",
-        "started_at": "2026-12-27T16:19:54+08:00",
-        "ended_at": "2026-12-27T16:19:57+08:00",
-        "duration_s": 3.39,
-        "ok": true
-      },
-      {
-        "stage": "finalize",
-        "started_at": "2026-12-27T16:19:57+08:00",
-        "ended_at": "2026-12-27T16:19:58+08:00",
-        "duration_s": 0.364,
-        "ok": true
-      },
-      {
-        "stage": "inspect",
-        "started_at": "2026-12-27T16:25:08+08:00",
-        "ended_at": "2026-12-27T16:25:08+08:00",
-        "duration_s": 0.111,
-        "ok": true
-      },
-      {
-        "stage": "prepare",
-        "started_at": "2026-12-27T16:25:08+08:00",
-        "ended_at": "2026-12-27T16:25:09+08:00",
-        "duration_s": 1.251,
-        "ok": true
-      },
-      {
-        "stage": "build",
-        "started_at": "2026-12-27T16:25:10+08:00",
-        "ended_at": "2026-12-27T16:25:10+08:00",
-        "duration_s": 0.392,
-        "ok": true
-      },
-      {
-        "stage": "export",
-        "started_at": "2026-12-27T16:25:10+08:00",
-        "ended_at": "2026-12-27T16:25:14+08:00",
-        "duration_s": 3.469,
+        "started_at": "2026-12-27T23:45:23+08:00",
+        "ended_at": "2026-12-27T23:45:35+08:00",
+        "duration_s": 12.414,
         "ok": true
       }
     ]
   },
   "change_records": {
-    "path": "out_real\\change_records.json",
-    "rounds": 4,
+    "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\change_records.json",
+    "rounds": 1,
     "current_round": {
-      "round": 4,
-      "version": "v4",
-      "timestamp": "2026-12-27T16:25:10+08:00",
+      "round": 1,
+      "version": "v1",
+      "timestamp": "2026-12-27T23:45:22+08:00",
       "action": "build",
-      "trigger": "v4",
-      "reason": "deps check",
+      "trigger": "reg",
+      "reason": "regression",
       "instructions": [
         {
           "instruction_id": 1,
@@ -6254,36 +6070,44 @@
       ],
       "author_change_records": [],
       "diff_summary": {
-        "slides_before": 10,
+        "slides_before": 0,
         "slides_after": 10,
-        "unchanged": 10,
+        "unchanged": 0,
         "modified": 0,
-        "added": 0,
+        "added": 10,
         "removed": 0,
         "moved": 0
       },
-      "changed_slides": [],
-      "diff_ref": "diff_v3_to_v4.json",
-      "versions_available": [
-        "v1",
-        "v2",
-        "v3",
-        "v4"
+      "changed_slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
-      "rollback_command": "python3 C:/Users/14277/.zcode/workspace/default/weekly-skill-v3/weekly-skill/scripts/ppt.py rollback --version v3"
+      "diff_ref": "diff_baseline_to_v1.json",
+      "versions_available": [
+        "v1"
+      ],
+      "rollback_command": "python3 D:/AgentData/玻尔科学空间/玻尔大赛ppt技能/02-submission-package/weekly-skill/scripts/ppt.py rollback --version v1"
     }
   },
   "versions": {
-    "path": "out_real\\versions.json",
-    "current": "v4",
+    "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\versions.json",
+    "current": "v1",
     "items": [
       {
         "version": "v1",
-        "created_at": "2026-12-27T16:17:36+08:00",
-        "label": "v1",
-        "reason": "real paper zh",
+        "created_at": "2026-12-27T23:45:22+08:00",
+        "label": "reg",
+        "reason": "regression",
         "pptx": "versions/v1_presentation.pptx",
-        "sha256": "51c1933d9b1fec8953d7ba93603e6da35d739c6b1b90102acc05f8d5b9dc3ff6",
+        "sha256": "43b4ed7fa3750799255490e32cccf10ca6b41a2f31499faeaffd7dffe869fa88",
         "slide_count": 10,
         "changed_slides": [
           1,
@@ -6297,36 +6121,6 @@
           9,
           10
         ]
-      },
-      {
-        "version": "v2",
-        "created_at": "2026-12-27T16:19:37+08:00",
-        "label": "v2",
-        "reason": "loose number match",
-        "pptx": "versions/v2_presentation.pptx",
-        "sha256": "fe120296a0d3ec8418e02d172c466fda775c5bbd00328e98b4b1b9ed602b1571",
-        "slide_count": 10,
-        "changed_slides": []
-      },
-      {
-        "version": "v3",
-        "created_at": "2026-12-27T16:19:54+08:00",
-        "label": "v3",
-        "reason": "spaced only",
-        "pptx": "versions/v3_presentation.pptx",
-        "sha256": "71f0b237b21c361644ff55c62803913769e8638f91106f220f5ac46678638840",
-        "slide_count": 10,
-        "changed_slides": []
-      },
-      {
-        "version": "v4",
-        "created_at": "2026-12-27T16:25:10+08:00",
-        "label": "v4",
-        "reason": "deps check",
-        "pptx": "versions/v4_presentation.pptx",
-        "sha256": "8b1705307a0609a7e923e1fcea77993c1ddf0b9caa5c98fe85405de5127a1bc9",
-        "slide_count": 10,
-        "changed_slides": []
       }
     ]
   },
@@ -6354,33 +6148,35 @@
       "table": 1
     },
     "bullets": 18,
-    "evidence_refs": 362,
-    "unique_evidence": 182,
+    "evidence_refs": 346,
+    "unique_evidence": 173,
     "figures_used": 1,
-    "tables_used": 0,
+    "tables_used": 3,
     "numeric_checked": 59,
     "numeric_matched": 52,
     "numeric_match_rate": 1.0,
     "claims_total": 48,
     "claims_cited": 48,
-    "claims_cited_low_overlap": 23,
+    "claims_cited_low_overlap": 0,
     "claims_untouched_not_reverified": 0,
     "notes_present": 10,
     "compliance": {
       "pass": 21,
       "warn": 0,
       "fail": 0,
-      "skipped": 1
+      "skipped": 3
     }
   },
   "workorder": {
     "interpreted": {
       "mode": "build",
-      "mode_source": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:mode",
+      "mode_source": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:mode",
       "requested_slide_count": 10,
-      "slide_count_source": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:desired_slide_count",
+      "slide_count_source": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:desired_slide_count",
       "language": "zh",
       "audience": "组会",
+      "time_budget_sec": null,
+      "time_budget_source": null,
       "locked_slides": [
         3
       ],
@@ -6393,7 +6189,7 @@
           "action": "replace",
           "target_text": null,
           "instruction": "方法页要讲清楚自注意力机制的 Query/Key/Value 和缩放点积",
-          "source": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:slide_instructions[0]",
+          "source": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:slide_instructions[0]",
           "raw": {
             "index": 4,
             "action": "replace",
@@ -6411,7 +6207,7 @@
           "action": "replace",
           "target_text": null,
           "instruction": "结果页必须给出 WMT 2014 英德翻译的 BLEU 28.4 并与基线对比",
-          "source": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:slide_instructions[1]",
+          "source": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:slide_instructions[1]",
           "raw": {
             "index": 6,
             "action": "replace",
@@ -6427,7 +6223,7 @@
           "action": "keep",
           "target_text": null,
           "instruction": "有一页展示表 3 的消融实验（头数、维度）",
-          "source": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:slide_instructions[2]",
+          "source": "D:\\AgentData\\玻尔科学空间\\玻尔大赛ppt技能\\05-regression\\cases_real\\artifacts\\slide-workorder.json:slide_instructions[2]",
           "raw": {
             "index": 7,
             "action": "keep",
@@ -6442,148 +6238,7 @@
   "human_review": {
     "unverified_slides": [],
     "unmatched_numbers": [],
-    "low_overlap_claims": [
-      {
-        "claim_id": "S01-C4",
-        "slide": 1,
-        "field": "meta_lines[1]",
-        "claim_text": "NeurIPS 2017 · 组会汇报",
-        "lexical_overlap": 0.167
-      },
-      {
-        "claim_id": "S02-C3",
-        "slide": 2,
-        "field": "bullets[0]",
-        "claim_text": "LSTM、GRU 等序列模型是当时翻译与语言建模的主流",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S02-C4",
-        "slide": 2,
-        "field": "bullets[1]",
-        "claim_text": "顺序依赖使训练无法在 token 维度并行，长序列代价高",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S02-C5",
-        "slide": 2,
-        "field": "bullets[2]",
-        "claim_text": "注意力机制已被用于 RNN 之外，但通常仍与循环网络耦合",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S03-C3",
-        "slide": 3,
-        "field": "bullets[0]",
-        "claim_text": "贡献一：提出第一个完全基于注意力的序列转换架构 Transformer",
-        "lexical_overlap": 0.045
-      },
-      {
-        "claim_id": "S03-C5",
-        "slide": 3,
-        "field": "bullets[2]",
-        "claim_text": "贡献三：泛化到英文成分句法解析，半监督设定达到 92.7",
-        "lexical_overlap": 0.048
-      },
-      {
-        "claim_id": "S04-C3",
-        "slide": 4,
-        "field": "bullets[0]",
-        "claim_text": "编码器与解码器均为 N = 6 层堆叠，模型维度 d_model = 512",
-        "lexical_overlap": 0.062
-      },
-      {
-        "claim_id": "S04-C4",
-        "slide": 4,
-        "field": "bullets[1]",
-        "claim_text": "前馈网络内层维度 d_ff = 2048",
-        "lexical_overlap": 0.1
-      },
-      {
-        "claim_id": "S04-C5",
-        "slide": 4,
-        "field": "figure.caption",
-        "claim_text": "图 1 | Transformer 模型架构：左侧编码器，右侧解码器。",
-        "lexical_overlap": 0.077
-      },
-      {
-        "claim_id": "S05-C3",
-        "slide": 5,
-        "field": "bullets[0]",
-        "claim_text": "Query 与 Key 做点积，除以 √d_k 防止 softmax 进入梯度极小区域",
-        "lexical_overlap": 0.1
-      },
-      {
-        "claim_id": "S05-C4",
-        "slide": 5,
-        "field": "bullets[1]",
-        "claim_text": "softmax 得到权重后对 Value 加权求和",
-        "lexical_overlap": 0.182
-      },
-      {
-        "claim_id": "S05-C5",
-        "slide": 5,
-        "field": "bullets[2]",
-        "claim_text": "h = 8 个头并行，每头 d_k = d_v = 64，输出拼接后线性变换",
-        "lexical_overlap": 0.059
-      },
-      {
-        "claim_id": "S06-C3",
-        "slide": 6,
-        "field": "bullets[0]",
-        "claim_text": "比此前最佳结果（含集成模型）高出 2.0 BLEU 以上",
-        "lexical_overlap": 0.111
-      },
-      {
-        "claim_id": "S06-C5",
-        "slide": 6,
-        "field": "table.caption",
-        "claim_text": "表 2 | 新科技 2014 测试集上的 BLEU 与训练代价（节选）",
-        "lexical_overlap": 0.111
-      },
-      {
-        "claim_id": "S07-C3",
-        "slide": 7,
-        "field": "table.caption",
-        "claim_text": "表 3 | 架构变体在英德开发集 newstest2013 上的表现（节选）",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S08-C3",
-        "slide": 8,
-        "field": "table.caption",
-        "claim_text": "表 1 | 不同层类型的复杂度、顺序操作数与最大路径长度",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S09-C2",
-        "slide": 9,
-        "field": "bullets[0]",
-        "claim_text": "自注意力复杂度随 n 平方增长，长序列开销大于循环网络",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S09-C3",
-        "slide": 9,
-        "field": "bullets[1]",
-        "claim_text": "位置信息由固定的正弦/余弦编码注入，而非学习得到",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S09-C4",
-        "slide": 9,
-        "field": "bullets[2]",
-        "claim_text": "实验限于翻译与句法解析两项任务",
-        "lexical_overlap": 0.0
-      },
-      {
-        "claim_id": "S10-C2",
-        "slide": 10,
-        "field": "bullets[0]",
-        "claim_text": "纯注意力架构在英德翻译上达到 28.4 BLEU，训练成本显著更低",
-        "lexical_overlap": 0.083
-      }
-    ],
+    "low_overlap_claims": [],
     "exempted_numbers": [
       {
         "scope": "slide",
@@ -6607,228 +6262,165 @@
   },
   "deliverables": [
     {
-      "path": "out_real\\change_records.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\change_records.json",
       "rel_path": "change_records.json",
       "kind": "record_json",
-      "bytes": 21128,
-      "sha256": "7d9a7192f11f4770f81819eb191aab1b3b817ed45e07fb3a0007d33e90fb6aa4"
+      "bytes": 5411,
+      "sha256": "02361c5f8b671e4b56a9c9378edf0a37993068514cd880f7357768066ca03278"
     },
     {
-      "path": "out_real\\claim_source_map.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\claim_source_map.json",
       "rel_path": "claim_source_map.json",
       "kind": "record_json",
-      "bytes": 519195,
-      "sha256": "183a557c3de1fb15c5764c0cf6b0992c65d2248ba2786bf498b2472862804e41"
+      "bytes": 114740,
+      "sha256": "3a90cde1d935c232810f9a11168afebdcebd567d30260004469c1090932cd0a5"
     },
     {
-      "path": "out_real\\compliance_report.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\compliance_report.json",
       "rel_path": "compliance_report.json",
       "kind": "record_json",
-      "bytes": 8202,
-      "sha256": "ea2ad71f93f0f4e15b3cc80770fd4ae44392588f6c8998d4242730a42fb1be23"
+      "bytes": 10651,
+      "sha256": "d6ff473d06830c27a9aebaa42410364cec8b4eece92d1b78ebc004c477d31590"
     },
     {
-      "path": "out_real\\plan.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\plan.json",
       "rel_path": "plan.json",
       "kind": "record_json",
-      "bytes": 36635,
-      "sha256": "428aa08808aa73b0a858f7c996e47ffd997395668caba8c7890f38fe4ffc107f"
+      "bytes": 36247,
+      "sha256": "d73aed25b8cc2f9e74d26b3090618466568eaff3cc2a53f32da61625d2493308"
     },
     {
-      "path": "out_real\\presentation.pdf",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\presentation.pdf",
       "rel_path": "presentation.pdf",
       "kind": "pdf_export",
-      "bytes": 512933,
-      "sha256": "16e1aa919b1390e1f5599ba3d1fdc17e822b37b926b00bbbcfc1f80e2fdeb93c"
+      "bytes": 353067,
+      "sha256": "294a6e0a423906f511b52788162ce4d8dec982ef801dc71a0c8950b0afc096e7"
     },
     {
-      "path": "out_real\\presentation.pptx",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\presentation.pptx",
       "rel_path": "presentation.pptx",
       "kind": "editable_deck",
-      "bytes": 177074,
-      "sha256": "8b1705307a0609a7e923e1fcea77993c1ddf0b9caa5c98fe85405de5127a1bc9"
+      "bytes": 157949,
+      "sha256": "43b4ed7fa3750799255490e32cccf10ca6b41a2f31499faeaffd7dffe869fa88"
     },
     {
-      "path": "out_real\\preview\\montage.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\montage.png",
       "rel_path": "preview/montage.png",
       "kind": "preview_png",
-      "bytes": 359632,
-      "sha256": "a694287802763e6f51989ee82958e455437534c8f6440854e3b9792711deb598"
+      "bytes": 367344,
+      "sha256": "8dc3b0333ac784e2a05107c249cd2d899a9fe81bd6aaf6fe2d4ba5a686ef90be"
     },
     {
-      "path": "out_real\\preview\\slide-01.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-01.png",
       "rel_path": "preview/slide-01.png",
       "kind": "preview_png",
       "bytes": 41239,
       "sha256": "cb52b28011392fe8c8fc45c6960d1be9b483973507768257acf28b7ff8248405"
     },
     {
-      "path": "out_real\\preview\\slide-02.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-02.png",
       "rel_path": "preview/slide-02.png",
       "kind": "preview_png",
       "bytes": 82202,
       "sha256": "72717d7d13077f3d2123e8a1aeaa8e6f779a050ce3ec7fc4f6c413e1d689d1c1"
     },
     {
-      "path": "out_real\\preview\\slide-03.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-03.png",
       "rel_path": "preview/slide-03.png",
       "kind": "preview_png",
       "bytes": 84362,
       "sha256": "a6bc7313000d155e473af7b39dfc4a52c4cd8a6b78b584da6c730b3105e4927e"
     },
     {
-      "path": "out_real\\preview\\slide-04.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-04.png",
       "rel_path": "preview/slide-04.png",
       "kind": "preview_png",
-      "bytes": 126798,
-      "sha256": "cbc774720d8c670d42c84a195d9a614f46f0c7af7a40e65c69165a79f71e5f66"
+      "bytes": 127356,
+      "sha256": "fa8b5b780381c2496b09090a5736fdefd4b40304963260b38891771516f061ae"
     },
     {
-      "path": "out_real\\preview\\slide-05.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-05.png",
       "rel_path": "preview/slide-05.png",
       "kind": "preview_png",
-      "bytes": 75655,
-      "sha256": "fd005bbd42cbbaf451c0149d40f845bfb564e17bf25277d1317abd6a7c9dacf8"
+      "bytes": 75663,
+      "sha256": "23badff17a573d20da8c606badfc476a52bb17ea771424b90cf2ef2080113b7c"
     },
     {
-      "path": "out_real\\preview\\slide-06.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-06.png",
       "rel_path": "preview/slide-06.png",
       "kind": "preview_png",
-      "bytes": 86785,
-      "sha256": "2bf9663e2560ba697837401a1fdb6dfc0fd7bf6db005eb44b7278a4bd1524634"
+      "bytes": 91481,
+      "sha256": "2e74952ee52486e811ea15387a9237abe23cb38df90719e42694a13b416a8acc"
     },
     {
-      "path": "out_real\\preview\\slide-07.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-07.png",
       "rel_path": "preview/slide-07.png",
       "kind": "preview_png",
-      "bytes": 69559,
-      "sha256": "0959165c3fb527ddd949246938cb8ece59a26a2e0b5849f8dfedcafd290541f5"
+      "bytes": 74729,
+      "sha256": "fcba8a0c3f7aca5a966dec36c1ed1fe7c90138542c1fa57737a7966fbd2e2c3f"
     },
     {
-      "path": "out_real\\preview\\slide-08.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-08.png",
       "rel_path": "preview/slide-08.png",
       "kind": "preview_png",
-      "bytes": 56705,
-      "sha256": "50e401c6bdd88be25adfe3f6fe838cee959833e460f82feb8ec50e5ab6f7eebd"
+      "bytes": 59760,
+      "sha256": "f79061548db25e006f683fff4f45c5c3519b265630be82564cf653a74e2d4e39"
     },
     {
-      "path": "out_real\\preview\\slide-09.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-09.png",
       "rel_path": "preview/slide-09.png",
       "kind": "preview_png",
       "bytes": 66014,
       "sha256": "c3c17d28f9237b5497ec8bc8132feddbd260a20c7b216328de312a150352b8c9"
     },
     {
-      "path": "out_real\\preview\\slide-10.png",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\preview\\slide-10.png",
       "rel_path": "preview/slide-10.png",
       "kind": "preview_png",
-      "bytes": 80617,
-      "sha256": "a2fbf930bc798fb41f5db5449a5ec0bb187355aba0a67e40ad637e2f48085ceb"
+      "bytes": 80626,
+      "sha256": "4d099c03a0a2a2d4010e75f7ca090df38c832f877a2acecccc29a7d90338dad6"
     },
     {
-      "path": "out_real\\render_report.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\render_report.json",
       "rel_path": "render_report.json",
       "kind": "record_json",
-      "bytes": 26426,
-      "sha256": "70fb2f5eb3852764d20632b69325168ed388dae57231b99f627042d373e54e14"
+      "bytes": 26528,
+      "sha256": "2826fb9970c3528367e28fb9e378c43dec21374e3bbde0c3f5776b592c5ab5f1"
     },
     {
-      "path": "out_real\\time_record.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\time_record.json",
       "rel_path": "time_record.json",
       "kind": "record_json",
-      "bytes": 3243,
-      "sha256": "4606fde1d55ee6e9ee69ff75500a37ba289cf346932e923780f71445b81beefa"
+      "bytes": 925,
+      "sha256": "6cb44e2757bdaf27dd810dc3b933e167d2999cd42ce4d63a77370ae184a1c4db"
     },
     {
-      "path": "out_real\\versions\\diff_baseline_to_v1.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\versions\\diff_baseline_to_v1.json",
       "rel_path": "versions/diff_baseline_to_v1.json",
       "kind": "record_json",
       "bytes": 1778,
-      "sha256": "74323558711d48cc533c0aa71916722b288f0dba3c5274681293469f57876f64"
+      "sha256": "4b1b58443f593a7fe751934e4dc5b293befa8e58b2a952932ce5d6358fc5a0db"
     },
     {
-      "path": "out_real\\versions\\diff_v1_to_v2.json",
-      "rel_path": "versions/diff_v1_to_v2.json",
-      "kind": "record_json",
-      "bytes": 1717,
-      "sha256": "5daf57b04969787abfd21935d7443f304ff816743a652c6518a551d0b7ee31da"
-    },
-    {
-      "path": "out_real\\versions\\diff_v2_to_v3.json",
-      "rel_path": "versions/diff_v2_to_v3.json",
-      "kind": "record_json",
-      "bytes": 1717,
-      "sha256": "28ca9130bcc65543116b5f76f75f97138ae2b49ea44b99520eea8d6cd1fd39c8"
-    },
-    {
-      "path": "out_real\\versions\\diff_v3_to_v4.json",
-      "rel_path": "versions/diff_v3_to_v4.json",
-      "kind": "record_json",
-      "bytes": 1717,
-      "sha256": "2eb7f2859841f0221f73232fbfcbfca9f8f7889b6624561b12e5e0ff3f88d862"
-    },
-    {
-      "path": "out_real\\versions\\v1_plan.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\versions\\v1_plan.json",
       "rel_path": "versions/v1_plan.json",
       "kind": "record_json",
-      "bytes": 31957,
-      "sha256": "e605840389a49dfdd67cf758e0ab9f2d4026af7fd8e8a05d98a657329b672429"
+      "bytes": 31293,
+      "sha256": "76190c132eedaff5e33e73a476f84f294cb5446e8b75412274bbcbb3205feaaa"
     },
     {
-      "path": "out_real\\versions\\v1_presentation.pptx",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\versions\\v1_presentation.pptx",
       "rel_path": "versions/v1_presentation.pptx",
       "kind": "version_snapshot",
-      "bytes": 177074,
-      "sha256": "51c1933d9b1fec8953d7ba93603e6da35d739c6b1b90102acc05f8d5b9dc3ff6"
+      "bytes": 157949,
+      "sha256": "43b4ed7fa3750799255490e32cccf10ca6b41a2f31499faeaffd7dffe869fa88"
     },
     {
-      "path": "out_real\\versions\\v2_plan.json",
-      "rel_path": "versions/v2_plan.json",
-      "kind": "record_json",
-      "bytes": 32007,
-      "sha256": "36364cbd5b2e3a6861199f5868c5761c84005d5f1f38fec4475b957a2c21d4b4"
-    },
-    {
-      "path": "out_real\\versions\\v2_presentation.pptx",
-      "rel_path": "versions/v2_presentation.pptx",
-      "kind": "version_snapshot",
-      "bytes": 177074,
-      "sha256": "fe120296a0d3ec8418e02d172c466fda775c5bbd00328e98b4b1b9ed602b1571"
-    },
-    {
-      "path": "out_real\\versions\\v3_plan.json",
-      "rel_path": "versions/v3_plan.json",
-      "kind": "record_json",
-      "bytes": 31961,
-      "sha256": "39ef719153d6286dcf5306882af7322d5bdd9d740fe515dbf6c8aafbbf9b844f"
-    },
-    {
-      "path": "out_real\\versions\\v3_presentation.pptx",
-      "rel_path": "versions/v3_presentation.pptx",
-      "kind": "version_snapshot",
-      "bytes": 177074,
-      "sha256": "71f0b237b21c361644ff55c62803913769e8638f91106f220f5ac46678638840"
-    },
-    {
-      "path": "out_real\\versions\\v4_plan.json",
-      "rel_path": "versions/v4_plan.json",
-      "kind": "record_json",
-      "bytes": 31961,
-      "sha256": "39ef719153d6286dcf5306882af7322d5bdd9d740fe515dbf6c8aafbbf9b844f"
-    },
-    {
-      "path": "out_real\\versions\\v4_presentation.pptx",
-      "rel_path": "versions/v4_presentation.pptx",
-      "kind": "version_snapshot",
-      "bytes": 177074,
-      "sha256": "8b1705307a0609a7e923e1fcea77993c1ddf0b9caa5c98fe85405de5127a1bc9"
-    },
-    {
-      "path": "out_real\\versions.json",
+      "path": "D:\\AgentData\\玻尔科学空间\\tmp\\host\\prod\\brain\\ppt-regress\\o_real\\versions.json",
       "rel_path": "versions.json",
       "kind": "record_json",
-      "bytes": 3958,
-      "sha256": "9be252cb87f87deda3f8ee06eed05bd67b50b16f558d7c1a33f15361dc99e984"
+      "bytes": 1203,
+      "sha256": "1317a20028f9fac6f10777c9d7417139492673db65ef31143369ffb2b1b2be7a"
     }
   ]
 }

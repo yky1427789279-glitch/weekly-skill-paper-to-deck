@@ -8,7 +8,7 @@
     "rel_path": "presentation.pptx",
     "kind": "pptx",
     "editable": true,
-    "sha256": "9132e532a518aa55a22b8b08a41109864596d42c65887edf0d683f2997ad7306",
+    "sha256": "8b1705307a0609a7e923e1fcea77993c1ddf0b9caa5c98fe85405de5127a1bc9",
     "bytes": 177074,
     "slide_count": 10,
     "slide_size_in": [
@@ -51,16 +51,12 @@
       ],
       "soft_notes": []
     },
-    "current_version": "v8",
+    "current_version": "v4",
     "versions": [
       "v1",
       "v2",
       "v3",
-      "v4",
-      "v5",
-      "v6",
-      "v7",
-      "v8"
+      "v4"
     ]
   },
   "export_artifact": {
@@ -68,7 +64,7 @@
     "path": "out_real\\presentation.pdf",
     "rel_path": "presentation.pdf",
     "kind": "pdf",
-    "sha256": "92236c18e488f099a8594c9e025cd7c304605896892d203d2de0c156ce1fbe1b",
+    "sha256": "16e1aa919b1390e1f5599ba3d1fdc17e822b37b926b00bbbcfc1f80e2fdeb93c",
     "bytes": 512933,
     "pages": 10,
     "page_size_pt": [
@@ -94,7 +90,7 @@
   },
   "compliance_checks": {
     "schema": "compliance/v1",
-    "generated_at": "2026-12-27T18:06:45+08:00",
+    "generated_at": "2026-12-27T16:25:14+08:00",
     "overall": "pass",
     "summary": {
       "pass": 22,
@@ -211,7 +207,7 @@
       {
         "id": "version_and_change_records",
         "status": "pass",
-        "detail": "current=v8; delivered_sha=9132e532a518…; snapshot_sha=9132e532a518…"
+        "detail": "current=v4; delivered_sha=8b1705307a06…; snapshot_sha=8b1705307a06…"
       },
       {
         "id": "output_contract",

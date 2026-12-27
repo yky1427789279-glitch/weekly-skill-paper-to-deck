@@ -179,6 +179,68 @@ def _parse_int(value: Any) -> int | None:
     return None
 
 
+def _parse_duration_sec(value: Any, key: str = "") -> int | None:
+    """Parse an explicit presentation duration, never a bare context-free number.
+
+    Structured numeric values default to minutes unless the key names seconds. Text may
+    use hours/minutes/seconds, Chinese units, HH:MM:SS or MM:SS. Values outside 30 s–4 h
+    are treated as unmapped rather than silently clamped.
+    """
+    if value is None or isinstance(value, bool):
+        return None
+    nk = _norm_key(key)
+    seconds = 0.0
+    if isinstance(value, (int, float)):
+        seconds = float(value) * (1 if "sec" in nk and "min" not in nk else 60)
+    else:
+        text = str(value).strip().lower()
+        if not text:
+            return None
+        clock = re.fullmatch(r"(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?", text)
+        if clock:
+            if clock.group(3) is not None:
+                seconds = int(clock.group(1)) * 3600 + int(clock.group(2)) * 60 + int(clock.group(3))
+            else:
+                seconds = int(clock.group(1)) * 60 + int(clock.group(2))
+        else:
+            unit_re = r"(?:hours?|hrs?|h|小时|minutes?|mins?|分钟|分|seconds?|secs?|s|秒)"
+            matches = list(re.finditer(rf"(\d+(?:\.\d+)?)\s*({unit_re})", text, re.I))
+            if matches:
+                for m in matches:
+                    number, unit = float(m.group(1)), m.group(2).lower()
+                    if unit in {"h", "hr", "hrs", "hour", "hours", "小时"}:
+                        seconds += number * 3600
+                    elif unit in {"s", "sec", "secs", "second", "seconds", "秒"}:
+                        seconds += number
+                    else:
+                        seconds += number * 60
+            else:
+                bare = re.fullmatch(r"\d+(?:\.\d+)?", text)
+                if bare:
+                    seconds = float(text) * (1 if "sec" in nk and "min" not in nk else 60)
+    result = int(round(seconds))
+    return result if 30 <= result <= 14400 else None
+
+
+def _duration_from_text(text: str) -> tuple[int | None, str | None]:
+    """Duration only when task.md explicitly frames it as the talk/presentation budget."""
+    if not text:
+        return None, None
+    unit = r"(?:\d+(?:\.\d+)?\s*(?:hours?|hrs?|h|小时|minutes?|mins?|分钟|分|seconds?|secs?|s|秒)|\d{1,2}:\d{1,2}(?::\d{1,2})?)"
+    patterns = [
+        rf"(?:总时长|汇报时长|演讲时长|报告时长|答辩时长|时间限制|时长)\s*(?:为|是|限制为|[:：])?\s*({unit})",
+        rf"(?:presentation|talk|speech|duration|time\s+limit|time\s+budget)[^.\n]{{0,30}}?({unit})",
+        rf"({unit})\s*(?:的)?(?:中文|英文)?(?:学术)?(?:汇报|演讲|报告|presentation|talk)",
+    ]
+    for pattern in patterns:
+        m = re.search(pattern, text, re.I)
+        if m:
+            sec = _parse_duration_sec(m.group(1))
+            if sec is not None:
+                return sec, m.group(0).strip()
+    return None, None
+
+
 MODE_KEYS = {
     "mode", "taskmode", "workmode", "operation", "action", "requesttype",
     "tasktype", "deckmode", "editmode", "interactionmode", "purpose",
@@ -199,6 +261,14 @@ DECK_KEYS = {
 }
 LANGUAGE_KEYS = {"language", "lang", "locale", "outputlanguage", "slidelanguage"}
 AUDIENCE_KEYS = {"audience", "targetaudience", "receiver", "occasion", "context", "foraudience"}
+DURATION_KEYS = {
+    "duration", "durationminutes", "durationmin", "durationseconds", "durationsec",
+    "presentationduration", "talkduration", "speechduration", "presentationtime",
+    "talktime", "speechtime", "totaltime", "totaltimeminutes", "totaltimeseconds",
+    "timebudget", "timebudgetminutes", "timebudgetseconds", "timelimit",
+    "timelimitminutes", "timelimitseconds", "allottedtime", "timeallocation",
+    "presentationminutes", "talkminutes", "minutes", "mins",
+}
 TITLE_KEYS = {"title", "decktitle", "presentationtitle", "papertitle"}
 SUBTITLE_KEYS = {"subtitle", "decktitle_sub", "subtitletext"}
 FOOTER_KEYS = {"footer", "footertext", "runningfooter", "footernote", "footers"}
@@ -229,6 +299,7 @@ TEMPLATE_KEYS = {_norm_key(k) for k in TEMPLATE_KEYS}
 DECK_KEYS = {_norm_key(k) for k in DECK_KEYS}
 LANGUAGE_KEYS = {_norm_key(k) for k in LANGUAGE_KEYS}
 AUDIENCE_KEYS = {_norm_key(k) for k in AUDIENCE_KEYS}
+DURATION_KEYS = {_norm_key(k) for k in DURATION_KEYS}
 TITLE_KEYS = {_norm_key(k) for k in TITLE_KEYS}
 SUBTITLE_KEYS = {_norm_key(k) for k in SUBTITLE_KEYS}
 FOOTER_KEYS = {_norm_key(k) for k in FOOTER_KEYS}
@@ -375,6 +446,9 @@ def interpret_workorder(
         "language_source": None,
         "audience": None,
         "audience_source": None,
+        "time_budget_sec": None,
+        "time_budget_source": None,
+        "time_budget_text": None,
         "title": None,
         "title_source": None,
         "subtitle": None,
@@ -478,6 +552,15 @@ def interpret_workorder(
                     interpreted["audience"] = sval
                     interpreted["audience_source"] = breadcrumb
                     continue
+                if nk in DURATION_KEYS and interpreted["time_budget_sec"] is None:
+                    seconds = _parse_duration_sec(value, nk)
+                    if seconds is not None:
+                        interpreted["time_budget_sec"] = seconds
+                        interpreted["time_budget_source"] = breadcrumb
+                        interpreted["time_budget_text"] = sval
+                    else:
+                        interpreted["unmapped"].append({"source": breadcrumb, "key": key, "value": sval, "reason": "duration-like key with unrecognised or implausible value"})
+                    continue
                 if nk in TITLE_KEYS and interpreted["title"] is None:
                     interpreted["title"] = sval
                     interpreted["title_source"] = breadcrumb
@@ -530,6 +613,12 @@ def interpret_workorder(
             if re.search(r"中文|汉语|Chinese", task_md) and not re.search(r"English|英文", task_md[:200]):
                 interpreted["language"] = "zh"
                 interpreted["language_source"] = "task.md"
+        if interpreted["time_budget_sec"] is None:
+            seconds, matched_text = _duration_from_text(task_md)
+            if seconds is not None:
+                interpreted["time_budget_sec"] = seconds
+                interpreted["time_budget_source"] = "task.md"
+                interpreted["time_budget_text"] = matched_text
 
     # ---- defaults & open questions ----------------------------------------
     if interpreted["mode"] is None:
@@ -1299,6 +1388,9 @@ def build_brief(
         "language_source": interpreted.get("language_source") or "default(zh)",
         "audience": interpreted.get("audience"),
         "audience_source": interpreted.get("audience_source"),
+        "time_budget_sec": interpreted.get("time_budget_sec"),
+        "time_budget_source": interpreted.get("time_budget_source"),
+        "time_budget_text": interpreted.get("time_budget_text"),
         "title": interpreted.get("title"),
         "title_source": interpreted.get("title_source"),
         "subtitle": interpreted.get("subtitle"),
@@ -1380,6 +1472,8 @@ def human_brief(brief: dict[str, Any]) -> str:
     if brief.get("slide_count_range"):
         lines.append(f"slide_count_range: {brief['slide_count_range']}")
     lines.append(f"language: {brief.get('language')}  audience: {brief.get('audience')}")
+    if brief.get("time_budget_sec"):
+        lines.append(f"time_budget_sec: {brief['time_budget_sec']}  ({brief.get('time_budget_source')}; {brief.get('time_budget_text')})")
     if brief.get("title"):
         lines.append(f"title hint: {brief['title']}  ({brief.get('title_source')})")
     tpl = brief.get("template", {})

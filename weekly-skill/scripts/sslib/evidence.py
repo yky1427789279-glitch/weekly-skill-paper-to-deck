@@ -143,39 +143,6 @@ def _extract_pdf(path: Path, source: dict[str, Any], work_dir: Path, fig_dir: Pa
         )
         return units, figures, tables, meta
 
-    # An encrypted PDF opens fine and then yields *nothing* page by page; without this check it
-    # would be mis-reported as "scanned or image-only". Say what actually happened instead.
-    if bool(getattr(doc, "needs_pass", False)):
-        try:
-            auth = int(doc.authenticate("") or 0)
-        except Exception:
-            auth = 0
-        if auth <= 0:
-            meta["encrypted"] = "password_required"
-            exceptions.append(
-                exception(
-                    "PDF_PASSWORD_REQUIRED",
-                    f"PDF {path.name} is encrypted and needs a password; no text or figures were extracted.",
-                    severity="error",
-                    effect="This source contributes no evidence (not a scanned-PDF problem).",
-                    mitigation="Ask for the password or a decrypted copy; do not guess the paper's content. Other sources are still indexed.",
-                    where=f"evidence:{path.name}",
-                )
-            )
-            return units, figures, tables, meta
-    if bool(getattr(doc, "is_encrypted", False)):
-        meta["encrypted"] = "owner_password_only"
-        exceptions.append(
-            exception(
-                "PDF_ENCRYPTED_OPENED",
-                f"PDF {path.name} is encrypted with permissions only (empty user password); text and figures were extracted normally.",
-                severity="info",
-                effect="None for evidence extraction; copying/printing may be restricted by the file.",
-                mitigation="None required.",
-                where=f"evidence:{path.name}",
-            )
-        )
-
     sid = source["id"]
     meta["pages"] = doc.page_count
     try:
@@ -923,7 +890,7 @@ def build_evidence_index(brief: dict[str, Any], work_dir: str | Path, input_dir:
                 figures.extend(f)
                 tables.extend(t)
                 source_meta[sid].update(meta)
-                if meta.get("text_chars", 0) < 40 and not meta.get("encrypted"):
+                if meta.get("text_chars", 0) < 40:
                     exceptions.append(
                         exception(
                             "PDF_TEXT_EMPTY",

@@ -1,77 +1,70 @@
 # Changelog
 
-## 3.2.0 — 2026-12-27
+## 3.3.1 — 2026-12-27
 
-The 3.1.0 submission scored **69.67**, 5 points below the 3.0.0 submission (74.67); the platform
-does not disclose per-check scores. Across the four proxy cases 3.1.0's repairs and audits never
-fired on normal input (0 triggers), so the one behaviour change a graded run could see was that
-`inspect` wrote an extractive safety-net draft into `/app/output` (v1 = draft, output folder
-non-empty before the author's build). That default is reverted; everything else from 3.1.0 is
-kept — it is inert on normal decks and only acts on the edge conditions it was written for.
+Post-blind-review targeted fixes. No official score is claimed here.
 
-### Changed
+- Speaker notes no longer receive an appended evidence dump; source extracts remain in
+  `claim_source_map.json`. Native table text can use up to 15.5 pt when row geometry permits.
+- Blank/near-blank extracted rasters are detected and not placed. Their captions are excluded
+  from visible-claim/completeness checks, while content_map records `rendered: false` and
+  `figure_policy` warns instead of hiding the omission.
+- Tall-figure guidance now keeps 2–3 concise side interpretation points instead of prescribing
+  an empty dedicated page; blank figures require replacement in the same preview revision.
+- Finalize reads current-build events/exceptions rather than accumulating resolved warnings from
+  earlier versions; full history remains in state and versions.
 
-- `inspect` writes only the `result.json` skeleton again (plus `work/`). The safety-net draft is
-  opt-in: `inspect --draft` (or `SLIDESKILL_DRAFT=1`) still produces the extractive PPTX + PDF
-  marked `draft`; the first `build` is version v1 again.
-- SKILL.md / README / failure-playbook: draft paragraph removed from the default flow.
+Validation: 17 focused feature assertions and four end-to-end regressions. A replay of the
+v3.3.0 blank-Figure-3 deck records `blank_not_placed`, zero note evidence dumps and no hard
+compliance failure. One fresh independent Agent trial completed a 10-slide PPT/PDF in 474.53 s
+with one preview revision and replaced the blank exhibit with a source-backed native table.
 
-## 3.1.0 — 2026-12-27
+## 3.3.0 — 2026-12-27
 
-Item-by-item audit of the task statement after the first platform evaluation of 3.0.0 (74.67).
-Every change is additive and reported; the two-command flow is unchanged.
+Contract and authoring-quality revision on top of the 3.0.1 rollback. Not submitted.
 
-### Added
+- Parse explicit total presentation durations from structured metadata or task.md, expose the
+  budget in brief.md, and warn on unallocated/over-budget slide times; absent durations keep
+  the old optional-time behaviour.
+- Add optional `story.question/main_claim/key_evidence/boundary` fields and check that key
+  exhibits are anchored on actual slides. No slides are generated from the story object.
+- Add `support_quote` / `key_source` for claim-level evidence. Verbatim quotes are matched
+  before locator punctuation stripping, preventing fuzzy self-citation of deck.json.
+- Rank only already-cited units in `claim_source_map` and retain at most three per claim;
+  slide-level numeric audit keeps the full citation set. Cross-language lexical overlap is
+  reported as not scored instead of being mislabelled as weak evidence.
+- Count inline native tables in `metrics.tables_used`; repair DELIVERY_NOTES rebuild commands
+  and the stale `slideskill.py` provenance string.
+- Add non-blocking Chinese title/key concision warnings, require inspection of small-figure
+  `LAYOUT_WARNING`s, and document dedicated slides for dense/tall architecture figures.
+- `inspect` now writes `work/reading_pack.md`, a deterministic source-navigation pack with
+  question/method/result/boundary excerpts and exhibit locators. It does not write a deck draft.
 
-- **Safety-net draft.** `inspect` builds the engine's extractive plan through the normal
-  build → export → finalize path and leaves an openable PPTX + PDF + `result.json` (marked
-  `draft`) in the output folder before any `deck.json` exists — the runtime contract's "save
-  honest partial deliverables early". `--no-draft` skips it.
-- **Environment report in brief.md** before anything is built: LibreOffice, theme fonts vs.
-  installed fonts (CJK-capable or not), template layouts with/without title and body
-  placeholders (`TEMPLATE_PLACEHOLDERS_SPARSE`), `environment/resources.yaml` (also looked up
-  next to the work dir), plus **Input notes** for every intake/evidence exception.
-- **Plan repair loop.** `build` re-validates and mechanically fixes what would otherwise be a
-  hard `plan_validation` failure: over-long titles and bullets shortened at clause boundaries
-  (full text in the notes), more than 7 bullets → extras moved to the notes, missing
-  title/claim/notes/evidence, empty content slides (one verbatim source sentence), unknown
-  figure/table ids, missing image files, unstructured PDF tables, inline tables without
-  evidence, **changes on locked slides discarded**, duplicate / out-of-range / target-less edit
-  entries, malformed ops. Every repair is printed (`auto-fix (plan)`) and stored in
-  `result.json.build_audit`.
-- **Layout fit.** `build` trial-renders the plan; bullets that still overflow at the floor font
-  size move into a labelled notes block (a lone last bullet is shortened) — nothing is clipped.
-- **Audits**: units next to numbers vs. the paper (`2.6 ms` vs `2.6 s`), figure/table numbers
-  cited in slide text (`Fig. 7` the paper does not have; text citing a different figure than the
-  one shown), acronyms / method names absent from the paper. Captions are renumbered to the
-  figure actually shown; a schematic figure on a results page is labelled as such. All written
-  to `result.json.build_audit.reference_audit` and `uncertainty`.
-- **Slide-count range** (`"8-10"`): exact / range / free policies; trim over the maximum,
-  pad under the minimum. `--slides` override pins one number.
-- **Encrypted PDFs**: `PDF_PASSWORD_REQUIRED` (no guessing; result downgraded to `partial` even
-  if mechanical checks pass) and `PDF_ENCRYPTED_OPENED` (permissions-only encryption); no longer
-  mis-reported as `PDF_TEXT_EMPTY`.
-- **Equation locators** `"Eq. N"` / `"Equation (3)"` / `"式(3)"` resolve to the unit carrying the
-  display equation; brief.md lists the equations it can find. Figures are tagged
-  `[schematic]` / `[results]` in brief.md.
-- **Two figures side by side**: `"figure": ["FIG-…", "FIG-…"]` with one caption each.
-  Truncated tables disclose it in the caption.
-- **`ppt.py verify`**: independent self-check of an output folder (files, slide count, notes,
-  editable text, font floor, PDF pages, result.json contract / status / content_map /
-  human_review) — the documented 自查方法.
-- `scripts/requirements.txt`; README sections for inputs/outputs, dependency versions and
-  licenses, template requirements, boundary conditions, self-check, maintenance and reuse.
+Validation: 14 focused feature assertions, three retained rollback checks and four end-to-end
+build/edit/adapt/real-paper cases. Agent A/B results are recorded separately before submission.
 
-### Fixed
+## 3.0.1 — 2026-12-27
 
-- `build` crashed with a traceback whenever the model wrote **fewer** slides than requested
-  (the auto-added-slides line treated role names as dicts) — no deck beyond the skeleton.
-- `deck.json` nested under another key (`{"deck": {"slides": […]}}`) is accepted.
-- A failed build now writes `status: failed/partial` with the reason instead of leaving the
-  previous `result.json` untouched.
-- SKILL.md: skill-directory fallback when the package is not at `/skills/weekly-skill`; Chinese
-  trigger words in the description (498 chars); workorder constraints in brief.md; "Next" points
-  at §2.
+Rollback to the 3.0.0 model-facing surface after three platform submissions scored
+74.6667 (3.0.0), 69.6667 (3.1.0) and 65.0 (3.2.0). The platform exposes no per-check
+breakdown, so those scores do not identify a cause; this release isolates the original
+surface instead of adding more inferred fixes. Not submitted yet.
+
+The `SKILL.md`, authoring schema, conversion rules and normal-input rendering behaviour
+are restored from commit `14d684d` (the first submission). Only failure-path fixes are
+retained; they do not rewrite a valid deck:
+
+- `build` no longer crashes when the model writes fewer slides than requested (the
+  auto-added-slide report treated role names as dictionaries).
+- A slide list nested under `deck` / `pages` / `outline` / `plan` / `presentation` /
+  `data` / `result` is accepted.
+- A build exception writes `status: failed` (or `partial` when an earlier PPTX exists)
+  with the reason instead of leaving a stale `result.json`.
+
+The 3.1/3.2 plan-repair loop, layout-driven bullet moves, unit/reference/term audits,
+range-count handling, environment report, equation locators, multi-figure additions and
+`verify` command are not part of this rollback. The extractive draft remains absent, as
+it was in 3.0.0.
 
 ## 3.0.0 — 2026-12-27
 

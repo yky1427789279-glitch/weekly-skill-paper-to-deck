@@ -82,6 +82,16 @@ def _count_policy(brief: dict[str, Any]) -> str:
         return "range"
     return "exact"
 
+
+def _story_anchor_key(value: Any) -> str:
+    text = norm_text(str(value or "")).lower()
+    text = re.sub(r"\bfigure\s*", "fig. ", text)
+    text = re.sub(r"图\s*", "fig.", text)
+    text = re.sub(r"\btable\s*", "table ", text)
+    text = re.sub(r"表\s*", "table", text)
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", text)
+
+
 def normalise_bullet(item: Any) -> dict[str, Any]:
     if isinstance(item, str):
         return {"text": norm_text(item), "level": 0, "evidence": []}
@@ -109,6 +119,9 @@ def normalise_plan(plan: dict[str, Any], brief: dict[str, Any] | None = None) ->
     out["mode"] = str(out["mode"]).lower()
     out.setdefault("language", brief.get("language") or "zh")
     out.setdefault("audience", brief.get("audience"))
+    out.setdefault("time_budget_sec", brief.get("time_budget_sec"))
+    out.setdefault("time_budget_source", brief.get("time_budget_source"))
+    out.setdefault("story", {})
     out.setdefault("title", brief.get("title"))
     out.setdefault("subtitle", brief.get("subtitle"))
     out.setdefault("deck_meta", {})
@@ -129,7 +142,7 @@ def normalise_plan(plan: dict[str, Any], brief: dict[str, Any] | None = None) ->
     slides: list[dict[str, Any]] = []
     edit_mode = out["mode"] in {"edit", "adapt"}
     injected = {
-        "role", "layout", "title", "subtitle", "claim", "bullets", "callout", "figure", "table",
+        "role", "layout", "title", "subtitle", "claim", "claim_evidence", "bullets", "callout", "figure", "table",
         "speaker_notes", "evidence", "source_anchor", "number_exemptions", "derived_numbers",
         "time_sec", "uncertainty", "edit",
     }
@@ -155,6 +168,8 @@ def normalise_plan(plan: dict[str, Any], brief: dict[str, Any] | None = None) ->
             s["claim"] = None
         else:
             s.setdefault("claim", "")
+        s.setdefault("claim_evidence", [])
+        s["claim_evidence"] = [str(x) for x in (s.get("claim_evidence") or [])]
         if edit_mode and "bullets" not in raw:
             s["bullets"] = None
         else:
@@ -517,6 +532,16 @@ def _issue(list_: list[dict[str, Any]], code: str, message: str, slide: int | No
     list_.append(item)
 
 
+def _cjk_concision_warnings(title: str, claim: str, language: str, slide: int, warnings: list[dict[str, Any]]) -> None:
+    """Non-blocking prompts for the two common causes of CJK orphan lines."""
+    if not str(language or "").lower().startswith("zh"):
+        return
+    if title and cjk_ratio(title) >= 0.25 and len(title) > 28:
+        _issue(warnings, "plan.title_cjk_concision", f"Chinese-dominant title is {len(title)} characters (target ≤ 28); shorten at a clause boundary to avoid one-character orphan lines.", slide)
+    if claim and cjk_ratio(claim) >= 0.25 and len(claim) > 40:
+        _issue(warnings, "plan.claim_cjk_concision", f"Chinese-dominant key/claim is {len(claim)} characters (target ≤ 40); move supporting detail into speaker notes.", slide)
+
+
 def _effective_slide_count(plan: dict[str, Any], starting_slide_count: int | None) -> tuple[int, list[int], list[int]]:
     mode = plan.get("mode")
     slides = plan.get("slides") or []
@@ -681,6 +706,7 @@ def validate_plan(
                 claim = norm_text(slide.get("claim"))
                 if claim and text_units(claim) > MAX_CLAIM_UNITS:
                     _issue(warnings, "plan.claim_long", f"Claim is {text_units(claim):.0f} width-units (target ≤ {MAX_CLAIM_UNITS}).", sidx)
+                _cjk_concision_warnings(title if "title" in provided else "", claim, str(plan.get("language") or ""), sidx, warnings)
                 bullets = slide.get("bullets") or []
                 total_bullets += len(bullets)
                 if "bullets" in provided and slide.get("bullets") is not None:
@@ -715,6 +741,7 @@ def validate_plan(
                 _issue(errors, "plan.missing_claim", "Content slide needs a one-sentence claim (even if the title already states it).", sidx)
             if claim and text_units(claim) > MAX_CLAIM_UNITS:
                 _issue(warnings, "plan.claim_long", f"Claim is {text_units(claim):.0f} width-units (target ≤ {MAX_CLAIM_UNITS}).", sidx)
+            _cjk_concision_warnings(title, claim, str(plan.get("language") or ""), sidx, warnings)
             if content_role and title and GENERIC_TITLE_RE.match(title.strip()):
                 _issue(
                     warnings,
@@ -826,6 +853,9 @@ def validate_plan(
                 if not rows and not tab.get("evidence"):
                     _issue(warnings, "plan.table_no_evidence", f"Table {tid} has no evidence ids; cite the table's evidence unit.", sidx)
             elif rows:
+                # Inline native tables are real tables too; give them a deterministic
+                # identity for metrics even though they have no FIG/DATA asset id.
+                table_ids_used.append(f"inline-slide-{sidx}")
                 if not tab.get("evidence"):
                     _issue(errors, "plan.inline_table_no_evidence", "Inline table rows require evidence ids so cells can be audited.", sidx)
             else:
@@ -965,6 +995,67 @@ def validate_plan(
         if lang.startswith("en") and cjk_slides / content_slides > 0.5:
             _issue(warnings, "plan.language_mismatch", f"language=en but {cjk_slides}/{content_slides} content slides are predominantly Chinese.")
 
+    # ---- optional story contract -------------------------------------------
+    active_slides = [s for s in slides if not (isinstance(s.get("edit"), dict) and str(s["edit"].get("action")) == "remove")]
+    story = plan.get("story") if isinstance(plan.get("story"), dict) else {}
+    story_report: dict[str, Any] = {"provided": bool(story), "missing_fields": [], "key_evidence_missing": [], "role_issues": []}
+    if story:
+        missing = [k for k in ("question", "main_claim", "boundary") if not str(story.get(k) or "").strip()]
+        if not story.get("key_evidence"):
+            missing.append("key_evidence")
+        story_report["missing_fields"] = missing
+        for key in missing:
+            _issue(warnings, "plan.story_field_missing", f"story.{key} is empty; state the question, main claim, key exhibits and evidence boundary before allocating slides.")
+        anchor_by_slide = []
+        for s in active_slides:
+            anchors = [s.get("source_anchor") or ""]
+            for key in ("figure", "table"):
+                item = s.get(key)
+                if isinstance(item, dict):
+                    anchors.extend([item.get("id") or "", item.get("caption") or ""])
+            anchor_by_slide.append((int(s.get("index") or 0), [_story_anchor_key(a) for a in anchors if _story_anchor_key(a)]))
+        key_items = story.get("key_evidence") or []
+        if not isinstance(key_items, list):
+            key_items = [key_items]
+        for raw in key_items:
+            if isinstance(raw, dict):
+                label = raw.get("label") or raw.get("source") or raw.get("id") or raw.get("text")
+            else:
+                label = raw
+            target = _story_anchor_key(label)
+            found_on = [idx for idx, anchors in anchor_by_slide if target and any(target in a or (len(a) >= 4 and a in target) for a in anchors)]
+            if not found_on:
+                story_report["key_evidence_missing"].append(str(label or ""))
+                _issue(warnings, "plan.story_key_evidence_missing", f"story.key_evidence item '{truncate(str(label or ''), 80)}' is not identifiable in a slide source_anchor, figure/table id or caption; put the exhibit on a slide and anchor it.")
+        roles_present = {str(s.get("role")) for s in active_slides}
+        if story.get("main_claim") and not roles_present.intersection({"conclusion", "closing", "discussion"}):
+            story_report["role_issues"].append("main_claim_unanswered")
+            _issue(warnings, "plan.story_main_claim_unanswered", "story.main_claim is present but no conclusion/discussion/closing role answers it.")
+        if story.get("boundary") and not roles_present.intersection({"limitation", "discussion", "conclusion"}):
+            story_report["role_issues"].append("boundary_no_section")
+            _issue(warnings, "plan.story_boundary_no_section", "story.boundary is present but no limitation/discussion/conclusion role carries it.")
+
+    # ---- presentation time budget ------------------------------------------
+    time_budget = plan.get("time_budget_sec") or brief.get("time_budget_sec")
+    timed = active_slides
+    allocated_time = 0
+    untimed_slides: list[int] = []
+    for s in timed:
+        value = s.get("time_sec")
+        if value is None:
+            untimed_slides.append(int(s.get("index") or 0))
+            continue
+        try:
+            allocated_time += max(0, int(value))
+        except Exception:
+            untimed_slides.append(int(s.get("index") or 0))
+    if time_budget:
+        budget = int(time_budget)
+        if allocated_time > budget:
+            _issue(warnings, "plan.time_budget_exceeded", f"Slide times sum to {allocated_time}s, exceeding the presentation budget {budget}s by {allocated_time - budget}s; shorten the talk or rebalance time toward the main results.")
+        if untimed_slides:
+            _issue(warnings, "plan.time_budget_unallocated", f"Presentation budget is {budget}s but slide(s) {untimed_slides} have no `time_sec`; allocate the full talk, including transitions and Q&A if required.")
+
     stats = {
         "slides": len(slides),
         "effective_slide_count": effective_count,
@@ -975,6 +1066,10 @@ def validate_plan(
         "unique_evidence": len(unique_evidence),
         "figures_used": len(set(figure_ids_used)),
         "tables_used": len(set(table_ids_used)),
+        "time_budget_sec": int(time_budget) if time_budget else None,
+        "allocated_time_sec": allocated_time,
+        "untimed_slides": untimed_slides,
+        "story": story_report,
         "numeric": {
             "checked": totals["checked"],
             "matched": totals["matched"],

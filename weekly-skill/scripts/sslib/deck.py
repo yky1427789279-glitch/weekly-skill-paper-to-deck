@@ -4,7 +4,7 @@ Builds new decks on a template (inheriting its master/layouts/theme/footer
 geometry) or edits/adapts a starting deck in place. Every new slide is composed
 from the plan: claim-style title, optional visible claim, bullets, figure with
 contain-fit and caption, native table, callout, footer/page number, and speaker
-notes carrying the evidence block.
+notes; evidence is kept in separate source-mapping artifacts.
 """
 from __future__ import annotations
 
@@ -25,6 +25,12 @@ from .core import (
 from .evidence import index_units_by_id, locator_string
 from .intake import profile_template, summarize_deck
 from .plan import claim_visible, effective_bullets, notes_talk, normalise_plan, slide_evidence_ids, visible_texts
+
+try:
+    from PIL import Image, ImageStat
+except Exception:  # pragma: no cover
+    Image = None  # type: ignore
+    ImageStat = None  # type: ignore
 
 try:
     from pptx import Presentation
@@ -601,21 +607,12 @@ def _caption_with_source(caption_text: str, source_note: str) -> str:
 
 
 def _compose_notes(base_notes: str, entry: dict[str, Any], units_by_id: dict[str, dict[str, Any]]) -> str:
+    """Keep speaker notes as a clean talk track; evidence lives in claim_source_map."""
     base = norm_text(base_notes or "")
     marker = "—— 证据与定位 ——"
     if marker in base:
         base = base.split(marker)[0].strip()
-    ids = slide_evidence_ids(entry)
-    if not ids:
-        return base
-    lines = [base, "", marker] if base else [marker]
-    for eid in ids:
-        unit = units_by_id.get(eid)
-        if not unit:
-            lines.append(f"- {eid}: (not found in evidence index)")
-            continue
-        lines.append(f"- {eid} | {locator_string(unit)} | “{truncate(unit.get('text', ''), 180)}”")
-    return "\n".join(lines).strip()
+    return base
 
 
 def _add_footer_and_page_number(slide, config: dict[str, Any], regions: dict[str, Any], profile: dict[str, Any], page_no: int, page_total: int) -> list[str]:
@@ -697,6 +694,30 @@ def _figure_dims(finfo: dict[str, Any]) -> tuple[float, float]:
         return float(size[0]), float(size[1])
     except Exception:
         return 1.0, 1.0
+
+
+def _blank_figure_reason(path: str | Path) -> str | None:
+    """Conservative near-blank raster check; extraction failures never block a build."""
+    if Image is None or ImageStat is None:
+        return None
+    try:
+        with Image.open(path) as raw:
+            im = raw.convert("RGBA")
+            background = Image.new("RGBA", im.size, "white")
+            im = Image.alpha_composite(background, im).convert("L")
+            im.thumbnail((256, 256))
+            stat = ImageStat.Stat(im)
+            stddev = float(stat.stddev[0])
+            lo, hi = im.getextrema()
+            pixels = max(1, im.width * im.height)
+            nonwhite = sum(im.histogram()[:245]) / pixels
+            if stddev < 1.5 and hi - lo < 8:
+                return f"near-uniform raster (stddev={stddev:.2f}, range={lo}..{hi})"
+            if nonwhite < 0.0005 and stddev < 4.0:
+                return f"almost-white raster (non-white pixels={nonwhite:.4%})"
+    except Exception:
+        return None
+    return None
 
 
 def build_slide_content(
@@ -824,7 +845,16 @@ def build_slide_content(
     text_rect = list(content)
     media_rect: list[int] | None = None
     media_kind = None
+    blank_figure_reason = None
     if fig_cfg and fig_cfg.get("id"):
+        finfo = next((f for f in figure_index.get("figures", []) if f["id"] == fig_cfg["id"]), None)
+        if finfo and finfo.get("file") and Path(finfo["file"]).is_file():
+            blank_figure_reason = _blank_figure_reason(finfo["file"])
+        if blank_figure_reason:
+            warning = f"Figure {fig_cfg['id']} is blank/near-blank ({blank_figure_reason}); it was not placed. Replace it with source-backed text/table or a different verified figure."
+            slide_events["warnings"].append(warning)
+            events.append({"kind": "figure_blank", "slide": page_no, "figure": fig_cfg.get("id"), "reason": blank_figure_reason})
+    if fig_cfg and fig_cfg.get("id") and not blank_figure_reason:
         media_kind = "figure"
     elif tab_cfg and (tab_cfg.get("id") or tab_cfg.get("rows")):
         media_kind = "table"
@@ -931,66 +961,46 @@ def build_slide_content(
             _add_textbox(slide, text_rect, "BODY_" + (title[:20] if title else "content"), paras)
         slide_events["fields"].append("bullets")
 
-    # 5) figure(s) — one, or two side by side (entry.figure_extra) on the template's own layout
+    # 5) figure
     if media_kind == "figure" and fig_cfg.get("id"):
-        panels: list[tuple[dict[str, Any], dict[str, Any]]] = []
-        for cfg in [fig_cfg] + [x for x in (entry.get("figure_extra") or []) if isinstance(x, dict) and x.get("id")][:1]:
-            finfo = next((f for f in figure_index.get("figures", []) if f["id"] == cfg["id"]), None)
-            panels.append((cfg, finfo))
-        usable = [(c, f) for c, f in panels if f and f.get("file") and Path(f["file"]).is_file()]
-        if not usable:
+        finfo = next((f for f in figure_index.get("figures", []) if f["id"] == fig_cfg["id"]), None)
+        if finfo and finfo.get("file") and Path(finfo["file"]).is_file():
+            caption_text = _caption_with_source(fig_cfg.get("caption") or finfo.get("label") or "", fig_cfg.get("source_note") or "")
+            cap_h = 0
+            if caption_text:
+                cap_h = int(min(0.11 * H, max(0.045 * H, 0.036 * H * estimate_lines(caption_text, (media_rect[2] / EMU_PER_PT) * 0.95, 11.0))))
+            img_rect = [media_rect[0], media_rect[1], media_rect[2], max(int(0.12 * H), media_rect[3] - cap_h)]
+            sw, sh = _figure_dims(finfo)
+            draw_rect = _fit_rect(sw, sh, img_rect)
+            pic = slide.shapes.add_picture(str(finfo["file"]), Emu(draw_rect[0]), Emu(draw_rect[1]), width=Emu(draw_rect[2]), height=Emu(draw_rect[3]))
+            _set_name(pic, f"FIGURE_{finfo['id']}")
+            try:
+                pic._element.nvPicPr.cNvPr.set("descr", caption_text or finfo.get("label") or finfo["id"])
+            except Exception:
+                pass
+            # alt text fallback for non-picture names
+            if draw_rect[2] < int(0.25 * W) or draw_rect[3] < int(0.22 * H):
+                slide_events["warnings"].append(f"Figure {finfo['id']} is rendered small ({draw_rect[2] / EMU_PER_INCH:.2f}x{draw_rect[3] / EMU_PER_INCH:.2f} in); consider a dedicated slide.")
+            if caption_text:
+                cap_rect = [media_rect[0], draw_rect[1] + draw_rect[3] + int(0.004 * H), media_rect[2], cap_h]
+                _add_textbox(
+                    slide,
+                    cap_rect,
+                    "CAPTION_" + (finfo.get("label") or finfo["id"]),
+                    [{"text": caption_text, "size": 11.0, "color": COLOR_CAPTION, "align": "center", "line_spacing": 1.0}],
+                    anchor="top",
+                    margins_in=(0.02, 0.01, 0.02, 0.01),
+                )
+            slide_events["fields"].append("figure")
+        else:
             slide_events["warnings"].append(f"Figure {fig_cfg.get('id')} has no usable image file; nothing placed.")
             events.append({"kind": "figure_missing_file", "slide": page_no, "figure": fig_cfg.get("id")})
-        else:
-            n = len(usable)
-            if n > 1:
-                col_gap = int(0.012 * W)
-                col_w = (media_rect[2] - col_gap * (n - 1)) // n
-                cols = [[media_rect[0] + i * (col_w + col_gap), media_rect[1], col_w, media_rect[3]] for i in range(n)]
-            else:
-                cols = [list(media_rect)]
-            cap_size = 11.0 if n == 1 else 10.5
-            for i, (cfg, finfo) in enumerate(usable):
-                rect = cols[i]
-                caption_text = _caption_with_source(cfg.get("caption") or finfo.get("label") or "", cfg.get("source_note") or "")
-                cap_h = 0
-                if caption_text:
-                    cap_h = int(min(0.13 * H, max(0.045 * H, 0.036 * H * estimate_lines(caption_text, (rect[2] / EMU_PER_PT) * 0.95, cap_size))))
-                img_rect = [rect[0], rect[1], rect[2], max(int(0.12 * H), rect[3] - cap_h)]
-                sw, sh = _figure_dims(finfo)
-                draw_rect = _fit_rect(sw, sh, img_rect)
-                pic = slide.shapes.add_picture(str(finfo["file"]), Emu(draw_rect[0]), Emu(draw_rect[1]), width=Emu(draw_rect[2]), height=Emu(draw_rect[3]))
-                _set_name(pic, f"FIGURE_{finfo['id']}")
-                try:
-                    pic._element.nvPicPr.cNvPr.set("descr", caption_text or finfo.get("label") or finfo["id"])
-                except Exception:
-                    pass
-                if draw_rect[2] < int(0.25 * W / n) or draw_rect[3] < int(0.22 * H):
-                    slide_events["warnings"].append(f"Figure {finfo['id']} is rendered small ({draw_rect[2] / EMU_PER_INCH:.2f}x{draw_rect[3] / EMU_PER_INCH:.2f} in); consider a dedicated slide.")
-                if caption_text:
-                    cap_rect = [rect[0], draw_rect[1] + draw_rect[3] + int(0.004 * H), rect[2], cap_h]
-                    _add_textbox(
-                        slide,
-                        cap_rect,
-                        "CAPTION_" + (finfo.get("label") or finfo["id"]),
-                        [{"text": caption_text, "size": cap_size, "color": COLOR_CAPTION, "align": "center", "line_spacing": 1.0}],
-                        anchor="top",
-                        margins_in=(0.02, 0.01, 0.02, 0.01),
-                    )
-                slide_events["fields"].append("figure")
-            slide_events["figure_panels"] = n
 
     # 6) table
     if media_kind == "table" and tab_cfg:
         rows, meta, tinfo = _resolve_data_table(tab_cfg, figure_index)
         if rows and len(rows) >= 2 and len(rows[0]) >= 1:
             caption_text = _caption_with_source(tab_cfg.get("caption") or "", tab_cfg.get("source_note") or "")
-            if tinfo.get("truncated"):
-                # the audience sees how much of the table it is looking at — never a silent cut
-                shown_n, total_n = len(rows) - 1, int(tinfo.get("total_rows") or 0)
-                cjk = bool(re.search(r"[\u4e00-\u9fff]", caption_text + " " + " ".join(str(c) for r in rows[:2] for c in r)))
-                suffix = f"（仅显示前 {shown_n} 行，共 {total_n} 行；完整表见原文）" if cjk else f" (first {shown_n} of {total_n} rows; full table in the paper)"
-                caption_text = (caption_text + suffix) if caption_text else suffix.strip()
             cap_h = 0
             if caption_text:
                 cap_h = int(min(0.09 * H, max(0.04 * H, 0.034 * H * estimate_lines(caption_text, (media_rect[2] / EMU_PER_PT) * 0.95, 11.0))))
@@ -1018,7 +1028,7 @@ def build_slide_content(
                     max_cell_units = max(max_cell_units, text_units(str(c)))
             per_col_units = max(4.0, col_w / EMU_PER_PT / 10.0)
             est_lines = max(1.0, max_cell_units / per_col_units)
-            cell_size = max(8.0, min(12.5, (row_h / EMU_PER_PT / est_lines) * 0.62))
+            cell_size = max(8.0, min(15.5, (row_h / EMU_PER_PT / est_lines) * 0.62))
             for i, r in enumerate(rows):
                 try:
                     tbl.rows[i].height = Emu(row_h)
@@ -1051,7 +1061,7 @@ def build_slide_content(
                     margins_in=(0.02, 0.01, 0.02, 0.01),
                 )
             if tinfo.get("truncated"):
-                slide_events["warnings"].append(f"Table shows first {len(rows) - (1 if rows else 0)} of {tinfo.get('total_rows')} rows; the truncation is disclosed in the caption.")
+                slide_events["warnings"].append(f"Table shows first {len(rows) - (1 if rows else 0)} of {tinfo.get('total_rows')} rows; disclose truncation in notes.")
                 events.append({"kind": "table_rows_truncated", "slide": page_no, "shown": len(rows) - 1, "total": tinfo.get("total_rows")})
             slide_events["fields"].append("table")
         else:
@@ -1464,10 +1474,6 @@ def mutate_existing_slide(
     if "speaker_notes" in provided and entry.get("speaker_notes") is not None:
         slide.notes_slide.notes_text_frame.text = _compose_notes(entry.get("speaker_notes") or "", entry, units_by_id)
         events_slide["fields"].append("speaker_notes")
-    elif slide_evidence_ids(entry) and slide.has_notes_slide and "—— 证据与定位 ——" not in (slide.notes_slide.notes_text_frame.text or ""):
-        existing = slide.notes_slide.notes_text_frame.text or ""
-        slide.notes_slide.notes_text_frame.text = _compose_notes(existing, entry, units_by_id)
-        events_slide["fields"].append("notes_evidence_block")
     return events_slide
 
 
@@ -1886,7 +1892,8 @@ def build_deck(
     # post-build exceptions from autofit/overflow warnings
     for ev in slide_events:
         for w in ev.get("warnings", []):
-            exceptions.append({"code": "LAYOUT_WARNING", "severity": "warning", "message": w, "effect": "Layout may be crowded on this slide.", "mitigation": "Shorten text or split the slide, then rebuild.", "where": f"slide {ev.get('index')}"})
+            mitigation = "Replace the blank figure with source-backed text/table or a verified figure, then rebuild." if "blank/near-blank" in w else "Shorten text, rebalance the exhibit and text, or split the slide, then rebuild."
+            exceptions.append({"code": "LAYOUT_WARNING", "severity": "warning", "message": w, "effect": "Layout may be crowded or an exhibit unusable on this slide.", "mitigation": mitigation, "where": f"slide {ev.get('index')}"})
         for af in ev.get("autofit", []):
             if af.get("shrunk"):
                 exceptions.append({"code": "FONT_AUTOSHRINK", "severity": "info", "message": f"Bullets shrank from {af.get('base_pt')}pt to {af.get('size_pt')}pt to fit the box on slide {ev.get('index')}.", "effect": "Body text is smaller than the template body size on this slide.", "mitigation": "Shorten bullets to keep the template size.", "where": f"slide {ev.get('index')}"})
