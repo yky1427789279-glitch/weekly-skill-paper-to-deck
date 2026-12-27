@@ -12,13 +12,18 @@
     },
     {
       "path": "examples/deck.example.json",
-      "bytes": 11002,
-      "sha256": "c9e3530e5aa8b7907d5cf057475ddac421a947d2f783c9571709360deefff609"
+      "bytes": 10710,
+      "sha256": "eddd38fa34354e2f0a645f9a40e01ab36b4ea3b6281830fe4385ea2e9ce4e49d"
     },
     {
       "path": "examples/result.example.json",
-      "bytes": 16348,
-      "sha256": "e5d3d0043e1e3fb2ce93c687ce54e2e702f3d9c1156ab8270209b7339f5b1e98"
+      "bytes": 15862,
+      "sha256": "9dd80752e86ebc1e1a5a37490901492bf4ca49f988b2a23d99cbb64b7bbd817b"
+    },
+    {
+      "path": "GITHUB_URL.txt",
+      "bytes": 76,
+      "sha256": "8b59b2763145c2c51e776ebe0a9363151c80f3a2ccfb2e4ba5a831a4d0b43555"
     },
     {
       "path": "LICENSES.md",
@@ -62,8 +67,8 @@
     },
     {
       "path": "scripts/sslib/core.py",
-      "bytes": 21025,
-      "sha256": "ba92ce39f03966c18130ffd874fcf153d31f9ce069e13bf4b5c652b2dd15e106"
+      "bytes": 20409,
+      "sha256": "5cbd1d5ec908c583317d8964a4ac2f30e6d0dc936d571de4fdd58e2e3a566436"
     },
     {
       "path": "scripts/sslib/deck.py",
@@ -97,8 +102,8 @@
     },
     {
       "path": "scripts/sslib/static_qa.py",
-      "bytes": 41599,
-      "sha256": "6d38329f3f6088fb6666d97d336fd64db082d179c855697f58ec937cb960104e"
+      "bytes": 40433,
+      "sha256": "6d663cd075423036ca8f67414ef3411cd35d519e23c3610d989a5da9fc53223c"
     },
     {
       "path": "scripts/sslib/versioning.py",

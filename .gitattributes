@@ -1,0 +1,10 @@
+# One line-ending policy for every clone: text is LF everywhere, shell scripts stay executable.
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.png binary
+*.pptx binary
+*.pdf binary
