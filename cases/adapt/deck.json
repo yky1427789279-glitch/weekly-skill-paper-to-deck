@@ -1,0 +1,7 @@
+{
+  "slides": [
+    {"edit": {"slide": 3, "action": "update", "reason": "sharpen the claim for a shorter talk"},
+     "title": "Prior work reaches only 68.5% because evidence is not traceable",
+     "source": "p.2"}
+  ]
+}

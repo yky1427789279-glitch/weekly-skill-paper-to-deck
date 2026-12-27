@@ -1,0 +1,11 @@
+{
+  "case_id": "SELFTEST-BUILD",
+  "task": "Build an academic presentation from the paper and data table.",
+  "mode": "build",
+  "language": "en",
+  "slide_count": 7,
+  "sources": [
+    "resources/paper.pdf",
+    "resources/results.csv"
+  ]
+}

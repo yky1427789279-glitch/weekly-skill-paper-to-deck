@@ -1,0 +1,9 @@
+{
+  "case_id": "SELFTEST-EDIT",
+  "task": "Revise the existing deck: update slide 2 title and add a takeaway on slide 3; keep all other slides unchanged.",
+  "mode": "edit",
+  "language": "zh",
+  "sources": [
+    "resources/paper.pdf"
+  ]
+}

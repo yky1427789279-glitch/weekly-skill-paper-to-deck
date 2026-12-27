@@ -1,0 +1,26 @@
+{
+  "mode": "edit",
+  "starting_deck": "editing/starting-deck.pptx",
+  "language": "zh",
+  "locked_slides": [
+    1,
+    7
+  ],
+  "slide_instructions": [
+    {
+      "index": 1,
+      "action": "keep",
+      "detail": "封面保持不变"
+    },
+    {
+      "index": 2,
+      "action": "replace",
+      "detail": "把第2页标题改为中文修订标题，正文保持不变"
+    },
+    {
+      "index": 3,
+      "action": "replace",
+      "detail": "第3页改为中文标题并保留原文证据"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "build",
+  "desired_slide_count": 10,
+  "language": "zh",
+  "audience": "组会",
+  "template": "target-template.pptx",
+  "slide_instructions": [
+    {
+      "index": 4,
+      "action": "replace",
+      "detail": "方法页要讲清楚自注意力机制的 Query/Key/Value 和缩放点积"
+    },
+    {
+      "index": 6,
+      "action": "replace",
+      "detail": "结果页必须给出 WMT 2014 英德翻译的 BLEU 28.4 并与基线对比"
+    },
+    {
+      "index": 7,
+      "action": "keep",
+      "detail": "有一页展示表 3 的消融实验（头数、维度）"
+    }
+  ]
+}

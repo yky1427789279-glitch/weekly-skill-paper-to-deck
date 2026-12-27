@@ -1,0 +1,5 @@
+method,accuracy_pct,runtime_s
+Baseline,72.0,4.7
+M w/o verification,84.1,2.8
+M (ours),91.4,2.6
+Oracle,94.0,9.1

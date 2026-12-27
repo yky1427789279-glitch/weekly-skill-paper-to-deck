@@ -1,0 +1,7 @@
+{
+  "mode": "adapt",
+  "starting_deck": "adaptation/starting-deck.pptx",
+  "template": "target-template.pptx",
+  "desired_slide_count": 7,
+  "language": "en"
+}

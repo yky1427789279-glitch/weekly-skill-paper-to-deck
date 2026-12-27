@@ -1,0 +1,24 @@
+{
+  "mode": "build",
+  "desired_slide_count": 7,
+  "language": "en",
+  "audience": "group meeting",
+  "template": "target-template.pptx",
+  "slide_instructions": [
+    {
+      "index": 1,
+      "action": "keep",
+      "detail": "Cover with title and venue line"
+    },
+    {
+      "index": 3,
+      "action": "keep",
+      "detail": "Method overview with the two stages"
+    },
+    {
+      "index": 4,
+      "action": "keep",
+      "detail": "Results slide shows the main accuracy numbers"
+    }
+  ]
+}

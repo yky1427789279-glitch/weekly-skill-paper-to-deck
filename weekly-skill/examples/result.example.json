@@ -1,0 +1,486 @@
+{
+  "_example": "ILLUSTRATIVE EXAMPLE ONLY — trimmed result.json from a local run on a public paper; not a formal case output",
+  "case_id": "REAL-ATTENTION-ZH",
+  "status": "ok",
+  "status_reason": "All core checks passed",
+  "editable_source": {
+    "path": "out_real\\presentation.pptx",
+    "rel_path": "presentation.pptx",
+    "kind": "pptx",
+    "editable": true,
+    "sha256": "8b1705307a0609a7e923e1fcea77993c1ddf0b9caa5c98fe85405de5127a1bc9",
+    "bytes": 177074,
+    "slide_count": 10,
+    "slide_size_in": [
+      13.333,
+      7.5
+    ],
+    "inheritance": {
+      "reference": "template",
+      "reference_path": "C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx",
+      "reference_fingerprint": "05e738ff24e9a1db7b392860cad156222d2895f4cfdb7b66429fd415628f18b4",
+      "final_fingerprint": "05e738ff24e9a1db7b392860cad156222d2895f4cfdb7b66429fd415628f18b4",
+      "fingerprint_equal": true,
+      "slide_size_in": [
+        13.333,
+        7.5
+      ],
+      "theme_fonts": {
+        "major_latin": "Calibri",
+        "major_ea": "Calibri",
+        "minor_latin": "Calibri",
+        "minor_ea": "Calibri"
+      },
+      "theme_colors": {
+        "dk1": "windowText",
+        "lt1": "window",
+        "dk2": "1F497D",
+        "lt2": "EEECE1",
+        "accent1": "4F81BD",
+        "accent2": "C0504D",
+        "accent3": "9BBB59",
+        "accent4": "8064A2",
+        "accent5": "4BACC6",
+        "accent6": "F79646",
+        "hlink": "0000FF",
+        "folHlink": "800080"
+      },
+      "layouts_used": [
+        "Title Slide",
+        "Title and Content"
+      ],
+      "soft_notes": []
+    },
+    "current_version": "v4",
+    "versions": [
+      "v1",
+      "v2",
+      "v3",
+      "v4"
+    ]
+  },
+  "export_artifact": {
+    "exists": true,
+    "path": "out_real\\presentation.pdf",
+    "rel_path": "presentation.pdf",
+    "kind": "pdf",
+    "sha256": "16e1aa919b1390e1f5599ba3d1fdc17e822b37b926b00bbbcfc1f80e2fdeb93c",
+    "bytes": 512933,
+    "pages": 10,
+    "page_size_pt": [
+      960.01,
+      540.0
+    ],
+    "engine": "libreoffice:soffice.COM",
+    "preview_dir": "out_real\\preview",
+    "previews": [
+      "out_real\\preview\\slide-01.png",
+      "out_real\\preview\\slide-02.png",
+      "out_real\\preview\\slide-03.png",
+      "out_real\\preview\\slide-04.png",
+      "out_real\\preview\\slide-05.png",
+      "out_real\\preview\\slide-06.png",
+      "out_real\\preview\\slide-07.png",
+      "out_real\\preview\\slide-08.png",
+      "out_real\\preview\\slide-09.png",
+      "out_real\\preview\\slide-10.png"
+    ],
+    "montage": "out_real\\preview\\montage.png",
+    "render_report": "render_report.json"
+  },
+  "compliance_checks": {
+    "schema": "compliance/v1",
+    "generated_at": "2026-12-27T16:25:14+08:00",
+    "overall": "pass",
+    "summary": {
+      "pass": 22,
+      "warn": 0,
+      "fail": 0,
+      "skipped": 1
+    },
+    "checks": [
+      {
+        "id": "inputs_and_contract",
+        "status": "pass",
+        "detail": "mode=build (C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:mode); requested_slide_count=10 (C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\artifacts\\slide-workorder.json:desired_slide_count); template=C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx; starting_deck=None"
+      },
+      {
+        "id": "slide_count",
+        "status": "pass",
+        "detail": "policy=exact; effective_plan_count=10; deck_slides=10"
+      },
+      {
+        "id": "narrative_roles",
+        "status": "pass",
+        "detail": "role sequence present: cover → background → question → figure → method → result → table → comparison → limitation → conclusion"
+      },
+      {
+        "id": "plan_validation",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "id": "content_map_completeness",
+        "status": "pass",
+        "detail": "content_map entries (and all planned text found on the slides): 1:cover, 2:background, 3:question, 4:figure, 5:method, 6:result, 7:table, 8:comparison, 9:limitation, 10:conclusion"
+      },
+      {
+        "id": "evidence_integrity",
+        "status": "pass",
+        "detail": "362 evidence refs across 182 unique units"
+      },
+      {
+        "id": "numeric_audit",
+        "status": "pass",
+        "detail": "checked=59 matched=52 exempt=2 years_exempt=5 derived=0 unmatched=0 match_rate=1.0"
+      },
+      {
+        "id": "template_inheritance",
+        "status": "pass",
+        "detail": "inherited from C:\\Users\\14277\\.zcode\\workspace\\default\\cases_real\\target-template.pptx (template); fingerprint_equal=True"
+      },
+      {
+        "id": "footer_and_page_numbers",
+        "status": "pass",
+        "detail": "page numbers on 9 slides; footer text on 0 slides"
+      },
+      {
+        "id": "speaker_notes",
+        "status": "pass",
+        "detail": "missing/too short talk track: []; evidence blocks present on 10 slides (evidence text does not count towards the talk track)"
+      },
+      {
+        "id": "figure_policy",
+        "status": "pass",
+        "detail": "all pictures uncropped with captions"
+      },
+      {
+        "id": "table_policy",
+        "status": "pass",
+        "detail": "native tables on slides [6, 7, 8]"
+      },
+      {
+        "id": "static_package_qa",
+        "status": "pass",
+        "detail": "no static QA issues"
+      },
+      {
+        "id": "export_pdf",
+        "status": "pass",
+        "detail": "libreoffice:soffice.COM; pages=10; page_size_match=True; render_report_matches_current_pptx=True"
+      },
+      {
+        "id": "render_text_fidelity",
+        "status": "pass",
+        "detail": "text units found in PDF: 104/104 (100.0%); missing examples: ; skipped 7 units containing sub/superscript or math symbols (PDF re-encodes them)"
+      },
+      {
+        "id": "render_overflow_clipping",
+        "status": "pass",
+        "detail": "no edge overflow or blank pages detected"
+      },
+      {
+        "id": "render_fonts",
+        "status": "pass",
+        "detail": "all expected fonts present in PDF"
+      },
+      {
+        "id": "render_previews",
+        "status": "pass",
+        "detail": "renderer=pymupdf montage=True"
+      },
+      {
+        "id": "edit_scope_preservation",
+        "status": "skipped",
+        "detail": "build mode: all slides are new"
+      },
+      {
+        "id": "workorder_coverage",
+        "status": "pass",
+        "detail": "mapped=3/3; applied=3; partial=[]; not_applicable=[]"
+      },
+      {
+        "id": "visible_text_filter",
+        "status": "pass",
+        "detail": "clean"
+      },
+      {
+        "id": "version_and_change_records",
+        "status": "pass",
+        "detail": "current=v4; delivered_sha=8b1705307a06…; snapshot_sha=8b1705307a06…"
+      },
+      {
+        "id": "output_contract",
+        "status": "pass",
+        "detail": "fields: case_id, status, editable_source, export_artifact, content_map, compliance_checks, exceptions"
+      }
+    ]
+  },
+  "uncertainty": [
+    "论文正文 §6.1 写英法方向 41.0 BLEU，而表 2 与摘要为 41.8，本汇报以表 2 为准。",
+    "Figures are extracted page/bitmap assets; visual inspection status is not_inspected unless the agent checked the previews."
+  ],
+  "metrics": {
+    "slides": 10,
+    "roles": {
+      "background": 1,
+      "comparison": 1,
+      "conclusion": 1,
+      "cover": 1,
+      "figure": 1,
+      "limitation": 1,
+      "method": 1,
+      "question": 1,
+      "result": 1,
+      "table": 1
+    },
+    "bullets": 18,
+    "evidence_refs": 362,
+    "unique_evidence": 182,
+    "figures_used": 1,
+    "tables_used": 0,
+    "numeric_checked": 59,
+    "numeric_matched": 52,
+    "numeric_match_rate": 1.0,
+    "claims_total": 48,
+    "claims_cited": 48,
+    "claims_cited_low_overlap": 23,
+    "claims_untouched_not_reverified": 0,
+    "notes_present": 10,
+    "compliance": {
+      "pass": 21,
+      "warn": 0,
+      "fail": 0,
+      "skipped": 1
+    }
+  },
+  "human_review": {
+    "unverified_slides": [],
+    "unmatched_numbers": [],
+    "low_overlap_claims": [
+      {
+        "claim_id": "S01-C4",
+        "slide": 1,
+        "field": "meta_lines[1]",
+        "claim_text": "NeurIPS 2017 · 组会汇报",
+        "lexical_overlap": 0.167
+      },
+      {
+        "claim_id": "S02-C3",
+        "slide": 2,
+        "field": "bullets[0]",
+        "claim_text": "LSTM、GRU 等序列模型是当时翻译与语言建模的主流",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S02-C4",
+        "slide": 2,
+        "field": "bullets[1]",
+        "claim_text": "顺序依赖使训练无法在 token 维度并行，长序列代价高",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S02-C5",
+        "slide": 2,
+        "field": "bullets[2]",
+        "claim_text": "注意力机制已被用于 RNN 之外，但通常仍与循环网络耦合",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S03-C3",
+        "slide": 3,
+        "field": "bullets[0]",
+        "claim_text": "贡献一：提出第一个完全基于注意力的序列转换架构 Transformer",
+        "lexical_overlap": 0.045
+      },
+      {
+        "claim_id": "S03-C5",
+        "slide": 3,
+        "field": "bullets[2]",
+        "claim_text": "贡献三：泛化到英文成分句法解析，半监督设定达到 92.7",
+        "lexical_overlap": 0.048
+      },
+      {
+        "claim_id": "S04-C3",
+        "slide": 4,
+        "field": "bullets[0]",
+        "claim_text": "编码器与解码器均为 N = 6 层堆叠，模型维度 d_model = 512",
+        "lexical_overlap": 0.062
+      },
+      {
+        "claim_id": "S04-C4",
+        "slide": 4,
+        "field": "bullets[1]",
+        "claim_text": "前馈网络内层维度 d_ff = 2048",
+        "lexical_overlap": 0.1
+      },
+      {
+        "claim_id": "S04-C5",
+        "slide": 4,
+        "field": "figure.caption",
+        "claim_text": "图 1 | Transformer 模型架构：左侧编码器，右侧解码器。",
+        "lexical_overlap": 0.077
+      },
+      {
+        "claim_id": "S05-C3",
+        "slide": 5,
+        "field": "bullets[0]",
+        "claim_text": "Query 与 Key 做点积，除以 √d_k 防止 softmax 进入梯度极小区域",
+        "lexical_overlap": 0.1
+      },
+      {
+        "claim_id": "S05-C4",
+        "slide": 5,
+        "field": "bullets[1]",
+        "claim_text": "softmax 得到权重后对 Value 加权求和",
+        "lexical_overlap": 0.182
+      },
+      {
+        "claim_id": "S05-C5",
+        "slide": 5,
+        "field": "bullets[2]",
+        "claim_text": "h = 8 个头并行，每头 d_k = d_v = 64，输出拼接后线性变换",
+        "lexical_overlap": 0.059
+      },
+      {
+        "claim_id": "S06-C3",
+        "slide": 6,
+        "field": "bullets[0]",
+        "claim_text": "比此前最佳结果（含集成模型）高出 2.0 BLEU 以上",
+        "lexical_overlap": 0.111
+      },
+      {
+        "claim_id": "S06-C5",
+        "slide": 6,
+        "field": "table.caption",
+        "claim_text": "表 2 | 新科技 2014 测试集上的 BLEU 与训练代价（节选）",
+        "lexical_overlap": 0.111
+      },
+      {
+        "claim_id": "S07-C3",
+        "slide": 7,
+        "field": "table.caption",
+        "claim_text": "表 3 | 架构变体在英德开发集 newstest2013 上的表现（节选）",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S08-C3",
+        "slide": 8,
+        "field": "table.caption",
+        "claim_text": "表 1 | 不同层类型的复杂度、顺序操作数与最大路径长度",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S09-C2",
+        "slide": 9,
+        "field": "bullets[0]",
+        "claim_text": "自注意力复杂度随 n 平方增长，长序列开销大于循环网络",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S09-C3",
+        "slide": 9,
+        "field": "bullets[1]",
+        "claim_text": "位置信息由固定的正弦/余弦编码注入，而非学习得到",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S09-C4",
+        "slide": 9,
+        "field": "bullets[2]",
+        "claim_text": "实验限于翻译与句法解析两项任务",
+        "lexical_overlap": 0.0
+      },
+      {
+        "claim_id": "S10-C2",
+        "slide": 10,
+        "field": "bullets[0]",
+        "claim_text": "纯注意力架构在英德翻译上达到 28.4 BLEU，训练成本显著更低",
+        "lexical_overlap": 0.083
+      }
+    ],
+    "exempted_numbers": [
+      {
+        "scope": "slide",
+        "slide": 6,
+        "token": "7.7×",
+        "reason": "present in the source as spaced digits (PDF extraction): p.8, ConvS2S Ensemble [9] 26.36 41.29 7 . 7 · 10 19 1 . 2 · 10 21",
+        "auditable": true
+      },
+      {
+        "scope": "slide",
+        "slide": 6,
+        "token": "2.3×",
+        "reason": "present in the source as spaced digits (PDF extraction): p.8",
+        "auditable": true
+      }
+    ],
+    "derived_numbers": [],
+    "low_ppi_figures": [],
+    "open_questions": [],
+    "preview_hint": "Open /app/output/preview/montage.png (or slide-XX.png) to visually confirm layout, figure readability and captions (only if an image tool is available)."
+  },
+  "content_map": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "title": "Attention Is All You Need",
+      "source_anchor": "p.1"
+    },
+    {
+      "slide": 2,
+      "role": "background",
+      "title": "RNN 的顺序计算成为序列建模的训练瓶颈",
+      "source_anchor": "§1, p.2"
+    },
+    {
+      "slide": 3,
+      "role": "question",
+      "title": "能否只用自注意力，替代循环与卷积？",
+      "source_anchor": "p.2"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "title": "Attention Is All You Need",
+      "claim": "",
+      "bullets": [],
+      "figures": [],
+      "tables": [],
+      "notes_talk": "今天讲 2017 年的 Transformer。核心问题：不做循环、不做卷积，只靠注意力能不能做好序列建模？答案是能，而且训练更便宜。我会按背景、方法、结果、消融、结论五部分来讲。",
+      "time_sec": null
+    },
+    {
+      "slide": 2,
+      "role": "background",
+      "title": "RNN 的顺序计算成为序列建模的训练瓶颈",
+      "claim": "循环网络的隐藏状态依赖前一时刻，无法在序列维度上并行。",
+      "bullets": [
+        "LSTM、GRU 等序列模型是当时翻译与语言建模的主流",
+        "顺序依赖使训练无法在 token 维度并行，长序列代价高",
+        "注意力机制已被用于 RNN 之外，但通常仍与循环网络耦合"
+      ],
+      "figures": [],
+      "tables": [],
+      "notes_talk": "先交代背景：那时候最好的翻译模型都是 RNN。RNN 的问题不是效果，是算不动——每一步都要等上一步。引出问题：能不能把循环彻底拿掉，只用注意力？",
+      "time_sec": 60
+    },
+    {
+      "slide": 3,
+      "role": "question",
+      "title": "能否只用自注意力，替代循环与卷积？",
+      "claim": "把 Transformer 建成纯粹基于注意力的编码器—解码器，并验证它在翻译与解析上的表现。",
+      "bullets": [
+        "贡献一：提出第一个完全基于注意力的序列转换架构 Transformer",
+        "贡献二：WMT 2014 英德翻译达到 28.4 BLEU，训练仅 3.5 天",
+        "贡献三：泛化到英文成分句法解析，半监督设定达到 92.7"
+      ],
+      "figures": [],
+      "tables": [],
+      "notes_talk": "明确本文要回答的问题和三条贡献。重点强调第三条：这个架构不是只对翻译有效。下一页进入架构总览。",
+      "time_sec": 45
+    }
+  ]
+}

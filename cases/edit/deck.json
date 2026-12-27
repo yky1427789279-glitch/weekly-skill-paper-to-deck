@@ -1,0 +1,31 @@
+{
+  "slides": [
+    {"edit": {"slide": 1, "action": "keep"}, "instruction": 1},
+    {
+      "edit": {"slide": 2, "action": "update", "reason": "workorder [2]: 标题改为中文，正文保持不变"},
+      "title": "方法 M 概览：检索与验证两个阶段",
+      "source": "p.3",
+      "instruction": 2
+    },
+    {
+      "edit": {"slide": 3, "action": "update", "reason": "workorder [3]: 中文标题并保留原文证据"},
+      "title": "已有工作在同一数据集划分上仅达到 68.5% 的准确率",
+      "claim": "证据可追溯性是当前自动幻灯片分析的主要瓶颈。",
+      "source": "§1, p.2",
+      "instruction": 3
+    },
+    {
+      "role": "conclusion",
+      "title": "核验阶段是准确率提升的主要来源",
+      "takeaways": [
+        {"text": "方法 M 将准确率从 72.0% 提升到 91.4%，提升 19.4 个百分点", "source": "p.4"},
+        {"text": "去掉核验阶段后准确率降至 84.1%", "source": "p.4"}
+      ],
+      "boundary": "结论基于单一合成基准",
+      "notes": "用两条结论收束，回到开场的证据可追溯问题。指出 91.4% 与 72.0% 的对比来自表 1 所在页。",
+      "source": "p.4",
+      "edit": {"action": "new", "reason": "新增收束页"}
+    },
+    {"edit": {"slide": 7, "action": "keep"}}
+  ]
+}

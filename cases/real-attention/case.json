@@ -1,0 +1,10 @@
+{
+  "case_id": "REAL-ATTENTION-ZH",
+  "task": "Build a 10-slide Chinese academic presentation from the paper for a group meeting.",
+  "mode": "build",
+  "language": "zh",
+  "slide_count": 10,
+  "sources": [
+    "resources/paper.pdf"
+  ]
+}

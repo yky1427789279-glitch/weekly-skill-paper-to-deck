@@ -1,0 +1,87 @@
+{
+  "language": "en",
+  "slides": [
+    {
+      "role": "cover",
+      "title": "Synthetic Benchmark of Method M",
+      "subtitle": "A controlled study of verification for automated slide analysis",
+      "meta": ["Selftest", "Group meeting"],
+      "notes": "Open with the one question this talk answers: does a verification stage buy accuracy, and at what cost. Preview the three parts: the traceability problem, the two-stage method, the controlled result.",
+      "source": "p.1",
+      "instruction": 1
+    },
+    {
+      "role": "background",
+      "title": "Prior work reaches only 68.5% because evidence is not traceable",
+      "key": "Automated slide analysis is limited by evidence traceability, not by generation quality.",
+      "bullets": [
+        {"text": "Prior work reports 68.5% accuracy on the same benchmark split", "source": "p.2"},
+        {"text": "Generated slides cannot be traced back to a figure, table or sentence", "source": "p.2"}
+      ],
+      "notes": "Set up the problem: the bottleneck is not producing slides but proving where each claim comes from. Point at the 68.5% figure as the number to beat. Transition: what would a verification stage change?",
+      "source": "§1, p.2",
+      "time": 45
+    },
+    {
+      "role": "method",
+      "title": "Method M adds a verification stage on top of candidate generation",
+      "key": "Two stages: generate 3 candidate windows of 512 tokens, then verify each against the source evidence.",
+      "steps": [
+        {"label": "Stage 1", "text": "Generate 3 candidate windows with a window size of 512 tokens", "source": "p.3"},
+        {"label": "Stage 2", "text": "Verify each candidate against the evidence; 12.5% of candidates are rejected", "source": "p.3"}
+      ],
+      "notes": "Walk through the two stages as a pipeline. Emphasise that verification is the only new component relative to the baseline; generation is unchanged. Transition: how much does that one stage buy?",
+      "source": "§2, p.3",
+      "time": 60,
+      "instruction": 2
+    },
+    {
+      "role": "result",
+      "title": "Verification lifts accuracy from 72.0% to 91.4%",
+      "key": "Method M reaches 91.4% accuracy, a gain of 19.4 percentage points over the baseline.",
+      "figure": "FIG-S1-1",
+      "caption": "Fig. 1 | Accuracy of the four methods on the synthetic benchmark.",
+      "bullets": [
+        {"text": "Baseline 72.0% → Method M 91.4% (+19.4 points)", "source": "p.4"},
+        {"text": "Removing verification drops accuracy to 84.1%", "source": "p.4"}
+      ],
+      "callout": "91.4% · +19.4 pp",
+      "notes": "This is the main result. Point at the M bar in Fig. 1 and compare it with the Baseline bar. Then note the ablation: without verification the gain halves, so the stage is doing real work. Transition: what does it cost?",
+      "source": "§3, p.4",
+      "time": 75,
+      "instruction": 3
+    },
+    {
+      "role": "result",
+      "title": "The gain costs nothing in runtime and stays within memory",
+      "key": "Runtime is 2.6 s per sample, 1.8× faster than the baseline, with memory below 3.2 GB.",
+      "table": "DATA-S2-1",
+      "caption": "Table 1 | Accuracy and runtime of the four methods.",
+      "bullets": [
+        {"text": "Oracle is slower (9.1 s) for only 2.6 points more", "source": "results.csv"}
+      ],
+      "notes": "Read the runtime column of the table left to right: M is faster than the baseline despite the extra stage. The oracle is not a practical option. Transition: how robust is this?",
+      "source": "§3.1, p.5",
+      "time": 45
+    },
+    {
+      "role": "conclusion",
+      "title": "Verification is the source of the gain",
+      "takeaways": [
+        "Verification raises accuracy from 72.0% to 91.4% at no runtime cost",
+        "The improvement holds across all 4 methods tested",
+        "A deliberate wrong number: 99.7% of cases"
+      ],
+      "boundary": "Single synthetic benchmark; real papers may differ",
+      "notes": "Close the loop: the question from slide 2 is answered — the gain comes from verification, not from generation. State the boundary honestly. Transition: thank the audience.",
+      "source": "§4, p.6",
+      "time": 40
+    },
+    {
+      "role": "closing",
+      "title": "Thank you",
+      "notes": "Invite questions; the ablation and runtime slides are the backup for the two most likely questions."
+    }
+  ],
+  "uncertainty": ["Synthetic benchmark; external validity not established."]
+}

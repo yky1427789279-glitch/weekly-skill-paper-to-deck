@@ -1,0 +1,7 @@
+{
+  "case_id": "SELFTEST-ADAPT",
+  "task": "Adapt the starting deck to the target template for a shorter talk.",
+  "mode": "adapt",
+  "language": "en",
+  "slide_count": 7
+}
